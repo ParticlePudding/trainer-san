@@ -7,6 +7,9 @@
   const UI = root.TrainerUI = root.TrainerUI || {};
   const synth = root.speechSynthesis || null;
   let cached = [];
+  const ANDROID = /Android/i.test(root.navigator ? root.navigator.userAgent : '');
+  const live = new Set();   // 話している読み上げ（Android の Chrome は、参照が無いと途中で捨てて終了の通知が来ないことがある）
+  let lastInfo = '';        // 直前の読み上げの結果（「試す」で表示する）
 
   function refresh() { cached = synth ? synth.getVoices() : []; return cached; }
   if (synth) { refresh(); synth.addEventListener?.('voiceschanged', refresh); }
@@ -28,17 +31,20 @@
    *  前の言葉の無音が終わるのを待つ分だけ少しずつ遅れていく（Windows 11 で実測。打ち切れば遅れない） */
   function speak(text, opt = {}) {
     return new Promise((res) => {
-      let done = false, tm = 0;
+      let done = false, tm = 0; let fin;
       const st = { t0: 0, until: 0, got: false };
       const tCall = nowMs();
-      const fin = (ok) => { if (!done) { done = true; clearTimeout(tm); if (cur === st) cur = null; if (ok) ends++; res(ok); } };
+      fin = (ok) => { if (!done) { done = true; clearTimeout(tm); if (cur === st) cur = null; if (ok) ends++; res(ok); } };
       try {
         if (!synth || !text) { fin(false); return; }
-        const list = voices(opt.localOnly !== false);
-        const v = list.find((x) => x.voiceURI === opt.voiceURI) || list[0];
-        if (!v) { fin(false); return; }
+        const localOnly = opt.localOnly !== false;
+        const list = voices(localOnly);
+        const v = opt.noVoice ? null : list.find((x) => x.voiceURI === opt.voiceURI) || list[0];
+        // 日本語の音声が一覧に無い端末（Android の Chrome は一覧を返さないことがある）：利用者が許したときだけ、端末の標準の読み上げに任せる
+        if (!v && (localOnly || opt.noDefault)) { lastInfo = '日本語の音声がありません'; fin(false); return; }
         const u = new SpeechSynthesisUtterance(text);
-        u.voice = v; u.lang = v.lang; u.rate = opt.rate || 1; u.pitch = opt.pitch || 1; u.volume = Math.max(0, Math.min(1, opt.volume ?? 1));
+        if (v) { u.voice = v; u.lang = String(v.lang).replace('_', '-'); } else u.lang = 'ja-JP';
+        u.rate = opt.rate || 1; u.pitch = opt.pitch || 1; u.volume = Math.max(0, Math.min(1, opt.volume ?? 1));
         tm = setTimeout(() => fin(false), 20000);      // 終了の通知が来ない環境への備え
         u.onstart = () => { starts++; st.t0 = nowMs(); cur = st; };
         // 単語の境界の通知（Windows の音声は単語ごとに来る）。その単語を話している間だけ口を動かす
@@ -51,14 +57,32 @@
           }
           st.got = true; st.until = nowMs() + Math.max(180, 140 * moraeOf(w) / u.rate + 80);
         };
-        u.onend = () => fin(true); u.onerror = () => fin(false);
+        live.add(u);
+        const fin0 = fin;
+        fin = (ok) => { live.delete(u); fin0(ok); };
+        u.onend = () => { lastInfo = '話しました'; fin(true); };
+        u.onerror = (e) => {
+          const why = (e && e.error) || 'error';
+          lastInfo = `エラー（${why}）`;
+          // 選んだ音声が使えないとき：1 回だけ、音声を指定せずに（日本語の標準の声で）言い直す
+          if (v && !localOnly && !opt.retried && /voice|language|synthesis/.test(why)) { live.delete(u); speak(text, { ...opt, noVoice: true, retried: true }).then(res); done = true; clearTimeout(tm); return; }
+          fin(false);
+        };
         // 短い言葉（カウント）の余韻は、次に話すものが何であっても打ち切る
-        if ((opt.interrupt || briefOn) && (synth.speaking || synth.pending)) synth.cancel();
+        let cut = false;
+        if ((opt.interrupt || briefOn) && (synth.speaking || synth.pending)) { synth.cancel(); cut = true; }
         const fresh = !!opt.interrupt || !(synth.speaking || synth.pending);     // 前の読み上げを待たずに話し始められるか
         briefOn = !!opt.interrupt;
-        synth.speak(u);
+        if (synth.paused) synth.resume();          // 止まったままの端末がある（Android）
+        // Android の Chrome は、cancel() の直後に話させると、その言葉まで消えることがある。少し待ってから話す
+        if (cut && ANDROID) setTimeout(() => { if (!done) synth.speak(u); }, 60); else synth.speak(u);
       } catch { fin(false); }                          // 読み上げの失敗で運動の進行を止めない
     });
+  }
+  /** 読み上げの状態（「試す」で表示する） */
+  function diag() {
+    const all = cached.length ? cached : refresh(), ja = all.filter((v) => /^ja(-|_|$)/i.test(v.lang));
+    return { supported: !!synth, all: all.length, ja: ja.length, jaLocal: ja.filter((v) => v.localService).length, last: lastInfo };
   }
   function cancel() { cur = null; briefOn = false; try { synth && synth.cancel(); } catch {} }
   const speaking = () => !!(synth && synth.speaking);
@@ -238,6 +262,6 @@
     return out;
   }
 
-  UI.tts = { supported: !!synth, voices, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
+  UI.tts = { supported: !!synth, voices, diag, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
     irConnect, irSynth, clipGet, clipPut, clipDelete, clipStats, clipClear, trimSilence };
 })(window);

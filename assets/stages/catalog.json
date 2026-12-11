@@ -1,0 +1,9 @@
+{
+ "description": "ステージの一覧。準備欄の「ステージ」に、ここの name で表示される。ここに無くても stages フォルダに置いた .glb は選べる（その場合はファイル名で表示）。",
+ "version": 1,
+ "stages": [
+  { "file": "studio.glb", "name": "スタジオ（明るい室内）" },
+  { "file": "live.glb", "name": "ライブステージ（暗い会場と照明）" },
+  { "file": "park.glb", "name": "公園（屋外）" }
+ ]
+}

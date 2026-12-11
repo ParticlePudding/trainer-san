@@ -1,0 +1,22 @@
+{
+ "$schema": "../../schema/script.schema.json",
+ "voice/common/menu_start": "今日もよろしくお願いします！一緒にがんばりましょう。",
+ "voice/common/ready": "いきますよー、せーのっ",
+ "voice/common/last": "ラスト！",
+ "voice/common/cheer_1": "いい調子です！",
+ "voice/common/cheer_2": "その調子、がんばって！",
+ "voice/common/cheer_3": "ナイスです！",
+ "voice/common/rest": "少し休みましょう。深呼吸して。",
+ "voice/common/finish": "おつかれさまでした！次の種目にいきましょう。",
+ "voice/common/finish_last": "おつかれさまでした！これで全部です。",
+ "voice/common/fist_bump": "おつかれさま！最後に、グータッチ！",
+ "voice/common/bump_done": "ナイスファイト！",
+ "voice/common/menu_finish": "全部終わりました！今日もよくがんばりましたね。",
+ "voice/common/pause": "ひとやすみですね。",
+ "voice/common/resume": "再開しますよ。",
+ "voice/squat/intro": "スクワットです。足は肩幅、つま先は少し外向き。ゆっくりしゃがんで、ゆっくり立ちます。ひざがつま先より前に出すぎないように。",
+ "voice/lunge/intro": "次はランジです。足を前後に開いて、腰をまっすぐ下ろします。上体は起こしたままでいきましょう。",
+ "voice/calf_raise/intro": "最後はカーフレイズ。かかとをゆっくり上げて、ゆっくり下ろします。ふらつく人は壁に手をついてOKです。",
+ "voice/ring_push/intro": "リングコンを胸の前で持って、両手でぎゅーっと押しこみます。",
+ "voice/ring_pull/intro": "リングコンを胸の前で持って、両手で外側へ引っぱります。"
+}

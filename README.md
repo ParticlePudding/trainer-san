@@ -49,7 +49,9 @@ Python が入っていれば `start_server.bat` をダブルクリックしま�
 
 ### C. スマホで使う（GitHub Pages ＋ Google ドライブ）
 
-スマホでは、プログラムを GitHub Pages に置き、モデル・モーション・メニュー・音は **Google ドライブのフォルダ**から読みます（モデルなど、再配布できないものを公開しないため）。記録と設定もそのフォルダに保存し、PC と自動でまとめます。最初の 1 回だけ準備が要ります。
+公開版（https://particlepudding.github.io/trainer-san/）は、**開いただけで動きます**。見本のモデル（VRoid のサンプル「千駄ヶ谷 篠」。CC0）と、見本のメニュー・モーション・BGM・効果音・ステージが入っています。
+
+自分のモデルや音を使うときは、**Google ドライブのフォルダ**から読みます（再配布できないモデルを公開しないため）。記録と設定もそのフォルダに保存し、PC と自動でまとめます。ドライブを使うときだけ、最初の 1 回の準備が要ります。
 
 **準備 1：ドライブにフォルダを作る**
 
@@ -70,7 +72,8 @@ Python が入っていれば `start_server.bat` をダブルクリックしま�
 
 **準備 3：GitHub Pages に置く**
 
-- 配布の `trainer-san-pages.zip`（プログラムだけ。モデル・音などは入っていません）の中身をリポジトリに入れ、「Settings」→「Pages」で公開します。例：`https://<ユーザー名>.github.io/trainer-san/`
+- 配布の `trainer-san-pages.zip`（プログラムと、そのまま公開してよい見本のアセット。見本のモデルは CC0 のものだけ）の中身をリポジトリに入れ、「Settings」→「Pages」で公開します。例：`https://<ユーザー名>.github.io/trainer-san/`
+- 再配布できないモデル（`model.vrm` など）は、**リポジトリに入れないでください**。ドライブに置きます
 
 **スマホで開く**
 
@@ -146,6 +149,7 @@ trainer-san/
    ├─ cardio_menu_sample.json      … 有酸素サーキット10種（約7分）
    ├─ ringcon_menu_sample.json     … リングコンを使う3種
    ├─ models/
+   │   ├─ Sendagaya_Shino.vrm … 見本のモデル（VRoid のサンプル。CC0）
    │   └─ model.vrm         … ★ここにVRMを置く（名前は model.vrm 推奨）
    ├─ motions/              … モーション30種と一覧（catalog.json）
    ├─ stages/               … ステージ3種（studio.glb / live.glb / park.glb）と一覧（catalog.json）
@@ -1072,6 +1076,13 @@ Windows 11・GeForce RTX 5070 Ti・Python 3.14 のPCで、`start_server.bat` か
 - Windows の実機での：ファイルの保存先を選ぶ窓（メニューの保存・`motions` フォルダへの保存）、配布元からのモデルの受け取り、本物の FBX ファイル（Mixamo など）の取り込み
 
 ---
+
+### 見本のモデルを同梱（2026-12-11e の版）
+
+- 開いた時点で動かせるように、見本のモデル `assets/models/Sendagaya_Shino.vrm`（VRoid のサンプル「千駄ヶ谷 篠」。ライセンス CC0。入手元：VRoid Hub ヘルプ「サンプルモデル」）を同梱しました。クレジットは `assets/models/README.txt`
+- メニューの `model`（例：`models/model.vrm`）が無いときは、見本のモデルを使います（ログに出ます）
+- フォルダの一覧が取れないサーバー（GitHub Pages）でも、`model.vrm` と見本のモデルを名前で探して、モデルの欄に出します
+- GitHub Pages の公開物に、見本のアセット（メニュー・モーション・BGM・効果音・ステージ・台本）を入れました。どれもこのアプリ用に作ったものか CC0 です
 
 ### スマホ対応（2026-12-11d の版）
 

@@ -1,0 +1,428 @@
+{
+ "description": "モーションの一覧。AI にメニューを作ってもらうときの材料と、種目紹介（intro）の既定の文章に使う。met は 2024 Adult Compendium of Physical Activities を参考にした目安。",
+ "version": 1,
+ "motions": [
+  {
+   "file": "squat.vrma",
+   "name": "スクワット",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 5.0,
+   "phase_labels": [
+    "しゃがむ",
+    "立つ"
+   ],
+   "camera": "diag",
+   "intro": "足は肩幅より少し広く、つま先は少し外向き。お尻を後ろに引くようにしゃがんで、かかとで床を押して立ちます。"
+  },
+  {
+   "file": "toe_squat.vrma",
+   "name": "つま先立ちスクワット",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 5.0,
+   "phase_labels": [
+    "しゃがむ",
+    "立つ"
+   ],
+   "intro": "かかとを浮かせたまま、背すじを伸ばしてしゃがみます。ふらつくときは壁に手をついてください。"
+  },
+  {
+   "file": "calf_raise.vrma",
+   "name": "カーフレイズ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 2.8,
+   "phase_labels": [
+    "かかとを上げる",
+    "下ろす"
+   ],
+   "sensor_signal": "accel",
+   "intro": "かかとをゆっくり高く上げて、ゆっくり下ろします。ふらつくときは壁に手をついてOKです。"
+  },
+  {
+   "file": "lunge.vrma",
+   "name": "ランジ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "沈む",
+    "戻る"
+   ],
+   "mirror": "alternate",
+   "note": "左足が前。mirror で右足前になる",
+   "intro": "足を前後に開いて、上体はまっすぐ。前のひざが90度になるまで真下に沈んで、戻ります。"
+  },
+  {
+   "file": "front_lunge.vrma",
+   "name": "フロントランジ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "踏み出して沈む",
+    "戻る"
+   ],
+   "mirror": "alternate",
+   "note": "左足を踏み出す",
+   "intro": "片足を大きく前に踏み出して腰を落とし、前の足で床を蹴って元の位置に戻ります。"
+  },
+  {
+   "file": "reverse_lunge.vrma",
+   "name": "リバースランジ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "引いて沈む",
+    "戻る"
+   ],
+   "mirror": "alternate",
+   "note": "右足を引く",
+   "intro": "片足を大きく後ろに引いて腰を落とし、前の足に体重をのせたまま戻ります。"
+  },
+  {
+   "file": "side_lunge.vrma",
+   "name": "サイドランジ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "横に沈む",
+    "戻る"
+   ],
+   "camera": "front",
+   "mirror": "alternate",
+   "note": "左へ沈む",
+   "intro": "足を大きく横に開き、片方のひざを曲げてお尻を後ろに引きます。反対の脚は伸ばしたままです。"
+  },
+  {
+   "file": "push_up.vrma",
+   "name": "プッシュアップ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "下ろす",
+    "押し上げる"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "手は肩幅より少し広く。頭からかかとまで一直線のまま、胸を床の近くまで下ろして押し上げます。"
+  },
+  {
+   "file": "narrow_push_up.vrma",
+   "name": "ナロープッシュアップ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "脇をしめて下ろす",
+    "押し上げる"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "手を肩幅より狭くついて、脇をしめたまま下ろします。二の腕の裏に効きます。"
+  },
+  {
+   "file": "knee_push_up.vrma",
+   "name": "膝つき腕立て伏せ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "下ろす",
+    "押し上げる"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "ひざを床についた腕立て伏せです。頭からひざまで一直線に保ちましょう。"
+  },
+  {
+   "file": "superman.vrma",
+   "name": "ボディーアーチ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.5,
+   "phase_labels": [
+    "手足を浮かす",
+    "下ろす"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "うつ伏せで手足を伸ばし、手足と胸を同時に床から浮かせます。腰を反らせすぎないように。"
+  },
+  {
+   "file": "donkey_kick.vrma",
+   "name": "ドンキーキック",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.5,
+   "phase_labels": [
+    "蹴り上げる",
+    "戻す"
+   ],
+   "mirror": "alternate",
+   "note": "左脚を上げる",
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "四つんばいになり、ひざを曲げたまま片脚を天井に向けて蹴り上げます。腰は反らさず、お尻で持ち上げます。"
+  },
+  {
+   "file": "crunch.vrma",
+   "name": "フロントクランチ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 2.8,
+   "phase_labels": [
+    "おへそを見る",
+    "戻す"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "仰向けでひざを立て、おへそをのぞきこむように、肩甲骨が浮くまで上体を丸めます。首を手で引っぱらないように。"
+  },
+  {
+   "file": "leg_raise.vrma",
+   "name": "レッグレイズ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 2.8,
+   "phase_labels": [
+    "脚を上げる",
+    "下ろす"
+   ],
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "仰向けで脚をそろえ、床と垂直になるまで上げて、床すれすれまでゆっくり下ろします。腰が浮かないように。"
+  },
+  {
+   "file": "ring_push.vrma",
+   "name": "リングプッシュ",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "押しこむ",
+    "ゆるめる"
+   ],
+   "ring": "push",
+   "sensor_signal": "accel",
+   "intro": "リングコンを胸の前で持ち、両手で内側へ押しこみます。"
+  },
+  {
+   "file": "ring_pull.vrma",
+   "name": "リングプル",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "引っぱる",
+    "ゆるめる"
+   ],
+   "ring": "pull",
+   "sensor_signal": "accel",
+   "intro": "リングコンを胸の前で持ち、両手で外側へ引っぱります。"
+  },
+  {
+   "file": "march.vrma",
+   "name": "その場足踏み",
+   "kind": "cardio",
+   "tempo_down": 1,
+   "tempo_up": 1,
+   "met": 3.8,
+   "phase_labels": [
+    "左",
+    "右"
+   ],
+   "beat_seconds": 0.5,
+   "sensor_signal": "accel",
+   "intro": "その場で大きく足踏みします。腕を振って、背すじを伸ばしましょう。"
+  },
+  {
+   "file": "step_touch.vrma",
+   "name": "ステップタッチ",
+   "kind": "cardio",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "横へ",
+    "戻る"
+   ],
+   "beat_seconds": 0.5,
+   "camera": "front",
+   "mirror": "alternate",
+   "sensor_signal": "accel",
+   "intro": "横に一歩踏み出して、反対の足をそろえてタッチ。リズムに合わせて戻ります。"
+  },
+  {
+   "file": "jumping_jack.vrma",
+   "name": "ジャンピングジャック",
+   "kind": "cardio",
+   "tempo_down": 1,
+   "tempo_up": 1,
+   "met": 7.5,
+   "phase_labels": [
+    "開く",
+    "閉じる"
+   ],
+   "beat_seconds": 0.5,
+   "camera": "front",
+   "sensor_signal": "accel",
+   "intro": "ジャンプして足を開きながら両手を頭の上へ。もう一度ジャンプして戻ります。着地はやわらかく。"
+  },
+  {
+   "file": "high_knees.vrma",
+   "name": "もも上げ",
+   "kind": "cardio",
+   "tempo_down": 1,
+   "tempo_up": 1,
+   "met": 7.5,
+   "phase_labels": [
+    "左",
+    "右"
+   ],
+   "beat_seconds": 0.5,
+   "sensor_signal": "accel",
+   "intro": "その場で、太ももが床と平行になるまで左右交互に引き上げます。腕もしっかり振りましょう。"
+  },
+  {
+   "file": "jab_cross.vrma",
+   "name": "ジャブ・クロス",
+   "kind": "cardio",
+   "tempo_down": 1,
+   "tempo_up": 1,
+   "met": 5.8,
+   "phase_labels": [
+    "ジャブ",
+    "クロス"
+   ],
+   "beat_seconds": 0.5,
+   "anim_offset": 0.25,
+   "sensor_signal": "accel",
+   "intro": "足を前後に開いて構え、前の手でジャブ、後ろの手でクロス。打ったらすぐ、あごの前に戻します。"
+  },
+  {
+   "file": "skater.vrma",
+   "name": "スケーター",
+   "kind": "cardio",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 7.5,
+   "phase_labels": [
+    "左へ",
+    "右へ"
+   ],
+   "beat_seconds": 0.5,
+   "anim_offset": 0.25,
+   "camera": "front",
+   "sensor_signal": "accel",
+   "intro": "スケートのように左右へ大きく跳び、片足で着地します。後ろの足は斜め後ろへ流します。"
+  },
+  {
+   "file": "squat_jump.vrma",
+   "name": "スクワットジャンプ",
+   "kind": "cardio",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 7.5,
+   "phase_labels": [
+    "しゃがむ",
+    "跳ぶ"
+   ],
+   "beat_seconds": 0.5,
+   "sensor_signal": "accel",
+   "intro": "しゃがんでから真上にジャンプ。着地はひざをやわらかく曲げて、音を立てないように。"
+  },
+  {
+   "file": "mountain_climber.vrma",
+   "name": "マウンテンクライマー",
+   "kind": "cardio",
+   "tempo_down": 1,
+   "tempo_up": 1,
+   "met": 7.5,
+   "phase_labels": [
+    "左ひざ",
+    "右ひざ"
+   ],
+   "beat_seconds": 0.5,
+   "rest_pose": "start",
+   "sensor_signal": "accel",
+   "camera": "side",
+   "intro": "腕立ての姿勢から、左右のひざを交互に胸へ引きつけます。お尻が上がらないように。"
+  },
+  {
+   "file": "burpee.vrma",
+   "name": "バーピー",
+   "kind": "cardio",
+   "tempo_down": 4,
+   "tempo_up": 4,
+   "met": 7.5,
+   "phase_labels": [
+    "しゃがんで腕立て",
+    "立って跳ぶ"
+   ],
+   "beat_seconds": 0.5,
+   "sensor_signal": "accel",
+   "intro": "しゃがんで手をつき、足を後ろへ伸ばして腕立ての姿勢に。足を戻して、立ち上がりながらジャンプします。"
+  },
+  {
+   "file": "lunge_right.vrma",
+   "name": "ランジ（右足前）",
+   "kind": "strength",
+   "tempo_down": 2,
+   "tempo_up": 2,
+   "met": 3.8,
+   "phase_labels": [
+    "沈む",
+    "戻る"
+   ],
+   "note": "lunge.vrma の左右反対。mirror を使えば不要"
+  },
+  {
+   "file": "idle.vrma",
+   "name": "待機",
+   "kind": "gesture"
+  },
+  {
+   "file": "wave.vrma",
+   "name": "手を振る",
+   "kind": "gesture"
+  },
+  {
+   "file": "fist_bump.vrma",
+   "name": "グータッチ",
+   "kind": "gesture"
+  },
+  {
+   "file": "cheer.vrma",
+   "name": "ガッツポーズ",
+   "kind": "gesture"
+  }
+ ]
+}

@@ -267,41 +267,41 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261211d"></script>
-<script src="core/timeline.js?v=20261211d"></script>
-<script src="core/face.js?v=20261211d"></script>
-<script src="core/sensor.js?v=20261211d"></script>
-<script src="core/look.js?v=20261211d"></script>
-<script src="core/calorie.js?v=20261211d"></script>
-<script src="core/record.js?v=20261211d"></script>
-<script src="core/lines.js?v=20261211d"></script>
-<script src="core/ai.js?v=20261211d"></script>
-<script src="core/stage.js?v=20261211d"></script>
-<script src="core/vrma.js?v=20261211d"></script>
-<script src="core/retarget.js?v=20261211d"></script>
-<script src="core/pose.js?v=20261211d"></script>
-<script src="core/speech.js?v=20261211d"></script>
-<script src="core/skirt.js?v=20261211d"></script>
-<script src="core/motion.js?v=20261211d"></script>
-<script src="core/camera.js?v=20261211d"></script>
-<script src="core/hud.js?v=20261211d"></script>
-<script src="core/datafolder.js?v=20261211d"></script>
-<script src="core/gdrive.js?v=20261211d"></script>
+<script src="core/menu.js?v=20261211e"></script>
+<script src="core/timeline.js?v=20261211e"></script>
+<script src="core/face.js?v=20261211e"></script>
+<script src="core/sensor.js?v=20261211e"></script>
+<script src="core/look.js?v=20261211e"></script>
+<script src="core/calorie.js?v=20261211e"></script>
+<script src="core/record.js?v=20261211e"></script>
+<script src="core/lines.js?v=20261211e"></script>
+<script src="core/ai.js?v=20261211e"></script>
+<script src="core/stage.js?v=20261211e"></script>
+<script src="core/vrma.js?v=20261211e"></script>
+<script src="core/retarget.js?v=20261211e"></script>
+<script src="core/pose.js?v=20261211e"></script>
+<script src="core/speech.js?v=20261211e"></script>
+<script src="core/skirt.js?v=20261211e"></script>
+<script src="core/motion.js?v=20261211e"></script>
+<script src="core/camera.js?v=20261211e"></script>
+<script src="core/hud.js?v=20261211e"></script>
+<script src="core/datafolder.js?v=20261211e"></script>
+<script src="core/gdrive.js?v=20261211e"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261211d"></script>
-<script src="ui/records.js?v=20261211d"></script>
-<script src="ui/share.js?v=20261211d"></script>
-<script src="ui/voice.js?v=20261211d"></script>
-<script src="ui/ai.js?v=20261211d"></script>
-<script src="ui/stage.js?v=20261211d"></script>
-<script src="ui/editor.js?v=20261211d"></script>
-<script src="ui/importer.js?v=20261211d"></script>
-<script src="ui/pose.js?v=20261211d"></script>
-<script src="ui/skirt.js?v=20261211d"></script>
-<script src="ui/motion.js?v=20261211d"></script>
-<script src="ui/hud.js?v=20261211d"></script>
-<script src="ui/datafolder.js?v=20261211d"></script>
-<script src="ui/gdrive.js?v=20261211d"></script>
+<script src="ui/fx.js?v=20261211e"></script>
+<script src="ui/records.js?v=20261211e"></script>
+<script src="ui/share.js?v=20261211e"></script>
+<script src="ui/voice.js?v=20261211e"></script>
+<script src="ui/ai.js?v=20261211e"></script>
+<script src="ui/stage.js?v=20261211e"></script>
+<script src="ui/editor.js?v=20261211e"></script>
+<script src="ui/importer.js?v=20261211e"></script>
+<script src="ui/pose.js?v=20261211e"></script>
+<script src="ui/skirt.js?v=20261211e"></script>
+<script src="ui/motion.js?v=20261211e"></script>
+<script src="ui/hud.js?v=20261211e"></script>
+<script src="ui/datafolder.js?v=20261211e"></script>
+<script src="ui/gdrive.js?v=20261211e"></script>
 <script type="importmap">
 {
   "imports": {
@@ -2988,13 +2988,18 @@ async function selectMenu(path, textOverride, nameOverride) {
     refreshStageList().then(applyStage);            // ステージ（メニューに指定があればそれ）
     for (const it of m.items) loadVRMA(joinPath(base, it.animation)).catch(() => {});     // 開始を待たせないよう、モーションを先に読み始める
     // メニューにモデル指定があり、まだモデルが無ければ読み込む
-    if (m.model && !vrm) {
-      const mp = joinPath(base, m.model);
-      if (await store.has(mp)) {
+    // 指定のモデルが無ければ、同梱の見本モデル（CC0）を使う（はじめて開いたときも、すぐに動かせるように）
+    if (!vrm) {
+      const want = m.model ? joinPath(base, m.model) : '';
+      const sample = joinPath(base, SAMPLE_MODEL);
+      const mp = want && await store.has(want) ? want : await store.has(sample) ? sample : '';
+      if (want && mp && mp !== want) log(`menu.model のファイルが無いので、見本のモデルを使います（${want} → ${SAMPLE_MODEL}）`, 'w');
+      if (mp) {
+        if (![...$('modelSelect').options].some(o => o.value.toLowerCase() === mp.toLowerCase())) addModelOptions([mp]);
         const opt = [...$('modelSelect').options].find(o => o.value.toLowerCase() === mp.toLowerCase());
         if (opt) $('modelSelect').value = opt.value;
         await loadVRM(store.url(mp), mp).catch(e => showError('モデル読み込みエラー', `<pre>${esc(e.message)}</pre>`));
-      } else log(`⚠ menu.model のファイルがありません: ${mp}`, 'w');
+      } else if (want) log(`⚠ menu.model のファイルがありません: ${want}`, 'w');
     }
     if (gen !== menuGen) return false;
     await loadGestures();
@@ -4426,7 +4431,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-11d';
+const BUILD = '2026-12-11e';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();
@@ -4434,6 +4439,8 @@ setCamera(currentCam, true);
 setControls('ready');
 requestAnimationFrame(frame);
 
+/** 同梱の見本モデル（VRoid のサンプル「千駄ヶ谷 篠」。CC0）。メニューの model が無いときに使う（assets から見たパス） */
+const SAMPLE_MODEL = 'models/Sendagaya_Shino.vrm';
 /** モデルだけのフォルダ（データフォルダ・Google ドライブ）：今のモデルの一覧の後ろに足す（同じ名前はひとつに） */
 function addModelOptions(list) {
   const sel = $('modelSelect'), have = new Set([...sel.options].map((o) => o.value));
@@ -4487,6 +4494,11 @@ const serverBoot = (async () => {
     fillSelect($('menuSelect'), list, '（メニュー）'); $('menuSelect').value = mp;
     const vrms = await store.listDir(pre + 'models', true);
     if (vrms) fillSelect($('modelSelect'), [...vrms].filter((n) => /\.vrm$/i.test(n) && !n.includes('/')).sort().map((n) => `${pre}models/${n}`), '（モデルを選択）');
+    else {        // 一覧の出ないサーバー（GitHub Pages など）：知っている名前だけ確かめて並べる
+      const known = [];
+      for (const n of ['model.vrm', SAMPLE_MODEL.split('/').pop()]) if (await store.has(`${pre}models/${n}`)) known.push(`${pre}models/${n}`);
+      fillSelect($('modelSelect'), known, '（モデルを選択）');
+    }
     await selectMenu(mp);
   } else fillSelect($('menuSelect'), [], '（メニュー）');
   const model = q.get('model');

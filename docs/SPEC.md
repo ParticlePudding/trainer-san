@@ -640,7 +640,9 @@ Google ドライブのパソコン版（ほかに OneDrive・Dropbox など、�
 - 設定：`settings*.json` のいちばん新しいもの（`newestSettings`）と手元を比べ、新しい方に合わせる。書くのはこの端末のファイル `settings-<端末>.json`。鍵は書かない（`stripSecrets`）。PC のデータフォルダも `settings*.json` のいちばん新しいものを読む
 - 端末の名前：はじめて開いたときに `phone-` と 6 文字の乱数を作り、`localStorage` の `trainer-san-gdrive` に保存する
 
-**GitHub Pages**：置くのはプログラム（`index.html`・`core`・`ui`・`schema`・`docs`・`README.md`）だけ。モデル・音・モーションなどはドライブから読む（再配布できないものを公開しない）。
+**GitHub Pages**：置くのはプログラム（`index.html`・`core`・`ui`・`schema`・`docs`・`README.md`）と、公開してよい見本のアセット（自作のメニュー・モーション・BGM・効果音・ステージ・台本と、CC0 の見本モデル `models/Sendagaya_Shino.vrm`）。利用者のモデル・音はドライブから読む（再配布できないものを公開しない）。
+
+**見本のモデル**：`SAMPLE_MODEL = 'models/Sendagaya_Shino.vrm'`（assets から見たパス）。メニューの `model` のファイルが無いとき（`store.has` が偽）、見本があればそれを読む（ログ `w`）。フォルダの一覧が取れない（`listDir` が null）ときは、`model.vrm`・`Sendagaya_Shino.vrm` を `store.has` で確かめてモデルの欄に入れる。
 
 ## 19. Unity への対応表（目安）
 

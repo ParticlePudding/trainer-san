@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/menu.schema.json",
+  "menu_name": "お尻まわり入門（実験用）",
+  "model": "models/model.vrm",
+  "common_voice_dir": "voice/common/",
+  "bgm": "bgm/workout_120.ogg",
+  "bgm_bpm": 120,
+  "beat_seconds": 1.0,
+  "transition_seconds": 15,
+  "items": [
+    {
+      "exercise": "スクワット",
+      "animation": "motions/squat.vrma",
+      "sets": 3,
+      "reps": 8,
+      "tempo_down": 4,
+      "tempo_up": 4,
+      "rest_seconds": 30,
+      "met": 5.0,
+      "phase_labels": [
+        "しゃがむ",
+        "立つ"
+      ],
+      "camera": "diag",
+      "voice_dir": "voice/squat/"
+    },
+    {
+      "exercise": "ランジ（左右）",
+      "animation": "motions/lunge.vrma",
+      "sets": 2,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 30,
+      "met": 3.8,
+      "phase_labels": [
+        "沈む",
+        "戻る"
+      ],
+      "mirror": "alternate",
+      "voice_dir": "voice/lunge/"
+    },
+    {
+      "exercise": "カーフレイズ",
+      "animation": "motions/calf_raise.vrma",
+      "sets": 3,
+      "reps": 12,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 30,
+      "met": 2.8,
+      "phase_labels": [
+        "かかとを上げる",
+        "下ろす"
+      ],
+      "sensor_signal": "accel",
+      "voice_dir": "voice/calf_raise/"
+    }
+  ]
+}

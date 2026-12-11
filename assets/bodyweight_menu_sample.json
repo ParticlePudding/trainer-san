@@ -1,0 +1,240 @@
+{
+  "$schema": "../schema/menu.schema.json",
+  "menu_name": "自重トレーニングいろいろ（お試し）",
+  "model": "models/model.vrm",
+  "common_voice_dir": "voice/common/",
+  "bgm": "bgm/workout_120.ogg",
+  "bgm_bpm": 120,
+  "beat_seconds": 1.0,
+  "transition_seconds": 8,
+  "items": [
+    {
+      "exercise": "スクワット",
+      "animation": "motions/squat.vrma",
+      "sets": 1,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 5.0,
+      "phase_labels": [
+        "しゃがむ",
+        "立つ"
+      ],
+      "camera": "diag"
+    },
+    {
+      "exercise": "つま先立ちスクワット",
+      "animation": "motions/toe_squat.vrma",
+      "sets": 1,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 5.0,
+      "phase_labels": [
+        "しゃがむ",
+        "立つ"
+      ]
+    },
+    {
+      "exercise": "フロントランジ（左右）",
+      "animation": "motions/front_lunge.vrma",
+      "sets": 2,
+      "reps": 6,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "踏み出して沈む",
+        "戻る"
+      ],
+      "mirror": "alternate"
+    },
+    {
+      "exercise": "リバースランジ（左右）",
+      "animation": "motions/reverse_lunge.vrma",
+      "sets": 2,
+      "reps": 6,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "引いて沈む",
+        "戻る"
+      ],
+      "mirror": "alternate"
+    },
+    {
+      "exercise": "サイドランジ（左右）",
+      "animation": "motions/side_lunge.vrma",
+      "sets": 2,
+      "reps": 6,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "横に沈む",
+        "戻る"
+      ],
+      "camera": "front",
+      "mirror": "alternate"
+    },
+    {
+      "exercise": "カーフレイズ",
+      "animation": "motions/calf_raise.vrma",
+      "sets": 1,
+      "reps": 12,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 20,
+      "met": 2.8,
+      "phase_labels": [
+        "かかとを上げる",
+        "下ろす"
+      ],
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "プッシュアップ",
+      "animation": "motions/push_up.vrma",
+      "sets": 1,
+      "reps": 6,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 3.8,
+      "phase_labels": [
+        "下ろす",
+        "押し上げる"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "膝つき腕立て伏せ",
+      "animation": "motions/knee_push_up.vrma",
+      "sets": 1,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 3.8,
+      "phase_labels": [
+        "下ろす",
+        "押し上げる"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ナロープッシュアップ",
+      "animation": "motions/narrow_push_up.vrma",
+      "sets": 1,
+      "reps": 6,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 3.8,
+      "phase_labels": [
+        "脇をしめて下ろす",
+        "押し上げる"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ボディーアーチ",
+      "animation": "motions/superman.vrma",
+      "sets": 1,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 3.5,
+      "phase_labels": [
+        "手足を浮かす",
+        "下ろす"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ドンキーキック（左右）",
+      "animation": "motions/donkey_kick.vrma",
+      "sets": 2,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.5,
+      "phase_labels": [
+        "蹴り上げる",
+        "戻す"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel",
+      "mirror": "alternate"
+    },
+    {
+      "exercise": "マウンテンクライマー",
+      "animation": "motions/mountain_climber.vrma",
+      "sets": 1,
+      "reps": 16,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "beat_seconds": 0.5,
+      "rest_seconds": 20,
+      "met": 7.5,
+      "phase_labels": [
+        "左ひざ",
+        "右ひざ"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "フロントクランチ",
+      "animation": "motions/crunch.vrma",
+      "sets": 1,
+      "reps": 10,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 2.8,
+      "phase_labels": [
+        "おへそを見る",
+        "戻す"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "レッグレイズ",
+      "animation": "motions/leg_raise.vrma",
+      "sets": 1,
+      "reps": 8,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 20,
+      "met": 2.8,
+      "phase_labels": [
+        "脚を上げる",
+        "下ろす"
+      ],
+      "camera": "side",
+      "rest_pose": "start",
+      "sensor_signal": "accel"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../schema/menu.schema.json",
+  "menu_name": "有酸素サーキット（お試し）",
+  "stage": "stages/live.glb",
+  "model": "models/model.vrm",
+  "common_voice_dir": "voice/common/",
+  "description": "30秒動いて15秒休む、を繰り返す有酸素メニュー。BGM（140 BPM）の拍に合わせて動きます。",
+  "bgm": "bgm/cardio_140.ogg",
+  "bgm_bpm": 140,
+  "transition_seconds": 15,
+  "items": [
+    {
+      "exercise": "その場足踏み（ウォームアップ）",
+      "animation": "motions/march.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "左",
+        "右"
+      ],
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ステップタッチ（左）",
+      "animation": "motions/step_touch.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "横へ",
+        "戻る"
+      ],
+      "camera": "front",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ステップタッチ（右）",
+      "animation": "motions/step_touch.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "横へ",
+        "戻る"
+      ],
+      "camera": "front",
+      "sensor_signal": "accel",
+      "mirror": true
+    },
+    {
+      "exercise": "ジャンピングジャック",
+      "animation": "motions/jumping_jack.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 15,
+      "met": 7.5,
+      "phase_labels": [
+        "開く",
+        "閉じる"
+      ],
+      "camera": "front",
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "ジャブ・クロス",
+      "animation": "motions/jab_cross.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 15,
+      "met": 5.8,
+      "phase_labels": [
+        "ジャブ",
+        "クロス"
+      ],
+      "sensor_signal": "accel",
+      "anim_offset": 0.25
+    },
+    {
+      "exercise": "もも上げ",
+      "animation": "motions/high_knees.vrma",
+      "sets": 1,
+      "duration_seconds": 20,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 15,
+      "met": 7.5,
+      "phase_labels": [
+        "左",
+        "右"
+      ],
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "スケーター",
+      "animation": "motions/skater.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 7.5,
+      "phase_labels": [
+        "左へ",
+        "右へ"
+      ],
+      "camera": "front",
+      "sensor_signal": "accel",
+      "anim_offset": 0.25
+    },
+    {
+      "exercise": "スクワットジャンプ",
+      "animation": "motions/squat_jump.vrma",
+      "sets": 1,
+      "duration_seconds": 20,
+      "tempo_down": 2,
+      "tempo_up": 2,
+      "rest_seconds": 15,
+      "met": 7.5,
+      "phase_labels": [
+        "しゃがむ",
+        "跳ぶ"
+      ],
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "バーピー",
+      "animation": "motions/burpee.vrma",
+      "sets": 1,
+      "duration_seconds": 20,
+      "tempo_down": 4,
+      "tempo_up": 4,
+      "rest_seconds": 15,
+      "met": 7.5,
+      "phase_labels": [
+        "しゃがんで腕立て",
+        "立って跳ぶ"
+      ],
+      "sensor_signal": "accel"
+    },
+    {
+      "exercise": "その場足踏み（クールダウン）",
+      "animation": "motions/march.vrma",
+      "sets": 1,
+      "duration_seconds": 30,
+      "tempo_down": 1,
+      "tempo_up": 1,
+      "rest_seconds": 15,
+      "met": 3.8,
+      "phase_labels": [
+        "左",
+        "右"
+      ],
+      "sensor_signal": "accel"
+    }
+  ]
+}

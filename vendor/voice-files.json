@@ -1,0 +1,221 @@
+{
+"version": "tsukuyomi-6lang-fp16+piper-plus-0.9.1+ort-1.31.1",
+"files": [
+{
+"path": "vendor/piper-plus/src/phonemizer-compat.js",
+"bytes": 430
+},
+{
+"path": "vendor/piper-plus-g2p/data/sv_function_words.json",
+"bytes": 485
+},
+{
+"path": "vendor/piper-plus-g2p/src/sanitize.js",
+"bytes": 1261
+},
+{
+"path": "vendor/piper-plus/src/sanitize.js",
+"bytes": 1599
+},
+{
+"path": "vendor/piper-plus/src/audio-worklet-processor.js",
+"bytes": 1937
+},
+{
+"path": "vendor/piper-plus/src/resampler.js",
+"bytes": 1986
+},
+{
+"path": "vendor/piper-plus/src/benchmark.js",
+"bytes": 2262
+},
+{
+"path": "vendor/piper-plus/src/phonemizer/composite-phonemizer.js",
+"bytes": 2848
+},
+{
+"path": "vendor/piper-plus/src/onnx-input-contract.js",
+"bytes": 3096
+},
+{
+"path": "vendor/piper-plus/src/phonemizer/js-g2p-adapter.js",
+"bytes": 3327
+},
+{
+"path": "vendor/piper-plus-g2p/src/en/cmudict.js",
+"bytes": 3413
+},
+{
+"path": "vendor/piper-plus-g2p/src/zh/loanword.js",
+"bytes": 3637
+},
+{
+"path": "vendor/piper-plus/src/memory-pool.js",
+"bytes": 3716
+},
+{
+"path": "vendor/piper-plus/src/webgpu-session-manager.js",
+"bytes": 4468
+},
+{
+"path": "vendor/piper-plus-g2p/src/encode.js",
+"bytes": 5344
+},
+{
+"path": "vendor/piper-plus-g2p/data/zh_en_loanword.json",
+"bytes": 5466
+},
+{
+"path": "vendor/piper-plus-g2p/src/zh/pinyin-dict.js",
+"bytes": 5873
+},
+{
+"path": "vendor/piper-plus-g2p/src/ja/phoneme-extract.js",
+"bytes": 6019
+},
+{
+"path": "vendor/piper-plus-g2p/src/ja/index.js",
+"bytes": 6394
+},
+{
+"path": "vendor/piper-plus/src/audio-backend-factory.js",
+"bytes": 6398
+},
+{
+"path": "vendor/piper-plus-g2p/src/latin-common/index.js",
+"bytes": 6737
+},
+{
+"path": "tts/tsukuyomi/config.json",
+"bytes": 6901
+},
+{
+"path": "tts/tsukuyomi/tsukuyomi-chan-6lang-fp16.onnx.json",
+"bytes": 6901
+},
+{
+"path": "vendor/piper-plus/src/audio-result.js",
+"bytes": 7222
+},
+{
+"path": "vendor/piper-plus-g2p/src/pua-map.js",
+"bytes": 7459
+},
+{
+"path": "vendor/piper-plus-g2p/src/custom-dictionary.js",
+"bytes": 7816
+},
+{
+"path": "vendor/piper-plus/src/streaming-pipeline.js",
+"bytes": 8645
+},
+{
+"path": "vendor/piper-plus-g2p/src/zh/index.js",
+"bytes": 9174
+},
+{
+"path": "vendor/piper-plus/src/cache-manager.js",
+"bytes": 9190
+},
+{
+"path": "vendor/piper-plus/src/kaldi-fbank.js",
+"bytes": 9383
+},
+{
+"path": "vendor/piper-plus/src/timing.js",
+"bytes": 11321
+},
+{
+"path": "vendor/piper-plus/src/phonemizer/rust-wasm-adapter.js",
+"bytes": 11352
+},
+{
+"path": "vendor/piper-plus/src/short-text.js",
+"bytes": 11835
+},
+{
+"path": "vendor/piper-plus-g2p/src/zh/pinyin.js",
+"bytes": 12178
+},
+{
+"path": "vendor/piper-plus-g2p/src/ssml.js",
+"bytes": 12701
+},
+{
+"path": "vendor/piper-plus-g2p/src/dict-loader.js",
+"bytes": 14030
+},
+{
+"path": "vendor/piper-plus-g2p/src/en/normalize.js",
+"bytes": 14641
+},
+{
+"path": "vendor/piper-plus/src/speaker-encoder.js",
+"bytes": 14936
+},
+{
+"path": "vendor/piper-plus-g2p/src/ko/index.js",
+"bytes": 17791
+},
+{
+"path": "vendor/piper-plus-g2p/src/index.js",
+"bytes": 17892
+},
+{
+"path": "vendor/piper-plus-g2p/src/detect.js",
+"bytes": 18290
+},
+{
+"path": "vendor/piper-plus-g2p/src/en/index.js",
+"bytes": 18803
+},
+{
+"path": "vendor/piper-plus/dist/rust-wasm/piper_plus_wasm.js",
+"bytes": 23225
+},
+{
+"path": "vendor/piper-plus/src/model-manager.js",
+"bytes": 23304
+},
+{
+"path": "vendor/ort/ort-wasm-simd-threaded.mjs",
+"bytes": 24738
+},
+{
+"path": "vendor/piper-plus-g2p/src/es/index.js",
+"bytes": 26047
+},
+{
+"path": "vendor/piper-plus-g2p/src/sv/index.js",
+"bytes": 27962
+},
+{
+"path": "vendor/piper-plus-g2p/src/pt/index.js",
+"bytes": 30309
+},
+{
+"path": "vendor/piper-plus-g2p/src/fr/index.js",
+"bytes": 32252
+},
+{
+"path": "vendor/piper-plus/src/index.js",
+"bytes": 42185
+},
+{
+"path": "vendor/ort/ort.wasm.bundle.min.mjs",
+"bytes": 77024
+},
+{
+"path": "vendor/ort/ort-wasm-simd-threaded.wasm",
+"bytes": 14848852
+},
+{
+"path": "tts/tsukuyomi/tsukuyomi-chan-6lang-fp16.onnx",
+"bytes": 39652717
+},
+{
+"path": "vendor/piper-plus/dist/rust-wasm/piper_plus_wasm_bg.wasm",
+"bytes": 60130163
+}
+]
+}

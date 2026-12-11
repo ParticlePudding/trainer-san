@@ -290,10 +290,57 @@
   };
   let piperP = null;
   const abs = (u) => new URL(u, root.location.href).href;
-  /** 読みこむ（1 回だけ）。onProgress(文章) */
+  /* 部品とモデルは、利用者が「声のモデルを読みこむ」を押したときだけダウンロードし、端末に保存する（Cache Storage）。
+   * 保存したものは sw.js（サービスワーカー）が返すので、次からはネットに出ない */
+  const VOICE_CACHE = 'trainer-san-voice-v1', VOICE_PREFIX = 'trainer-san-voice-', MANIFEST = 'vendor/voice-files.json';
+  const canStore = () => root.location.protocol !== 'file:' && !!root.caches && !!root.isSecureContext;
+  /** サービスワーカーを登録する（http(s) のときだけ） */
+  function registerWorker() {
+    if (!canStore() || !root.navigator.serviceWorker) return Promise.resolve(null);
+    return root.navigator.serviceWorker.register('sw.js').catch(() => null);
+  }
+  /** 端末に保存してあるか */
+  async function piperReady() {
+    if (!canStore()) return false;
+    try {
+      const c = await caches.open(VOICE_CACHE);
+      for (const u of [PIPER.model, PIPER.g2p.replace(/\.js$/, '_bg.wasm'), PIPER.ortDir + 'ort-wasm-simd-threaded.wasm']) if (!(await c.match(abs(u)))) return false;
+      return true;
+    } catch { return false; }
+  }
+  /** ダウンロードして保存する。onProgress(読んだバイト, 全体のバイト)。signal で中止できる */
+  async function piperDownload(onProgress, signal) {
+    if (!canStore()) throw new Error('この開き方では保存できません（https か http://localhost で開いてください）');
+    const man = await (await fetch(abs(MANIFEST), { cache: 'no-store', signal })).json();
+    const total = man.files.reduce((a, f) => a + f.bytes, 0);
+    const c = await caches.open(VOICE_CACHE);
+    let got = 0;
+    for (const f of man.files) {
+      const url = abs(f.path);
+      const r = await fetch(url, { cache: 'no-store', signal });
+      if (!r.ok) throw new Error(`${f.path} を読みこめませんでした（${r.status}）`);
+      const reader = r.body.getReader(), parts = [];
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; try { onProgress && onProgress(got, total); } catch {} }
+      const type = r.headers.get('Content-Type') || (/\.m?js$/.test(f.path) ? 'text/javascript' : /\.wasm$/.test(f.path) ? 'application/wasm' : /\.json$/.test(f.path) ? 'application/json' : 'application/octet-stream');
+      await c.put(url, new Response(new Blob(parts, { type }), { headers: { 'Content-Type': type } }));
+    }
+    await registerWorker();
+    return total;
+  }
+  /** 保存したものを消す */
+  async function piperRemove() {
+    piperP = null;
+    if (!root.caches) return;
+    for (const k of await caches.keys()) if (k.startsWith(VOICE_PREFIX)) await caches.delete(k);
+  }
+  /** 読みこむ（1 回だけ）。端末に保存していなければ、ダウンロードはしないで失敗する。onProgress(文章) */
   function piperLoad(onProgress) {
     if (!piperP) piperP = (async () => {
       if (root.location.protocol === 'file:') throw new Error('ファイルを直接開いたときは使えません（http://localhost などで開いてください）');
+      if (!(await piperReady())) throw Object.assign(new Error('つくよみちゃんの声のモデルを、まだ読みこんでいません（⚙ 準備 → 声・字幕）'), { notReady: true });
+      // 保存したものをサービスワーカーが返すように、このページを受け持つまで少し待つ
+      const sw = root.navigator.serviceWorker;
+      if (sw && !sw.controller) { await registerWorker(); await Promise.race([new Promise((r) => sw.addEventListener('controllerchange', r, { once: true })), new Promise((r) => setTimeout(r, 3000))]); }
       const say = (m) => { try { onProgress && onProgress(m); } catch {} };
       say('部品を読みこんでいます');
       const ort = await import(abs(PIPER.ort));
@@ -315,10 +362,10 @@
     const r = await tts.synthesize(String(text), { language: 'ja', lengthScale: 1 / Math.max(0.5, Math.min(2, speed)) });
     return { samples: r.samples, sampleRate: r.sampleRate || 22050 };
   }
-  /** モデルのファイルがこのサイトにあるか */
+  /** モデルのファイルがこのサイトにあるか（大きさを調べるだけで、ダウンロードはしない） */
   async function piperAvailable() {
     if (root.location.protocol === 'file:') return false;
-    try { const r = await fetch(abs(PIPER.model), { method: 'HEAD' }); return r.ok; } catch { return false; }
+    try { const r = await fetch(abs(MANIFEST), { cache: 'no-store' }); if (!r.ok) return false; const m = await r.json(); return m.files.reduce((a, f) => a + f.bytes, 0); } catch { return false; }
   }
   /** Float32 の音声を WAV（16bit・1ch）のバイト列に */
   function toWav(samples, rate) {
@@ -330,6 +377,6 @@
     return buf;
   }
 
-  UI.tts = { supported: !!synth, voices, diag, piperLoad, piperSynth, piperAvailable, toWav, PIPER, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
+  UI.tts = { supported: !!synth, voices, diag, piperLoad, piperSynth, piperAvailable, piperReady, piperDownload, piperRemove, registerWorker, toWav, PIPER, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
     irConnect, irSynth, clipGet, clipPut, clipDelete, clipStats, clipClear, trimSilence };
 })(window);

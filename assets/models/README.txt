@@ -1,7 +1,10 @@
 models フォルダ
 
-■ 同梱の見本モデル：Sendagaya_Shino.vrm（千駄ヶ谷 篠）
-  VRoid Studio のサンプルモデル。ライセンスは CC0（著作権放棄）で、VRM のファイル情報にも licenseName: CC0 と書かれています。
+■ 同梱の見本モデル：Sendagaya_Shino_spats.vrm（千駄ヶ谷 篠・スパッツ版）
+  VRoid Studio のサンプルモデル「千駄ヶ谷 篠」に、スカートの下の黒いスパッツを描き足したものです
+  （体のテクスチャの、下着から太ももの上の部分を黒く塗っただけ。形・骨・揺れものは元のまま）。
+  元のモデルのライセンスは CC0（著作権放棄）で、VRM のファイル情報にも licenseName: CC0 と書かれています。
+  CC0 なので、作り変えて配布してかまいません。このスパッツ版も CC0 とします。
   出典：VRoid 公式ヘルプ「VRoid Studio のサンプルモデルに利用条件はありますか？」
         https://vroid.pixiv.help/hc/ja/articles/4402614652569
   メニューの "model" に書いたファイルが無いときに、このモデルを使います。

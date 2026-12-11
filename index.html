@@ -267,41 +267,41 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261211e"></script>
-<script src="core/timeline.js?v=20261211e"></script>
-<script src="core/face.js?v=20261211e"></script>
-<script src="core/sensor.js?v=20261211e"></script>
-<script src="core/look.js?v=20261211e"></script>
-<script src="core/calorie.js?v=20261211e"></script>
-<script src="core/record.js?v=20261211e"></script>
-<script src="core/lines.js?v=20261211e"></script>
-<script src="core/ai.js?v=20261211e"></script>
-<script src="core/stage.js?v=20261211e"></script>
-<script src="core/vrma.js?v=20261211e"></script>
-<script src="core/retarget.js?v=20261211e"></script>
-<script src="core/pose.js?v=20261211e"></script>
-<script src="core/speech.js?v=20261211e"></script>
-<script src="core/skirt.js?v=20261211e"></script>
-<script src="core/motion.js?v=20261211e"></script>
-<script src="core/camera.js?v=20261211e"></script>
-<script src="core/hud.js?v=20261211e"></script>
-<script src="core/datafolder.js?v=20261211e"></script>
-<script src="core/gdrive.js?v=20261211e"></script>
+<script src="core/menu.js?v=20261212a"></script>
+<script src="core/timeline.js?v=20261212a"></script>
+<script src="core/face.js?v=20261212a"></script>
+<script src="core/sensor.js?v=20261212a"></script>
+<script src="core/look.js?v=20261212a"></script>
+<script src="core/calorie.js?v=20261212a"></script>
+<script src="core/record.js?v=20261212a"></script>
+<script src="core/lines.js?v=20261212a"></script>
+<script src="core/ai.js?v=20261212a"></script>
+<script src="core/stage.js?v=20261212a"></script>
+<script src="core/vrma.js?v=20261212a"></script>
+<script src="core/retarget.js?v=20261212a"></script>
+<script src="core/pose.js?v=20261212a"></script>
+<script src="core/speech.js?v=20261212a"></script>
+<script src="core/skirt.js?v=20261212a"></script>
+<script src="core/motion.js?v=20261212a"></script>
+<script src="core/camera.js?v=20261212a"></script>
+<script src="core/hud.js?v=20261212a"></script>
+<script src="core/datafolder.js?v=20261212a"></script>
+<script src="core/gdrive.js?v=20261212a"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261211e"></script>
-<script src="ui/records.js?v=20261211e"></script>
-<script src="ui/share.js?v=20261211e"></script>
-<script src="ui/voice.js?v=20261211e"></script>
-<script src="ui/ai.js?v=20261211e"></script>
-<script src="ui/stage.js?v=20261211e"></script>
-<script src="ui/editor.js?v=20261211e"></script>
-<script src="ui/importer.js?v=20261211e"></script>
-<script src="ui/pose.js?v=20261211e"></script>
-<script src="ui/skirt.js?v=20261211e"></script>
-<script src="ui/motion.js?v=20261211e"></script>
-<script src="ui/hud.js?v=20261211e"></script>
-<script src="ui/datafolder.js?v=20261211e"></script>
-<script src="ui/gdrive.js?v=20261211e"></script>
+<script src="ui/fx.js?v=20261212a"></script>
+<script src="ui/records.js?v=20261212a"></script>
+<script src="ui/share.js?v=20261212a"></script>
+<script src="ui/voice.js?v=20261212a"></script>
+<script src="ui/ai.js?v=20261212a"></script>
+<script src="ui/stage.js?v=20261212a"></script>
+<script src="ui/editor.js?v=20261212a"></script>
+<script src="ui/importer.js?v=20261212a"></script>
+<script src="ui/pose.js?v=20261212a"></script>
+<script src="ui/skirt.js?v=20261212a"></script>
+<script src="ui/motion.js?v=20261212a"></script>
+<script src="ui/hud.js?v=20261212a"></script>
+<script src="ui/datafolder.js?v=20261212a"></script>
+<script src="ui/gdrive.js?v=20261212a"></script>
 <script type="importmap">
 {
   "imports": {
@@ -462,6 +462,7 @@
     <div class="row">音声 <select id="ttsVoice"></select></div>
     <div class="row">速さ <input id="ttsRate" type="range" min="0.7" max="1.6" step="0.05" value="1.1"> <button id="ttsTest" class="btn s">試す</button></div>
     <div class="small" id="ttsInfo"></div>
+    <label class="row small hidden" id="ttsOnlineRow"><input id="ttsOnline" type="checkbox"> 端末の「ネットを使う音声」も使う（セリフの文章が、その音声の会社に送られます）</label>
   </div>
   <div id="ttsVvBox" class="hidden">
     <div class="row">URL <input id="vvUrl" type="text" value="http://127.0.0.1:50021"></div>
@@ -1824,8 +1825,10 @@ function scriptKey(path) {
 const ttsMode = () => $('ttsMode').value;      // browser | voicevox | irodori | off
 const isSynth = (mode = ttsMode()) => mode === 'voicevox' || mode === 'irodori';      // 前もって音声を作っておく方式か
 const ttsRate = () => +$('ttsRate').value || 1;
-const ttsOpt = (rate) => ({ voiceURI: $('ttsVoice').value, rate: rate || ttsRate(), volume: Math.min(1, +$('volVoice').value * +$('volume').value) });
-const ttsReady = () => ttsMode() === 'browser' && UI.tts.voices().length > 0;
+/** 端末の中で動く読み上げ音声だけを使うか（既定。ネットを使う音声は、利用者が選んだときだけ） */
+const ttsLocalOnly = () => !$('ttsOnline').checked;
+const ttsOpt = (rate) => ({ localOnly: ttsLocalOnly(), voiceURI: $('ttsVoice').value, rate: rate || ttsRate(), volume: Math.min(1, +$('volVoice').value * +$('volume').value) });
+const ttsReady = () => ttsMode() === 'browser' && UI.tts.voices(ttsLocalOnly()).length > 0;
 const TTS_LEAD = 0.15;        // PCの読み上げは、話し始めてから声が出るまで 0.13〜0.2 秒かかる（Windows 11 で実測。音声によって違う）。カウントはその分だけ早く話し始める
 /** カウントを何秒早く話し始めるか：この音声での実測（＋画面の更新待ちの平均 0.01 秒）。まだ測れていなければ既定値 */
 const ttsLead = () => { const l = UI.tts.lag($('ttsVoice').value); return l ? Math.min(0.35, Math.max(0.08, l + 0.01)) : TTS_LEAD; };
@@ -1987,7 +1990,7 @@ async function prepareMenu() {
     const errors = [];
     const items = [];
     const mode = ttsMode();
-    if (mode === 'browser' && !UI.tts.voices().length) log('－ PCに日本語の読み上げ音声が見つからないため、音声ファイルが無いセリフは字幕だけになります', 'w');
+    if (mode === 'browser' && !UI.tts.voices(ttsLocalOnly()).length) log('－ この端末に日本語の読み上げ音声が見つからないため、音声ファイルが無いセリフは字幕だけになります（⚙ 準備 → 声・字幕）', 'w');
     for (const it of menu.items) loadVRMA(joinPath(menuBase, it.animation)).catch(() => {});     // モーションは先にまとめて読み始める
     // 効果音と BGM も、ほかの確認と並行して読み込む
     const seDir = joinPath(menuBase, menu.se_dir || TC.menu.DEFAULTS.menu.se_dir);
@@ -2762,7 +2765,7 @@ addEventListener('keydown', (e) => {
 /* ---------- 設定の保存（このPCのブラウザの中だけ） ---------- */
 const SETTING_IDS = {   // 要素の id → 種類
   volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num',
-  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
+  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
   weight: 'num', finaleOn: 'chk', judgeOn: 'chk', floorCol: 'chk', lifeAmp: 'num', skirtGuard: 'str', skirtRadius: 'num', skirtFront: 'num', skirtStiff: 'num', stageFx: 'num', floorShadowMode: 'str', camShow: 'chk', camHigh: 'num', camLow: 'num', autoPause: 'chk', keepAwake: 'chk', aiOn: 'chk', aiEndpoint: 'str', aiModel: 'str', aiChar: 'str', aiKeySave: 'chk',
 };
 const OLD_KEYS = { volume: 'volume', beep: 'beepFill', mirror: 'mirror', bg: 'bgColor', light: 'brightness', shadowDepth: 'shadowDepth', lightFollow: 'lightFollow', fps: 'showFps', graph: 'showGraph', thHigh: 'thHigh', thLow: 'thLow' };
@@ -2817,6 +2820,7 @@ function loadSettings() {
     savedVoice = s.ttsVoice || '';
     if (typeof s.stage === 'string' && s.stage) savedStage = s.stage;
     // 読み上げ音声の一覧がもう出来ていれば、保存してあった音声を選び直す（一覧が先に出来る環境では、ここで直さないと選択が最初の音声に戻ってしまう）
+    if (typeof fillVoices === 'function') fillVoices();
     if (savedVoice && [...$('ttsVoice').options].some((o) => o.value === savedVoice)) $('ttsVoice').value = savedVoice;
     if (s.vvSpeaker) { const o = document.createElement('option'); o.value = s.vvSpeaker.id; o.textContent = s.vvSpeaker.label; $('vvSpeaker').appendChild(o); }
     if (s.irVoice && s.irVoice.id) {
@@ -2875,15 +2879,22 @@ $('irVoice').addEventListener('change', () => { applySettings(); saveSettings();
 
 /* ---------- 読み上げ音声の選択 ---------- */
 function fillVoices() {
-  const vs = UI.tts.voices(), sel = $('ttsVoice'), cur = sel.value || savedVoice;
+  const vs = UI.tts.voices(ttsLocalOnly()), sel = $('ttsVoice'), cur = sel.value || savedVoice;
+  const nOnline = UI.tts.voices(false).length - UI.tts.voices(true).length;     // ネットを使う日本語の音声の数
+  $('ttsOnlineRow').classList.toggle('hidden', !nOnline && !$('ttsOnline').checked);
   sel.innerHTML = '';
   for (const v of vs) { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name; sel.appendChild(o); }
   if (cur && vs.some((v) => v.voiceURI === cur)) sel.value = cur;
-  $('ttsInfo').textContent = vs.length ? 'PCに入っている音声だけを使います（文章は外部に送られません）。'
-    : 'PCに日本語の読み上げ音声が見つかりません。Windows の「設定 → 時刻と言語 → 音声」で日本語の音声を追加すると使えます。';
+  const phone = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  $('ttsInfo').textContent = !vs.length
+    ? (phone ? 'この端末の中で動く日本語の読み上げ音声が見つかりません。Android は「設定 → システム → 言語 → 音声出力（テキスト読み上げ）」で、Google の音声サービスの日本語の音声データを入れると使えます。' + (nOnline ? '下の「ネットを使う音声」の項目を入れても話せます。' : '')
+      : 'PCに日本語の読み上げ音声が見つかりません。Windows の「設定 → 時刻と言語 → 音声」で日本語の音声を追加すると使えます。' + (nOnline ? '下の「ネットを使う音声」の項目を入れても話せます。' : ''))
+    : $('ttsOnline').checked ? 'ネットを使う音声も選べます（その音声を選ぶと、セリフの文章が外部に送られます）。'
+    : 'この端末の中で動く音声だけを使います（文章は外部に送られません）。';
 }
 fillVoices();
 window.speechSynthesis?.addEventListener?.('voiceschanged', fillVoices);
+$('ttsOnline').addEventListener('change', () => { fillVoices(); saveSettings(); });
 $('ttsTest').onclick = () => { UI.tts.cancel(); UI.tts.speak('こんにちは。今日も一緒にがんばりましょう。', ttsOpt()); };
 $('vvConnect').onclick = async () => {
   $('vvInfo').textContent = '接続中…'; $('vvInfo').style.color = '';
@@ -2989,7 +3000,7 @@ async function selectMenu(path, textOverride, nameOverride) {
     for (const it of m.items) loadVRMA(joinPath(base, it.animation)).catch(() => {});     // 開始を待たせないよう、モーションを先に読み始める
     // メニューにモデル指定があり、まだモデルが無ければ読み込む
     // 指定のモデルが無ければ、同梱の見本モデル（CC0）を使う（はじめて開いたときも、すぐに動かせるように）
-    if (!vrm) {
+    if (!vrm && !bootModel) {
       const want = m.model ? joinPath(base, m.model) : '';
       const sample = joinPath(base, SAMPLE_MODEL);
       const mp = want && await store.has(want) ? want : await store.has(sample) ? sample : '';
@@ -4431,7 +4442,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-11e';
+const BUILD = '2026-12-12a';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();
@@ -4439,8 +4450,10 @@ setCamera(currentCam, true);
 setControls('ready');
 requestAnimationFrame(frame);
 
-/** 同梱の見本モデル（VRoid のサンプル「千駄ヶ谷 篠」。CC0）。メニューの model が無いときに使う（assets から見たパス） */
-const SAMPLE_MODEL = 'models/Sendagaya_Shino.vrm';
+/** 同梱の見本モデル（VRoid のサンプル「千駄ヶ谷 篠」にスパッツを描き足したもの。CC0）。メニューの model が無いときに使う（assets から見たパス） */
+const SAMPLE_MODEL = 'models/Sendagaya_Shino_spats.vrm';
+/** URL の ?model= で指定されたモデル（はじめの読みこみでは、メニューの model や見本より優先する） */
+let bootModel = new URLSearchParams(location.search).get('model') || '';
 /** モデルだけのフォルダ（データフォルダ・Google ドライブ）：今のモデルの一覧の後ろに足す（同じ名前はひとつに） */
 function addModelOptions(list) {
   const sel = $('modelSelect'), have = new Set([...sel.options].map((o) => o.value));
@@ -4504,7 +4517,7 @@ const serverBoot = (async () => {
   const model = q.get('model');
   if (model && !vrm) await loadVRM(model, model).catch(e => showError('モデル読み込みエラー', `<pre>${esc(e.message)}</pre>`));
   if (model) { const o = [...$('modelSelect').options].find((x) => x.value.toLowerCase() === model.toLowerCase()); if (o) $('modelSelect').value = o.value; }
-})();
+})().finally(() => { bootModel = ''; });
 // 前に選んだデータフォルダがあれば、サーバーモードの読みこみのあとでつなぐ（データフォルダの中身を優先）
 serverBoot.catch(() => {}).finally(async () => {
   if (isBusy()) return;

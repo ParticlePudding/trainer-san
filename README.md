@@ -149,7 +149,7 @@ trainer-san/
    ├─ cardio_menu_sample.json      … 有酸素サーキット10種（約7分）
    ├─ ringcon_menu_sample.json     … リングコンを使う3種
    ├─ models/
-   │   ├─ Sendagaya_Shino.vrm … 見本のモデル（VRoid のサンプル。CC0）
+   │   ├─ Sendagaya_Shino_spats.vrm … 見本のモデル（VRoid のサンプルにスパッツを描き足したもの。CC0）
    │   └─ model.vrm         … ★ここにVRMを置く（名前は model.vrm 推奨）
    ├─ motions/              … モーション30種と一覧（catalog.json）
    ├─ stages/               … ステージ3種（studio.glb / live.glb / park.glb）と一覧（catalog.json）
@@ -1077,9 +1077,15 @@ Windows 11・GeForce RTX 5070 Ti・Python 3.14 のPCで、`start_server.bat` か
 
 ---
 
+### スパッツ版の見本モデル・スマホの読み上げ（2026-12-12a の版）
+
+- 見本のモデルを、スカートの下に黒いスパッツをはいた版（`Sendagaya_Shino_spats.vrm`）に替えました。元の「千駄ヶ谷 篠」が CC0 なので、作り変えて配布できます。体のテクスチャの、下着から太ももの上までを黒く塗っただけで、形や骨は元のままです
+- スマホ（Android など）で、日本語の読み上げ音声が「ネットを使う音声」しか無いときに、字幕だけになっていました。「⚙ 準備」→「声・字幕」の「端末の『ネットを使う音声』も使う」を入れると、その音声で話します（セリフの文章がその音声の会社に送られるので、入れたときだけ）。端末の中で動く日本語の音声を入れれば、この項目は要りません（Android：「設定 → システム → 言語 → 音声出力（テキスト読み上げ）」で、Google の音声サービスの日本語の音声データ）
+- URL の `?model=` で指定したモデルが、メニューの `model` より後回しになっていたのを直しました
+
 ### 見本のモデルを同梱（2026-12-11e の版）
 
-- 開いた時点で動かせるように、見本のモデル `assets/models/Sendagaya_Shino.vrm`（VRoid のサンプル「千駄ヶ谷 篠」。ライセンス CC0。入手元：VRoid Hub ヘルプ「サンプルモデル」）を同梱しました。クレジットは `assets/models/README.txt`
+- 開いた時点で動かせるように、見本のモデル `assets/models/Sendagaya_Shino_spats.vrm`（VRoid のサンプル「千駄ヶ谷 篠」。ライセンス CC0。入手元：VRoid Hub ヘルプ「サンプルモデル」）を同梱しました。クレジットは `assets/models/README.txt`
 - メニューの `model`（例：`models/model.vrm`）が無いときは、見本のモデルを使います（ログに出ます）
 - フォルダの一覧が取れないサーバー（GitHub Pages）でも、`model.vrm` と見本のモデルを名前で探して、モデルの欄に出します
 - GitHub Pages の公開物に、見本のアセット（メニュー・モーション・BGM・効果音・ステージ・台本）を入れました。どれもこのアプリ用に作ったものか CC0 です

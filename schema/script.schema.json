@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/trainer-san/script.schema.json",
+  "title": "トレーナーさん 台本",
+  "description": "字幕・読み上げ・音声ファイル作成の元になる文章。キーは音声ファイルのパス（メニューJSONのあるフォルダからの相対パス・拡張子なし）。例: \"voice/common/ready\"。値を配列にすると、音声ファイルが無いときにその中からランダムに選ぶ。",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": {
+    "oneOf": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      }
+    ]
+  }
+}

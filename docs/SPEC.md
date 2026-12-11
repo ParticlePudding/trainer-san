@@ -113,6 +113,8 @@ Unity などへ移植するときは、この文書と `core/` のコードを�
 
 音声ファイルが無いセリフは、設定に応じて ①OSの読み上げ ②ローカルの音声合成エンジンで作った音声（ファイルと同じ扱い）③字幕だけ（表示時間 `clamp(1.5 + 文字数×0.07, 2, 6)` 秒）。
 
+**つくよみちゃんの声（`ttsMode = 'piper'`）**：piper-plus 0.9.1 ＋ onnxruntime-web 1.31.1（WASM・1 スレッド。`crossOriginIsolated` なら最大 4）を `vendor/` から動的 import し、モデル `tts/tsukuyomi/tsukuyomi-chan-6lang-fp16.onnx`（設定は同じフォルダの `config.json`）を読む。前もって作る方式（`isSynth`）の 1 つで、`piperBuffer(text, speed)` が WAV にして保存（`clipPut`、鍵 `piper|tsukuyomi-6lang-fp16|速さ|文章`）→ `decodeAudioData` → 頭の無音を切る。速さは `lengthScale = 1 / (speed × piperRate)`。1 度失敗したら、そのメニューでは作るのをやめて字幕だけにする。話し方を保存していない初回は、モデルが HEAD で見つかれば `piper` にする（利用者がその前に選んだらそのまま）。
+
 OSの読み上げは、既定では端末の中で動く音声（`localService` が真）だけを使う。日本語の音声がネットを使うものしか無い端末（Android など）では、「端末の『ネットを使う音声』も使う」（設定 `ttsOnline`、既定は切）を入れたときだけ、それも選べる（文章がその音声の会社に送られるため、利用者が選んだときだけ）。音声の言語名は `ja-JP` と `ja_JP` の両方を日本語とみなす。日本語の音声が一覧に無いとき（Android の Chrome は一覧を返さないことがある）、`ttsOnline` が入っていれば、音声を指定せず `lang = 'ja-JP'` で端末の標準の読み上げに任せる。音声の指定でエラー（voice・language・synthesis を含む）になったら、1 回だけ音声を指定せずに言い直す。Android では、`cancel()` の直後の `speak()` を 60ms 遅らせ、`paused` なら `resume()` する。話している `SpeechSynthesisUtterance` は終わるまで参照を持つ（捨てられて終了の通知が来ないのを防ぐ）。
 
 OSの読み上げは長さが前もって分からないので、声の長さを見積もる（`lines.js: estimateSeconds`）：

@@ -237,8 +237,17 @@
     const d = await db(); if (!d) return false;
     try { await done(d.transaction(STORE, 'readwrite').objectStore(STORE).delete(key)); totals = null; return true; } catch { return false; }
   }
-  async function clipStats() {
+  /** prefix を渡すと、鍵がそれで始まるもの（つくよみちゃんの声 'piper|' など）だけを数える。'!piper|' はそれ以外 */
+  async function clipStats(prefix = '') {
     const d = await db(); if (!d) return null;
+    if (prefix) {
+      const neg = prefix[0] === '!', pre = neg ? prefix.slice(1) : prefix;
+      try {
+        let count = 0, bytes = 0;
+        await new Promise((res) => { const c = d.transaction(STORE).objectStore(STORE).openCursor(); c.onsuccess = () => { const cur = c.result; if (!cur) return res(); if (String(cur.key).startsWith(pre) !== neg) { count++; bytes += cur.value.bytes || 0; } cur.continue(); }; c.onerror = () => res(); });
+        return { count, bytes };
+      } catch { return null; }
+    }
     if (totals) return { ...totals };
     try {
       let count = 0, bytes = 0;
@@ -247,8 +256,15 @@
       return { count, bytes };
     } catch { return null; }
   }
-  async function clipClear() {
+  async function clipClear(prefix = '') {
     const d = await db(); if (!d) return false;
+    if (prefix) {
+      const neg = prefix[0] === '!', pre = neg ? prefix.slice(1) : prefix;
+      try {
+        await new Promise((res) => { const c = d.transaction(STORE, 'readwrite').objectStore(STORE).openCursor(); c.onsuccess = () => { const cur = c.result; if (!cur) return res(); if (String(cur.key).startsWith(pre) !== neg) cur.delete(); cur.continue(); }; c.onerror = () => res(); });
+        totals = null; return true;
+      } catch { return false; }
+    }
     try { await done(d.transaction(STORE, 'readwrite').objectStore(STORE).clear()); totals = { count: 0, bytes: 0 }; return true; } catch { return false; }
   }
   /** 前後の無音を除いた写しを作る（範囲の決め方は core/speech.js）。ほとんど変わらなければ元のまま返す */
@@ -262,6 +278,58 @@
     return out;
   }
 
-  UI.tts = { supported: !!synth, voices, diag, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
+
+  /* ---------- ブラウザの中で声を作る（piper-plus。つくよみちゃんの声） ----------
+   *  部品（onnxruntime-web・piper-plus・読みの辞書）と声のモデルは、このアプリと同じ場所（vendor/・tts/）から読む。
+   *  ほかの場所とは通信しない。初回は合わせて 100MB ほど読みこむ（ブラウザが覚えておくので、2 回めからは速い） */
+  const PIPER = {
+    ort: 'vendor/ort/ort.wasm.bundle.min.mjs', ortDir: 'vendor/ort/',
+    lib: 'vendor/piper-plus/src/index.js', g2p: 'vendor/piper-plus/dist/rust-wasm/piper_plus_wasm.js',
+    model: 'tts/tsukuyomi/tsukuyomi-chan-6lang-fp16.onnx',
+    credit: 'Piper Plus:つくよみちゃん', terms: 'https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan',
+  };
+  let piperP = null;
+  const abs = (u) => new URL(u, root.location.href).href;
+  /** 読みこむ（1 回だけ）。onProgress(文章) */
+  function piperLoad(onProgress) {
+    if (!piperP) piperP = (async () => {
+      if (root.location.protocol === 'file:') throw new Error('ファイルを直接開いたときは使えません（http://localhost などで開いてください）');
+      const say = (m) => { try { onProgress && onProgress(m); } catch {} };
+      say('部品を読みこんでいます');
+      const ort = await import(abs(PIPER.ort));
+      ort.env.wasm.wasmPaths = abs(PIPER.ortDir);
+      ort.env.wasm.numThreads = root.crossOriginIsolated ? Math.min(4, root.navigator.hardwareConcurrency || 1) : 1;
+      const { PiperPlus } = await import(abs(PIPER.lib));
+      const tts = await PiperPlus.initialize({
+        model: abs(PIPER.model), ort, wasmG2pUrl: abs(PIPER.g2p), showModelNotice: false,
+        onProgress: (e) => say(`${e && e.message ? e.message : ''} ${e && e.progress != null ? Math.round(e.progress * 100) + '%' : ''}`.trim()),
+      });
+      say('');
+      return tts;
+    })().catch((e) => { piperP = null; throw e; });
+    return piperP;
+  }
+  /** 文章を声にする。{ samples: Float32Array, sampleRate } */
+  async function piperSynth(text, { speed = 1, onProgress } = {}) {
+    const tts = await piperLoad(onProgress);
+    const r = await tts.synthesize(String(text), { language: 'ja', lengthScale: 1 / Math.max(0.5, Math.min(2, speed)) });
+    return { samples: r.samples, sampleRate: r.sampleRate || 22050 };
+  }
+  /** モデルのファイルがこのサイトにあるか */
+  async function piperAvailable() {
+    if (root.location.protocol === 'file:') return false;
+    try { const r = await fetch(abs(PIPER.model), { method: 'HEAD' }); return r.ok; } catch { return false; }
+  }
+  /** Float32 の音声を WAV（16bit・1ch）のバイト列に */
+  function toWav(samples, rate) {
+    const n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, samples[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+    return buf;
+  }
+
+  UI.tts = { supported: !!synth, voices, diag, piperLoad, piperSynth, piperAvailable, toWav, PIPER, speak, cancel, speaking, mouth, lag, vvSpeakers, vvSynth,
     irConnect, irSynth, clipGet, clipPut, clipDelete, clipStats, clipClear, trimSilence };
 })(window);

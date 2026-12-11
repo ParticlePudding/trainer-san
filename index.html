@@ -263,58 +263,65 @@
     #drawer { width: min(420px, 70vw); }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+/* 声のクレジット（つくよみちゃんの声を使っているとき。利用規約で、利用者が必ず目にする場所に出す） */
+#voiceCredit { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 10px; z-index: 30; font-size: 11px; line-height: 1.35;
+  padding: 3px 8px; border-radius: 10px; background: rgba(255,255,255,.82); color: #444; max-width: 46vw; text-align: right; }
+#voiceCredit a { color: inherit; }
+#voiceCredit.hidden { display: none; }
 </style>
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212b"></script>
-<script src="core/timeline.js?v=20261212b"></script>
-<script src="core/face.js?v=20261212b"></script>
-<script src="core/sensor.js?v=20261212b"></script>
-<script src="core/look.js?v=20261212b"></script>
-<script src="core/calorie.js?v=20261212b"></script>
-<script src="core/record.js?v=20261212b"></script>
-<script src="core/lines.js?v=20261212b"></script>
-<script src="core/ai.js?v=20261212b"></script>
-<script src="core/stage.js?v=20261212b"></script>
-<script src="core/vrma.js?v=20261212b"></script>
-<script src="core/retarget.js?v=20261212b"></script>
-<script src="core/pose.js?v=20261212b"></script>
-<script src="core/speech.js?v=20261212b"></script>
-<script src="core/skirt.js?v=20261212b"></script>
-<script src="core/motion.js?v=20261212b"></script>
-<script src="core/camera.js?v=20261212b"></script>
-<script src="core/hud.js?v=20261212b"></script>
-<script src="core/datafolder.js?v=20261212b"></script>
-<script src="core/gdrive.js?v=20261212b"></script>
+<script src="core/menu.js?v=20261212c"></script>
+<script src="core/timeline.js?v=20261212c"></script>
+<script src="core/face.js?v=20261212c"></script>
+<script src="core/sensor.js?v=20261212c"></script>
+<script src="core/look.js?v=20261212c"></script>
+<script src="core/calorie.js?v=20261212c"></script>
+<script src="core/record.js?v=20261212c"></script>
+<script src="core/lines.js?v=20261212c"></script>
+<script src="core/ai.js?v=20261212c"></script>
+<script src="core/stage.js?v=20261212c"></script>
+<script src="core/vrma.js?v=20261212c"></script>
+<script src="core/retarget.js?v=20261212c"></script>
+<script src="core/pose.js?v=20261212c"></script>
+<script src="core/speech.js?v=20261212c"></script>
+<script src="core/skirt.js?v=20261212c"></script>
+<script src="core/motion.js?v=20261212c"></script>
+<script src="core/camera.js?v=20261212c"></script>
+<script src="core/hud.js?v=20261212c"></script>
+<script src="core/datafolder.js?v=20261212c"></script>
+<script src="core/gdrive.js?v=20261212c"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212b"></script>
-<script src="ui/records.js?v=20261212b"></script>
-<script src="ui/share.js?v=20261212b"></script>
-<script src="ui/voice.js?v=20261212b"></script>
-<script src="ui/ai.js?v=20261212b"></script>
-<script src="ui/stage.js?v=20261212b"></script>
-<script src="ui/editor.js?v=20261212b"></script>
-<script src="ui/importer.js?v=20261212b"></script>
-<script src="ui/pose.js?v=20261212b"></script>
-<script src="ui/skirt.js?v=20261212b"></script>
-<script src="ui/motion.js?v=20261212b"></script>
-<script src="ui/hud.js?v=20261212b"></script>
-<script src="ui/datafolder.js?v=20261212b"></script>
-<script src="ui/gdrive.js?v=20261212b"></script>
+<script src="ui/fx.js?v=20261212c"></script>
+<script src="ui/records.js?v=20261212c"></script>
+<script src="ui/share.js?v=20261212c"></script>
+<script src="ui/voice.js?v=20261212c"></script>
+<script src="ui/ai.js?v=20261212c"></script>
+<script src="ui/stage.js?v=20261212c"></script>
+<script src="ui/editor.js?v=20261212c"></script>
+<script src="ui/importer.js?v=20261212c"></script>
+<script src="ui/pose.js?v=20261212c"></script>
+<script src="ui/skirt.js?v=20261212c"></script>
+<script src="ui/motion.js?v=20261212c"></script>
+<script src="ui/hud.js?v=20261212c"></script>
+<script src="ui/datafolder.js?v=20261212c"></script>
+<script src="ui/gdrive.js?v=20261212c"></script>
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
     "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.min.js",
-    "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.6.1/lib/three-vrm-animation.module.min.js"
+    "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.6.1/lib/three-vrm-animation.module.min.js",
+    "@piper-plus/g2p": "./vendor/piper-plus-g2p/src/index.js"
   }
 }
 </script>
 </head>
 <body>
 <div id="stage"></div>
+<div id="voiceCredit" class="hidden">音声：Piper Plus:つくよみちゃん<br><a href="https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan" target="_blank" rel="noopener">利用条件・禁止事項</a></div>
 <canvas id="fx"></canvas>
 
 <div id="hud">
@@ -447,7 +454,8 @@
   <div class="row"><label><input id="captionOn" type="checkbox" checked> 字幕を表示</label></div>
   <div class="row">音声ファイルが無いセリフ</div>
   <div class="row"><select id="ttsMode">
-    <option value="browser">PCの読み上げ音声で話す</option>
+    <option value="piper">つくよみちゃんの声で話す（このブラウザの中で作る）</option>
+    <option value="browser" selected>端末の読み上げ音声で話す</option>
     <option value="voicevox">VOICEVOX互換エンジンで話す</option>
     <option value="irodori">Irodori-TTS で話す</option>
     <option value="off">字幕だけ（話さない）</option>
@@ -473,6 +481,14 @@
     <div class="note">自分のPCで動かしている VOICEVOX・AivisSpeech などのエンジンに、セリフの文章を送って音声を作ります（PCの外には出ません）。エンジン側の設定で、ブラウザからの接続（CORS）を許可してください。</div>
   </div>
 
+  <div id="ttsPiperBox" class="hidden">
+    <div class="row">速さ <input id="piperRate" type="range" min="0.8" max="1.4" step="0.05" value="1.05"> <button id="piperTest" class="btn s">試す</button></div>
+    <div class="row"><button id="piperClear" class="btn s">作った音声を消す</button> <span id="piperCacheInfo" class="small"></span></div>
+    <div class="small" id="piperInfo"></div>
+    <div class="note">このブラウザの中で、セリフを声にします（文章はどこにも送りません）。はじめての時は、声のモデルなど 100MB ほどをこのサイトから読みこみます（Wi-Fi をおすすめします）。メニューのセリフは始める前にまとめて作り、このブラウザに保存するので、次からはすぐ始まります。<br>
+    音声：<b>Piper Plus:つくよみちゃん</b>（<a href="https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan" target="_blank" rel="noopener">利用条件・禁止事項</a>）。つくよみちゃんの声を使った動画・配信などを公開するときは「Piper Plus:つくよみちゃん」と書いてください。<br><b>禁止事項</b>（作った音声を次の目的で使うこと）：人を批判・攻撃すること／特定の政治的立場・宗教・思想への賛同または反対を呼びかけること／刺激の強い表現をゾーニングなしで公開すること／他者に二次利用を許す形で公開すること（素材として配る・売る、声を使える音声合成ソフトを作って人に使わせる など）。鑑賞用の作品として配布・販売するのは問題ありません。<br>
+    声のもと：つくよみちゃんコーパス（CV.夢前黎。<a href="https://tyc.rei-yumesaki.net/material/corpus/" target="_blank" rel="noopener">利用規約</a>）。「Piper Plus つくよみちゃん」は非公式の作品で、夢前黎さんは開発・サポートに関わっていません（問い合わせはモデルの開発者へ）。</div>
+  </div>
   <div id="ttsIrBox" class="hidden">
     <div class="row">URL <input id="irUrl" type="text" value="http://127.0.0.1:8088"></div>
     <div class="row">APIキー <input id="irKey" type="password" placeholder="サーバーで決めていなければ空欄" autocomplete="off"> <label><input id="irKeySave" type="checkbox"> 保存</label></div>
@@ -1824,7 +1840,7 @@ function scriptKey(path) {
 }
 
 const ttsMode = () => $('ttsMode').value;      // browser | voicevox | irodori | off
-const isSynth = (mode = ttsMode()) => mode === 'voicevox' || mode === 'irodori';      // 前もって音声を作っておく方式か
+const isSynth = (mode = ttsMode()) => mode === 'voicevox' || mode === 'irodori' || mode === 'piper';      // 前もって音声を作っておく方式か
 const ttsRate = () => +$('ttsRate').value || 1;
 /** 端末の中で動く読み上げ音声だけを使うか（既定。ネットを使う音声は、利用者が選んだときだけ） */
 const ttsLocalOnly = () => !$('ttsOnline').checked;
@@ -1899,9 +1915,47 @@ function irBuffer(text, speed = 1, { quiet = false } = {}) {
   return irCache.get(key);
 }
 /** 前もって作る方式（VOICEVOX 互換 / Irodori-TTS）で、文章を音声にする。失敗したら null */
-const synthBuffer = (text, speed = 1) => (ttsMode() === 'irodori' ? irBuffer(text, speed) : ttsMode() === 'voicevox' ? vvBuffer(text, speed) : Promise.resolve(null));
+/* ----- つくよみちゃんの声（piper-plus。このブラウザの中で作る） ----- */
+let piperDown = false, piperMade = 0, piperReused = 0;
+const piperCache = new Map();
+function piperBuffer(text, speed = 1, { quiet = false } = {}) {
+  const words = speakable(text);
+  if (!words) return Promise.resolve(null);
+  const sp = Math.round(speed * (+$('piperRate').value || 1) * 100) / 100;
+  const key = `piper|tsukuyomi-6lang-fp16|${sp}|${words}`;
+  if (!piperCache.has(key)) piperCache.set(key, (async () => {
+    try {
+      const saved = await UI.tts.clipGet(key);
+      if (saved) {
+        try { const buf = await audio.ctx.decodeAudioData(saved); piperReused++; return UI.tts.trimSilence(audio.ctx, buf); }
+        catch { await UI.tts.clipDelete(key); }
+      }
+      if (piperDown) { piperCache.delete(key); return null; }
+      if (prepAbort && prepAbort.signal.aborted) throw Object.assign(new Error('中止しました'), { cancelled: true });
+      prepNote(`声を作っています（${piperMade + 1} 本め）`);
+      const r = await UI.tts.piperSynth(words, { speed: sp, onProgress: (m) => m && prepNote(`声の準備：${m}`) });
+      const wav = UI.tts.toWav(r.samples, r.sampleRate);
+      const buf = await audio.ctx.decodeAudioData(wav.slice(0));
+      piperMade++;
+      UI.tts.clipPut(key, wav, words).then(refreshPiperCache);
+      return UI.tts.trimSilence(audio.ctx, buf);
+    } catch (e) {
+      piperCache.delete(key);
+      if (e.cancelled) throw e;
+      if (!piperDown && !quiet) { piperDown = true; log(`⚠ つくよみちゃんの声を作れません（字幕だけで続けます）: ${e.message}`, 'w'); }
+      if (quiet) throw e;
+      return null;
+    }
+  })());
+  return piperCache.get(key);
+}
+async function refreshPiperCache() {
+  const st = await UI.tts.clipStats('piper|');
+  $('piperCacheInfo').textContent = !st ? '' : st.count ? `保存してある音声 ${st.count} 本（${(st.bytes / 1048576).toFixed(1)}MB）` : '保存してある音声はありません';
+}
+const synthBuffer = (text, speed = 1) => (ttsMode() === 'piper' ? piperBuffer(text, speed) : ttsMode() === 'irodori' ? irBuffer(text, speed) : ttsMode() === 'voicevox' ? vvBuffer(text, speed) : Promise.resolve(null));
 async function refreshIrCache() {
-  const st = await UI.tts.clipStats();
+  const st = await UI.tts.clipStats('!piper|');
   $('irCacheInfo').textContent = !st ? 'このブラウザでは保存できません（毎回作り直します）' : st.count ? `保存してある音声 ${st.count} 本（${(st.bytes / 1048576).toFixed(1)}MB）` : '保存してある音声はありません';
 }
 /** セグメント name のセリフ一覧。1本 = { buf: 音声（無ければ null）, text: 字幕・読み上げ用の文章（無ければ null）, file }
@@ -1986,7 +2040,7 @@ async function prepareMenu() {
   if (!menu) throw new Error('メニューが読み込まれていません');
   $('log').innerHTML = '';
   log(`メニュー「${menu.menu_name}」のアセットを確認します`);
-  hasCache = new Map(); dirCache = new Map(); vvDown = false; irDown = false; irMade = 0; irReused = 0;
+  hasCache = new Map(); dirCache = new Map(); vvDown = false; irDown = false; irMade = 0; irReused = 0; piperDown = false; piperMade = 0; piperReused = 0;
   try {
     const errors = [];
     const items = [];
@@ -2107,6 +2161,7 @@ async function prepareMenu() {
       showError('アセットが足りません', `<p>次のファイルを読み込めなかったため開始できません。</p><pre>${esc(errors.join('\n'))}</pre>${hint}`);
       return null;
     }
+    if (mode === 'piper' && (piperMade || piperReused)) log(`つくよみちゃんの声：新しく作った声 ${piperMade} 本・保存してあった声 ${piperReused} 本`);
     if (mode === 'irodori' && (irMade || irReused)) log(`Irodori-TTS：新しく作った声 ${irMade} 本・保存してあった声 ${irReused} 本`);
     log('準備OK', 'o');
     return { items, L, bgmBuf };
@@ -2766,7 +2821,7 @@ addEventListener('keydown', (e) => {
 /* ---------- 設定の保存（このPCのブラウザの中だけ） ---------- */
 const SETTING_IDS = {   // 要素の id → 種類
   volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num',
-  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
+  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
   weight: 'num', finaleOn: 'chk', judgeOn: 'chk', floorCol: 'chk', lifeAmp: 'num', skirtGuard: 'str', skirtRadius: 'num', skirtFront: 'num', skirtStiff: 'num', stageFx: 'num', floorShadowMode: 'str', camShow: 'chk', camHigh: 'num', camLow: 'num', autoPause: 'chk', keepAwake: 'chk', aiOn: 'chk', aiEndpoint: 'str', aiModel: 'str', aiChar: 'str', aiKeySave: 'chk',
 };
 const OLD_KEYS = { volume: 'volume', beep: 'beepFill', mirror: 'mirror', bg: 'bgColor', light: 'brightness', shadowDepth: 'shadowDepth', lightFollow: 'lightFollow', fps: 'showFps', graph: 'showGraph', thHigh: 'thHigh', thLow: 'thLow' };
@@ -2805,6 +2860,8 @@ function saveSettings() {
     }
   } catch {}
 }
+/** 話し方（ttsMode）を保存したことがあるか */
+function hasSavedTtsMode() { try { const s = JSON.parse(localStorage.getItem('trainer-san') || '{}'); return !!(s.v && s.v.ttsMode); } catch { return false; } }
 function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem('trainer-san') || '{}');
@@ -2834,6 +2891,11 @@ function loadSettings() {
     if (irKey) $('irKey').value = irKey;
   } catch {}
   if (!$('aiChar').value) $('aiChar').value = TC.ai.DEFAULT_CHARACTER;
+  // はじめて開いたとき（話し方を保存していない）：このサイトに声のモデルがあれば、つくよみちゃんの声にする（利用者がその前に選んだら、そちらのまま）
+  if (!settingsReady && !hasSavedTtsMode()) {
+    let touched = false; $('ttsMode').addEventListener('change', () => { touched = true; }, { once: true });
+    UI.tts.piperAvailable().then((ok) => { if (ok && !touched) { $('ttsMode').value = 'piper'; applySettings(); saveSettings(); } });
+  }
   settingsReady = true;
 }
 /** データフォルダの設定で置きかえる（新しかったとき）。鍵は入っていないので、この PC の鍵はそのまま */
@@ -2853,6 +2915,8 @@ function applySettings() {
   $('ttsBrowserBox').classList.toggle('hidden', $('ttsMode').value !== 'browser');
   $('ttsVvBox').classList.toggle('hidden', $('ttsMode').value !== 'voicevox');
   $('ttsIrBox').classList.toggle('hidden', $('ttsMode').value !== 'irodori');
+  $('ttsPiperBox').classList.toggle('hidden', $('ttsMode').value !== 'piper');
+  $('voiceCredit').classList.toggle('hidden', $('ttsMode').value !== 'piper');
   $('irVoiceCapRow').classList.toggle('hidden', !TC.speech.isNoRef($('irVoice').value));       // 声の説明は、参照音声なしの声のときだけ使う
   if ($('ttsMode').value === 'voicevox') {
     const u = $('vvUrl').value.trim();
@@ -2956,7 +3020,26 @@ $('irTest').onclick = async () => {
 };
 $('irClear').onclick = async () => {
   if (!window.confirm('このブラウザに保存してある、Irodori-TTS で作った音声をすべて消します。よろしいですか？（次に使うときに作り直します）')) return;
-  irCache.clear(); await UI.tts.clipClear(); refreshIrCache();
+  irCache.clear(); await UI.tts.clipClear('!piper|'); refreshIrCache();
+$('piperTest').onclick = async () => {
+  const info = $('piperInfo'); info.style.color = '';
+  if (audio.ctx.state !== 'running' && !S.paused) await audio.ctx.resume();
+  piperDown = false;
+  const t0 = performance.now();
+  info.textContent = '声を作っています…（はじめての時は、声のモデルなどを読みこむので時間がかかります）';
+  try {
+    const r = await UI.tts.piperSynth('こんにちは。今日も一緒にがんばりましょう。', { speed: +$('piperRate').value || 1, onProgress: (m) => { if (m) info.textContent = `準備中：${m}`; } });
+    const buf = await audio.ctx.decodeAudioData(UI.tts.toWav(r.samples, r.sampleRate));
+    audio.play(buf, audio.now + 0.05);
+    info.textContent = `✔ ${((performance.now() - t0) / 1000).toFixed(1)} 秒で作れました（音声の長さ ${buf.duration.toFixed(1)} 秒）。`;
+  } catch (e) { info.textContent = `✖ ${e.message}`; info.style.color = 'var(--err)'; }
+};
+$('piperClear').onclick = async () => {
+  if (!window.confirm('このブラウザに保存してある、つくよみちゃんの声で作った音声をすべて消します。よろしいですか？（次に使うときに作り直します）')) return;
+  piperCache.clear(); await UI.tts.clipClear('piper|'); refreshPiperCache();
+};
+$('piperRate').addEventListener('change', () => { piperCache.clear(); });
+refreshPiperCache();
 };
 $('irUrl').addEventListener('change', () => { irGen = null; irDown = false; });      // 接続先を変えたら、世代は調べ直す
 refreshIrCache();
@@ -4450,7 +4533,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12b';
+const BUILD = '2026-12-12c';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();

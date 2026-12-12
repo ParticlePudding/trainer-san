@@ -106,6 +106,17 @@
     }
     return v;
   }
+  /** 笑顔の目：happy の中の「目の形」のモーフか（名前で判断。口・眉・頬は入れない） */
+  function isEyeMorph(name) {
+    const n = String(name || '').toLowerCase();
+    if (/mouth|口|mth|brow|眉|cheek|頬|tongue|舌|teeth|歯/.test(n)) return false;
+    return /blink|brink|eye|wink|まばたき|笑い目|目|閉じ|^fcl_eye/.test(n);
+  }
+  /** 笑顔の目を足す強さ。happy が弱く（例 0.45）ても目はしっかり閉じる（h×2.5 で 1）。happy 自身の目の分（h）は引く */
+  function smileEyesWeight(h) {
+    const v = Math.max(0, Math.min(1, h || 0));
+    return Math.max(0, Math.min(1, v * 2.5) - v);
+  }
   /** 目を閉じる表情（happy・wink）の間は、まばたきを弱める */
   function blinkWithHappy(blink, closing) {
     return blink * (1 - Math.min(1, closing * 1.5));
@@ -204,5 +215,5 @@
     return out;
   }
 
-  TC.face = { NAMES, FALLBACK, GAZE, REACT, envelope, targets, smooth, resolve, createBlink, stepBlink, blinkWithHappy, head, createGaze, stepGaze, createReact, reactTo };
+  TC.face = { NAMES, FALLBACK, GAZE, REACT, envelope, targets, smooth, resolve, createBlink, stepBlink, blinkWithHappy, isEyeMorph, smileEyesWeight, head, createGaze, stepGaze, createReact, reactTo };
 })(typeof window !== 'undefined' ? window : globalThis);

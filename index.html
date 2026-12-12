@@ -272,43 +272,43 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212e"></script>
-<script src="core/timeline.js?v=20261212e"></script>
-<script src="core/face.js?v=20261212e"></script>
-<script src="core/sensor.js?v=20261212e"></script>
-<script src="core/look.js?v=20261212e"></script>
-<script src="core/calorie.js?v=20261212e"></script>
-<script src="core/record.js?v=20261212e"></script>
-<script src="core/lines.js?v=20261212e"></script>
-<script src="core/ai.js?v=20261212e"></script>
-<script src="core/stage.js?v=20261212e"></script>
-<script src="core/vrma.js?v=20261212e"></script>
-<script src="core/retarget.js?v=20261212e"></script>
-<script src="core/pose.js?v=20261212e"></script>
-<script src="core/speech.js?v=20261212e"></script>
-<script src="core/skirt.js?v=20261212e"></script>
-<script src="core/motion.js?v=20261212e"></script>
-<script src="core/camera.js?v=20261212e"></script>
-<script src="core/hud.js?v=20261212e"></script>
-<script src="core/datafolder.js?v=20261212e"></script>
-<script src="core/gdrive.js?v=20261212e"></script>
-<script src="core/zip.js?v=20261212e"></script>
+<script src="core/menu.js?v=20261212f"></script>
+<script src="core/timeline.js?v=20261212f"></script>
+<script src="core/face.js?v=20261212f"></script>
+<script src="core/sensor.js?v=20261212f"></script>
+<script src="core/look.js?v=20261212f"></script>
+<script src="core/calorie.js?v=20261212f"></script>
+<script src="core/record.js?v=20261212f"></script>
+<script src="core/lines.js?v=20261212f"></script>
+<script src="core/ai.js?v=20261212f"></script>
+<script src="core/stage.js?v=20261212f"></script>
+<script src="core/vrma.js?v=20261212f"></script>
+<script src="core/retarget.js?v=20261212f"></script>
+<script src="core/pose.js?v=20261212f"></script>
+<script src="core/speech.js?v=20261212f"></script>
+<script src="core/skirt.js?v=20261212f"></script>
+<script src="core/motion.js?v=20261212f"></script>
+<script src="core/camera.js?v=20261212f"></script>
+<script src="core/hud.js?v=20261212f"></script>
+<script src="core/datafolder.js?v=20261212f"></script>
+<script src="core/gdrive.js?v=20261212f"></script>
+<script src="core/zip.js?v=20261212f"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212e"></script>
-<script src="ui/records.js?v=20261212e"></script>
-<script src="ui/share.js?v=20261212e"></script>
-<script src="ui/voice.js?v=20261212e"></script>
-<script src="ui/ai.js?v=20261212e"></script>
-<script src="ui/stage.js?v=20261212e"></script>
-<script src="ui/editor.js?v=20261212e"></script>
-<script src="ui/importer.js?v=20261212e"></script>
-<script src="ui/pose.js?v=20261212e"></script>
-<script src="ui/skirt.js?v=20261212e"></script>
-<script src="ui/motion.js?v=20261212e"></script>
-<script src="ui/hud.js?v=20261212e"></script>
-<script src="ui/datafolder.js?v=20261212e"></script>
-<script src="ui/gdrive.js?v=20261212e"></script>
-<script src="ui/zipimport.js?v=20261212e"></script>
+<script src="ui/fx.js?v=20261212f"></script>
+<script src="ui/records.js?v=20261212f"></script>
+<script src="ui/share.js?v=20261212f"></script>
+<script src="ui/voice.js?v=20261212f"></script>
+<script src="ui/ai.js?v=20261212f"></script>
+<script src="ui/stage.js?v=20261212f"></script>
+<script src="ui/editor.js?v=20261212f"></script>
+<script src="ui/importer.js?v=20261212f"></script>
+<script src="ui/pose.js?v=20261212f"></script>
+<script src="ui/skirt.js?v=20261212f"></script>
+<script src="ui/motion.js?v=20261212f"></script>
+<script src="ui/hud.js?v=20261212f"></script>
+<script src="ui/datafolder.js?v=20261212f"></script>
+<script src="ui/gdrive.js?v=20261212f"></script>
+<script src="ui/zipimport.js?v=20261212f"></script>
 <script type="importmap">
 {
   "imports": {
@@ -447,6 +447,13 @@
   <div class="row"><select id="modelSelect"></select></div>
   <div class="row"><label class="file">VRMを個別に開く<input id="vrmInput" type="file" accept=".vrm"></label></div>
   <div class="small" id="modelInfo">未読み込み</div>
+  <div class="row small">笑顔の目
+    <select id="smileEyes">
+      <option value="closed" selected>目を閉じて笑う</option>
+      <option value="model">モデルのまま</option>
+    </select>
+  </div>
+  <div class="small" id="smileEyesInfo"></div>
 
   <h3>4. ステージ</h3>
   <div class="row"><select id="stageSelect"><option value="auto">自動（メニューの指定。無ければスタジオ）</option><option value="none">なし（背景色だけ）</option></select></div>
@@ -1031,6 +1038,7 @@ const vrmaCache = new Map();      // motionPath -> Promise<VRMAnimation>
 let currentAction = null, currentMotion = null;
 let motionFade = null;            // { from: 前のアクション, k: 0〜1 }
 let exprHas = new Set();          // このVRMが持っている表情名
+let smileEyesExpr = null;         // 笑顔の目（happy の中の目の形だけを取り出した表情。作れないモデルでは null）
 let floorCollider = null;
 
 let vrmGen = 0, vrmQueue = Promise.resolve();
@@ -1038,6 +1046,25 @@ let vrmFrom = '';                 // 表示しているモデルの名前（フ�
 let modelStale = false;           // ファイル置き場を差し替えて、表示中のモデルが新しい置き場に無いとき（メニューのモデルに替える）
 /** モデルを読み込んで差し替える。読み込みは 1 つずつ行い、待っているあいだにもっと新しい指定が来たら、古い方は読まずに飛ばす
  *  （続けて選ぶと、先に選んだ方があとから表示されたり、材質の情報が混ざったりするため） */
+/** 笑顔の目：happy の表情のうち、目の形のモーフ（名前で判断）だけを強さ 1 で持つ表情を作る。
+ *  弱い笑顔（happy 0.45 など）で目が半分だけ閉じて薄目になるのを、目はしっかり閉じて笑う形にするため（モデルのファイルは変えない） */
+function makeSmileEyes(v) {
+  const em = v.expressionManager, happy = em?.getExpression('happy');
+  if (!happy || !happy._binds) return null;
+  const ex = new VRMLib.VRMExpression('smileEyes');
+  let n = 0;
+  for (const b of happy._binds) {
+    if (!(b instanceof VRMLib.VRMExpressionMorphTargetBind) || !b.primitives?.length) continue;
+    const dict = b.primitives[0].morphTargetDictionary || {};
+    const name = Object.keys(dict).find((k) => dict[k] === b.index);
+    if (!TC.face.isEyeMorph(name)) continue;
+    ex.addBind(new VRMLib.VRMExpressionMorphTargetBind({ primitives: b.primitives, index: b.index, weight: b.weight }));
+    n++;
+  }
+  if (!n) return null;
+  v.scene.add(ex); em.registerExpression(ex);
+  return ex;
+}
 function loadVRM(url, label) {
   const my = ++vrmGen; vrmFrom = label || '';
   const run = vrmQueue.then(() => (my === vrmGen ? loadVRMNow(url, label) : undefined));
@@ -1066,6 +1093,7 @@ async function loadVRMNow(url, label) {
     proxy.name = 'lookAtQuaternionProxy'; vrm.scene.add(proxy);
   }
   exprHas = new Set(Object.keys(vrm.expressionManager?.expressionMap || {}));
+  smileEyesExpr = makeSmileEyes(vrm);
   for (const k in face) face[k] = 0;
   setupFloorCollider();
   const sk = UI.skirt.attach(vrm);
@@ -1087,6 +1115,7 @@ async function loadVRMNow(url, label) {
   $('modelInfo').textContent = `✔ ${label}（${meta.name || meta.title || '名称なし'} / ${ver} / 身長 約${modelHeight.toFixed(2)}m / 表情 ${exprHas.size}種）`;
   log(`モデル読み込み: ${label} (${ver})`, 'o');
   if (custom.length) log(`😊 追加の表情があります: ${custom.join(', ')}`, 'o');
+  $('smileEyesInfo').textContent = smileEyesExpr ? '' : 'このモデルは笑顔の目と口が 1 つの形になっているので、「目を閉じて笑う」は効きません（モデルのまま）';
   $('welcome').classList.add('hidden');
   updateStartEnabled();
   loadGestures();
@@ -1342,6 +1371,8 @@ function updateExpressions(dt, wall) {
     if (gazeState.blink) { gazeState.blink = false; if (blinkState.t < 0) blinkState.next = wall; }
     const blink = TC.face.blinkWithHappy(TC.face.stepBlink(blinkState, dt, wall), closing);
     em.setValue('blink', Math.max(out.blink || 0, blink));
+    // 笑顔の目：弱い笑顔でも目はしっかり閉じる（設定「目を閉じて笑う」）
+    if (smileEyesExpr) em.setValue('smileEyes', $('smileEyes').value === 'closed' ? TC.face.smileEyesWeight(out.happy || 0) : 0);
     // 口パク：ボイスは音量で、ブラウザの読み上げは擬似的に
     let aa = lv * 0.9, oh = 0;
     if (tts && lv < 0.04) {
@@ -2844,7 +2875,7 @@ addEventListener('keydown', (e) => {
 /* ---------- 設定の保存（このPCのブラウザの中だけ） ---------- */
 const SETTING_IDS = {   // 要素の id → 種類
   volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num',
-  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
+  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', smileEyes: 'str', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
   weight: 'num', finaleOn: 'chk', judgeOn: 'chk', floorCol: 'chk', lifeAmp: 'num', skirtGuard: 'str', skirtRadius: 'num', skirtFront: 'num', skirtStiff: 'num', stageFx: 'num', floorShadowMode: 'str', camShow: 'chk', camHigh: 'num', camLow: 'num', autoPause: 'chk', keepAwake: 'chk', aiOn: 'chk', aiEndpoint: 'str', aiModel: 'str', aiChar: 'str', aiKeySave: 'chk',
 };
 const OLD_KEYS = { volume: 'volume', beep: 'beepFill', mirror: 'mirror', bg: 'bgColor', light: 'brightness', shadowDepth: 'shadowDepth', lightFollow: 'lightFollow', fps: 'showFps', graph: 'showGraph', thHigh: 'thHigh', thLow: 'thLow' };
@@ -4590,7 +4621,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12e';
+const BUILD = '2026-12-12f';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();

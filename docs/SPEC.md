@@ -214,6 +214,8 @@ Irodori-TTS-Server の決まり（サーバーのソースで確かめた。2026
 
 モデル側の作り方の目安：`happy` は目を閉じるので `overrideBlink: blend`、`wink` は `block`。口を使う表情は `overrideMouth: none`（口パクと重ねる）。
 
+**笑顔の目**（設定 `smileEyes`、既定 `closed`＝目を閉じて笑う／`model`＝モデルのまま）：弱い笑顔（happy 0.45 など）では、モデルの happy の目の形も半分だけになり、薄目に見える。読みこみ時に、happy のモーフのうち名前が目の形のもの（`isEyeMorph`：blink・brink・eye・wink・まばたき・笑い目・目・閉じ・Fcl_EYE。口・眉・頬・舌・歯は除く）だけを集めた表情 `smileEyes` を作り（モデルのファイルは変えない）、毎フレーム `smileEyesWeight(happy) = min(1, happy×2.5) − happy` を足す（happy 0.4 以上で目は完全に閉じる）。目と口が 1 つのモーフ（VRoid の Fcl_ALL_Joy など）のモデルでは作れないので、モデルのまま。
+
 ---
 
 ## 5. グータッチ（締めの演出）

@@ -272,41 +272,43 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212d"></script>
-<script src="core/timeline.js?v=20261212d"></script>
-<script src="core/face.js?v=20261212d"></script>
-<script src="core/sensor.js?v=20261212d"></script>
-<script src="core/look.js?v=20261212d"></script>
-<script src="core/calorie.js?v=20261212d"></script>
-<script src="core/record.js?v=20261212d"></script>
-<script src="core/lines.js?v=20261212d"></script>
-<script src="core/ai.js?v=20261212d"></script>
-<script src="core/stage.js?v=20261212d"></script>
-<script src="core/vrma.js?v=20261212d"></script>
-<script src="core/retarget.js?v=20261212d"></script>
-<script src="core/pose.js?v=20261212d"></script>
-<script src="core/speech.js?v=20261212d"></script>
-<script src="core/skirt.js?v=20261212d"></script>
-<script src="core/motion.js?v=20261212d"></script>
-<script src="core/camera.js?v=20261212d"></script>
-<script src="core/hud.js?v=20261212d"></script>
-<script src="core/datafolder.js?v=20261212d"></script>
-<script src="core/gdrive.js?v=20261212d"></script>
+<script src="core/menu.js?v=20261212e"></script>
+<script src="core/timeline.js?v=20261212e"></script>
+<script src="core/face.js?v=20261212e"></script>
+<script src="core/sensor.js?v=20261212e"></script>
+<script src="core/look.js?v=20261212e"></script>
+<script src="core/calorie.js?v=20261212e"></script>
+<script src="core/record.js?v=20261212e"></script>
+<script src="core/lines.js?v=20261212e"></script>
+<script src="core/ai.js?v=20261212e"></script>
+<script src="core/stage.js?v=20261212e"></script>
+<script src="core/vrma.js?v=20261212e"></script>
+<script src="core/retarget.js?v=20261212e"></script>
+<script src="core/pose.js?v=20261212e"></script>
+<script src="core/speech.js?v=20261212e"></script>
+<script src="core/skirt.js?v=20261212e"></script>
+<script src="core/motion.js?v=20261212e"></script>
+<script src="core/camera.js?v=20261212e"></script>
+<script src="core/hud.js?v=20261212e"></script>
+<script src="core/datafolder.js?v=20261212e"></script>
+<script src="core/gdrive.js?v=20261212e"></script>
+<script src="core/zip.js?v=20261212e"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212d"></script>
-<script src="ui/records.js?v=20261212d"></script>
-<script src="ui/share.js?v=20261212d"></script>
-<script src="ui/voice.js?v=20261212d"></script>
-<script src="ui/ai.js?v=20261212d"></script>
-<script src="ui/stage.js?v=20261212d"></script>
-<script src="ui/editor.js?v=20261212d"></script>
-<script src="ui/importer.js?v=20261212d"></script>
-<script src="ui/pose.js?v=20261212d"></script>
-<script src="ui/skirt.js?v=20261212d"></script>
-<script src="ui/motion.js?v=20261212d"></script>
-<script src="ui/hud.js?v=20261212d"></script>
-<script src="ui/datafolder.js?v=20261212d"></script>
-<script src="ui/gdrive.js?v=20261212d"></script>
+<script src="ui/fx.js?v=20261212e"></script>
+<script src="ui/records.js?v=20261212e"></script>
+<script src="ui/share.js?v=20261212e"></script>
+<script src="ui/voice.js?v=20261212e"></script>
+<script src="ui/ai.js?v=20261212e"></script>
+<script src="ui/stage.js?v=20261212e"></script>
+<script src="ui/editor.js?v=20261212e"></script>
+<script src="ui/importer.js?v=20261212e"></script>
+<script src="ui/pose.js?v=20261212e"></script>
+<script src="ui/skirt.js?v=20261212e"></script>
+<script src="ui/motion.js?v=20261212e"></script>
+<script src="ui/hud.js?v=20261212e"></script>
+<script src="ui/datafolder.js?v=20261212e"></script>
+<script src="ui/gdrive.js?v=20261212e"></script>
+<script src="ui/zipimport.js?v=20261212e"></script>
 <script type="importmap">
 {
   "imports": {
@@ -396,14 +398,28 @@
   <h2>準備</h2>
   <h3 style="border:0;padding:0;margin-top:0">1. データの置き場所</h3>
   <div class="row">
+    <label class="file">📦 zip を取りこむ<input id="zipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
+    <button id="zipForget" class="btn s hidden">取りこんだものを消す</button>
+  </div>
+  <div id="zipStatus" class="small"></div>
+  <div class="small">モデル・モーション・メニュー・音のフォルダを zip にしたものを選びます。スマホでは、選ぶ画面で <b>Google ドライブ</b>なども選べます（登録やサインインは要りません）。中身はこの端末に保存し、次からはそれを使います。</div>
+  <div class="small" style="margin:8px 0 2px;font-weight:700">記録と設定の控え（端末どうしで運ぶ）：</div>
+  <div class="row">
+    <button id="bkExport" class="btn s">⬆ 控えを書き出す</button>
+    <label class="file">⬇ 控えを取りこむ<input id="bkImport" type="file" accept=".json,application/json"></label>
+  </div>
+  <div class="small">書き出すと、スマホでは共有の画面が開くので「ドライブに保存」などを選びます。別の端末で「控えを取りこむ」と、記録はまとめ（重なりは 1 つに）、設定は新しいほうを使います。API キーなどの鍵は書き出しません。</div>
+  <details class="small" id="gdAuto"><summary>Google ドライブと自動で同期する（上級者向け：Google Cloud の登録が必要）</summary>
+  <div class="row">
     <button id="gdSyncBtn" class="btn s">☁ Google ドライブと同期</button>
     <button id="gdFolderBtn" class="btn s">フォルダを選ぶ</button>
   </div>
   <div id="gdStatus" class="small"></div>
-  <details class="small" id="gdDetails"><summary>Google ドライブの設定（スマホ向け）</summary>
+  <details class="small" id="gdDetails"><summary>Google ドライブの設定</summary>
     <div class="note">スマホなど、同期フォルダの無い端末で使います。<b>押したときだけ Google と通信します</b>（サインインと、選んだフォルダの読み書き）。フォルダの中身はこの端末に写すので、次からは通信なしでも使えます。記録と設定はフォルダの trainer-san-data に、この端末のファイルとして書き、PC やほかの端末とまとめます。API キーなどの鍵は書きません。準備（Google Cloud のクライアント ID）は README の「スマホで使う」を見てください。</div>
     <div class="row"><input id="gdClient" type="text" placeholder="クライアント ID（…apps.googleusercontent.com）" autocomplete="off" spellcheck="false"><button id="gdClientSave" class="btn s">保存</button></div>
     <div class="row"><button id="gdSignOut" class="btn s">サインアウト</button><button id="gdForget" class="btn s">フォルダと写しを消す</button></div>
+  </details>
   </details>
   <div class="small" style="margin:8px 0 2px;font-weight:700">PC では：</div>
   <div class="row">
@@ -1018,10 +1034,12 @@ let exprHas = new Set();          // このVRMが持っている表情名
 let floorCollider = null;
 
 let vrmGen = 0, vrmQueue = Promise.resolve();
+let vrmFrom = '';                 // 表示しているモデルの名前（ファイル置き場のパス）
+let modelStale = false;           // ファイル置き場を差し替えて、表示中のモデルが新しい置き場に無いとき（メニューのモデルに替える）
 /** モデルを読み込んで差し替える。読み込みは 1 つずつ行い、待っているあいだにもっと新しい指定が来たら、古い方は読まずに飛ばす
  *  （続けて選ぶと、先に選んだ方があとから表示されたり、材質の情報が混ざったりするため） */
 function loadVRM(url, label) {
-  const my = ++vrmGen;
+  const my = ++vrmGen; vrmFrom = label || '';
   const run = vrmQueue.then(() => (my === vrmGen ? loadVRMNow(url, label) : undefined));
   vrmQueue = run.catch(() => {});
   return run;
@@ -3126,7 +3144,7 @@ async function selectMenu(path, textOverride, nameOverride) {
     for (const it of m.items) loadVRMA(joinPath(base, it.animation)).catch(() => {});     // 開始を待たせないよう、モーションを先に読み始める
     // メニューにモデル指定があり、まだモデルが無ければ読み込む
     // 指定のモデルが無ければ、同梱の見本モデル（CC0）を使う（はじめて開いたときも、すぐに動かせるように）
-    if (!vrm && !bootModel) {
+    if ((!vrm || modelStale) && !bootModel) {
       const want = m.model ? joinPath(base, m.model) : '';
       const sample = joinPath(base, SAMPLE_MODEL);
       const mp = want && await store.has(want) ? want : await store.has(sample) ? sample : '';
@@ -3136,6 +3154,7 @@ async function selectMenu(path, textOverride, nameOverride) {
         const opt = [...$('modelSelect').options].find(o => o.value.toLowerCase() === mp.toLowerCase());
         if (opt) $('modelSelect').value = opt.value;
         await loadVRM(store.url(mp), mp).catch(e => showError('モデル読み込みエラー', `<pre>${esc(e.message)}</pre>`));
+        modelStale = false;
       } else if (want) log(`⚠ menu.model のファイルがありません: ${want}`, 'w');
     }
     if (gen !== menuGen) return false;
@@ -3187,13 +3206,16 @@ async function onFolderIndexed() {
   log(`フォルダ読み込み: ${store.rootName}（メニュー ${jsons.length} / VRM ${vrms.length} / VRMA ${store.list(k => k.endsWith('.vrma')).length} / 音声 ${na}）`, 'o');
   fillSelect($('menuSelect'), jsons, jsons.length ? '（メニューを選択）' : '（JSONがありません）');
   fillSelect($('modelSelect'), vrms, vrms.length ? '（モデルを選択）' : '（VRMがありません）');
+  // 表示中のモデルが、新しい置き場に無い（置き場を丸ごと替えた）なら、メニューのモデル（無ければ最初の VRM）に替える
+  modelStale = !!(vrm && vrms.length && !vrms.includes(vrmFrom) && !vrmFrom.startsWith(TC.datafolder.MODEL_PREFIX));
   // 既定のメニューを自動選択
   const pick = jsons.find(j => /(^|\/)menu_sample\.json$/i.test(j)) || jsons.find(j => /menu/i.test(j)) || jsons[0];
   if (pick) { $('menuSelect').value = pick; await selectMenu(pick); }
-  if (!vrm && vrms.length) {
+  if ((!vrm || modelStale) && vrms.length) {
     $('modelSelect').value = vrms[0];
     await loadVRM(store.url(vrms[0]), vrms[0]).catch(e => showError('モデル読み込みエラー', `<pre>${esc(e.message)}</pre>`));
   }
+  modelStale = false;
 }
 
 $('dirInput').addEventListener('change', async (e) => {
@@ -4568,7 +4590,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12d';
+const BUILD = '2026-12-12e';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();
@@ -4594,7 +4616,28 @@ UI.datafolder.init({
   getSettings: settingsSnapshot, applySettingsObj,
   onRecordsMerged: () => { if (!$('recModal').classList.contains('hidden')) openRecords(); },
 });
-// Google ドライブ（スマホ向け。ui/gdrive.js）：押したときだけ Google と通信する
+// zip を取りこむ（ui/zipimport.js）：通信しない。スマホではファイルを選ぶ画面から Google ドライブの zip も選べる
+UI.zipimport.init({
+  store, log, statusEl: $('zipStatus'), records: UI.records,
+  onIndexed: () => onFolderIndexed(),
+  addModels: addModelOptions,
+  getSettings: settingsSnapshot, applySettingsObj,
+  onRecordsMerged: () => { if (!$('recModal').classList.contains('hidden')) openRecords(); },
+  onStatus: (has) => $('zipForget').classList.toggle('hidden', !has),
+});
+$('zipInput').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (isBusy()) { showError('再生中です', '<p>zip の取りこみは、再生を終了してから行ってください。</p>'); return; }
+  await UI.zipimport.importZip(f);
+});
+$('zipForget').onclick = async () => {
+  if (!window.confirm('この端末に取りこんだ zip の中身を消します。よろしいですか？（ページを読み直すと、元のデータに戻ります）')) return;
+  await UI.zipimport.forget(); log('📦 取りこんだものを消しました（ページを読み直すと、元のデータに戻ります）', 'o');
+};
+$('bkExport').onclick = () => UI.zipimport.exportBackup();
+$('bkImport').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) await UI.zipimport.importBackup(f); });
+// Google ドライブ（上級者向け。ui/gdrive.js）：押したときだけ Google と通信する
 UI.gdrive.init({
   store, log, statusEl: $('gdStatus'), folderModal: $('gdModal'), records: UI.records,
   onIndexed: () => onFolderIndexed(),
@@ -4649,9 +4692,12 @@ serverBoot.catch(() => {}).finally(async () => {
   if (isBusy()) return;
   await UI.datafolder.restore();
   // データフォルダにつながらなかったら、前に Google ドライブから写したものを使う（通信しない）
-  if (!UI.datafolder.connected()) await UI.gdrive.restore();
-  // 何も読みこめなかったとき（GitHub Pages で初めて開いたスマホなど）：どこから読むかを案内する
-  if (!vrm && $('menuSelect').options.length <= 1) log('はじめに：「⚙ 準備」の「☁ Google ドライブと同期」で、モデルやメニューを置いたフォルダを選んでください（PC なら「📁 フォルダを開く」でも）', 'w');
+  let used = UI.datafolder.connected();
+  if (!used) used = await UI.gdrive.restore();
+  // それも無ければ、前に取りこんだ zip の中身を使う（通信しない）
+  if (!used) await UI.zipimport.restore();
+  // 何も読みこめなかったとき：どこから読むかを案内する
+  if (!vrm && $('menuSelect').options.length <= 1) log('はじめに：「⚙ 準備」の「📦 zip を取りこむ」で、モデルやメニューを入れた zip を選んでください（PC なら「📁 フォルダを開く」でも）', 'w');
 });
 </script>
 </body>

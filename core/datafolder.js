@@ -38,6 +38,20 @@
     return out;
   }
 
+  /** ほかから来た設定（鍵などは抜いてある）に、この端末の鍵・トークン・パスワードを戻す（上書きで消さないため） */
+  function keepSecrets(incoming, local) {
+    const put = (dst, src) => {
+      if (!src || typeof src !== 'object' || Array.isArray(src) || !dst || typeof dst !== 'object') return;
+      for (const k in src) {
+        if (SECRET.test(k)) dst[k] = src[k];
+        else if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) && dst[k] && typeof dst[k] === 'object') put(dst[k], src[k]);
+      }
+    };
+    const out = JSON.parse(JSON.stringify(incoming || {}));
+    put(out, local);
+    return out;
+  }
+
   /** 記録の書類（{ records, cleared_before }）をいくつかまとめる。
    *  ・同じ id の記録は 1 つ（TC.record.merge）
    *  ・どれかの書類で「全部消した」（cleared_before：その時刻より前に始めた記録を消した）とあれば、それより前の記録は除く
@@ -68,5 +82,5 @@
   /** モデルだけを足したときの、一覧での名前の頭（ほかのモデルと区別する） */
   const MODEL_PREFIX = '☁/';
 
-  TC.datafolder = { DATA_DIR, RECORDS, SETTINGS, folderMode, MODEL_PREFIX, isRecordFile, isPrivatePath, settingsDirection, stripSecrets, mergeRecordDocs };
+  TC.datafolder = { DATA_DIR, RECORDS, SETTINGS, folderMode, MODEL_PREFIX, isRecordFile, isPrivatePath, settingsDirection, stripSecrets, keepSecrets, mergeRecordDocs };
 })(typeof window !== 'undefined' ? window : globalThis);

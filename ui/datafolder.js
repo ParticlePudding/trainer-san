@@ -127,7 +127,7 @@
     for await (const [name, h] of d.entries()) if (h.kind === 'file' && root.TrainerCore.gdrive.isSettingsFile(name)) { const j = await readJSON(d, name); if (j) docs.push(j); }
     const remote = root.TrainerCore.gdrive.newestSettings(docs), local = ctx.getSettings();
     const dirn = D().settingsDirection(local?.savedAt, remote?.savedAt, !!local, !!remote);
-    if (dirn === 'pull') { ctx.applySettingsObj(remote.settings, remote.savedAt); ctx.log?.('☁ データフォルダの設定を使いました（こちらより新しかったので）', 'o'); }
+    if (dirn === 'pull') { ctx.applySettingsObj(root.TrainerCore.datafolder.keepSecrets(remote.settings, ctx.getSettings()), remote.savedAt); ctx.log?.('☁ データフォルダの設定を使いました（こちらより新しかったので）', 'o'); }
     else if (dirn === 'push') await writeSettingsNow();
   }
   async function writeSettingsNow() {

@@ -682,3 +682,11 @@ Google ドライブのパソコン版（ほかに OneDrive・Dropbox など、�
 | IndexedDB（作った音声の保存） | `persistentDataPath` に WAV ファイルとして保存 |
 | JSON + JSON Schema | JsonUtility / Newtonsoft.Json（スキーマ検証は NJsonSchema 等） |
 | `core/*.js` | C# の静的クラスへそのまま移植（関数単位で対応。`tests/core_test.js` の入力と期待値を使う） |
+
+## 22. zip の取りこみと、記録・設定の控え
+
+- **zip**（`core/zip.js`・`ui/zipimport.js`）：中央ディレクトリを読み、無圧縮（0）と deflate（8。`DecompressionStream('deflate-raw')`）を展開する。ZIP64・暗号化は非対応（取りこまずにログ）。名前は UTF-8 フラグ（0x800）があれば UTF-8、無ければ UTF-8 として読めるか試し、だめなら Shift_JIS。`__MACOSX`・`.DS_Store`・`Thumbs.db`・`desktop.ini`・`._*`・`.git` は捨てる。頭のフォルダ（`rootPrefix`）は、目印（`menus/ motions/ models/ bgm/ se/ stages/ voice/ pose/ trainer-san-data/`）の手前のいちばん短いもの、無ければ全部に共通の 1 段を取り除く。`..` を含む名前は捨てる。
+- 使い方はデータフォルダと同じ `folderMode`：`assets` なら置き場を丸ごと替え、`models` ならモデルの一覧に足す。中身は IndexedDB `trainer-san-zip`（`files`：{path, blob}、`meta`：info）に保存し、起動時はデータフォルダ → Google ドライブの写し → zip の順に、最初に見つかったものを使う。`trainer-san-data/records*.json`・`settings*.json` は、控えとして反映する。
+- 置き場を替えたとき、表示中のモデル（`vrmFrom`）が新しい置き場の VRM に無ければ（`modelStale`）、メニューの `model`（無ければ見本、無ければ最初の VRM）を読む。
+- **控え**：`{ kind: 'trainer-san-backup', version: 1, saved_at, records, cleared_before?, settings }`。設定は `stripSecrets` したもの。書き出しは `navigator.canShare({files})` なら共有、だめならダウンロード。取りこみは記録を `mergeRecordDocs`、設定は `savedAt` が手元より新しければ `keepSecrets(控え, 手元)` を `applySettingsObj`。
+

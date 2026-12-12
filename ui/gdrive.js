@@ -207,7 +207,7 @@
     for (const f of files) if (G().isSettingsFile(f.name)) { const j = await readJSON(f.id); if (j) docs.push(j); }
     const remote = G().newestSettings(docs), local = ctx.getSettings();
     const dirn = DF().settingsDirection(local?.savedAt, remote?.savedAt, !!local, !!remote);
-    if (dirn === 'pull') { ctx.applySettingsObj(remote.settings, remote.savedAt); ctx.log?.('☁ ほかの端末の新しい設定を使いました', 'o'); return; }
+    if (dirn === 'pull') { ctx.applySettingsObj(root.TrainerCore.datafolder.keepSecrets(remote.settings, ctx.getSettings()), remote.savedAt); ctx.log?.('☁ ほかの端末の新しい設定を使いました', 'o'); return; }
     if (dirn !== 'push') return;
     const s = ctx.getSettings(); if (!s) return;
     const body = { version: 1, device: state.device, savedAt: s.savedAt || Date.now(), settings: DF().stripSecrets(s) };

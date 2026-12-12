@@ -71,6 +71,17 @@
   /* ---------- controls ---------- */
   #controls { position: fixed; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; pointer-events: none; z-index: 6; }
   #controls > * { pointer-events: auto; }
+  /* 鑑賞モード（長いモーションと曲）：下の操作の代わりに出す */
+  #viewerBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 7; width: min(760px, calc(100vw - 16px));
+    background: rgba(255,255,255,.92); border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.18); padding: 8px 12px; font-size: 13px; color: #333; }
+  #viewerBar.hidden { display: none; }
+  #viewerBar .vrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 3px 0; }
+  #viewerBar .vseek { flex: 1; min-width: 120px; }
+  #viewerBar .vtime { font-variant-numeric: tabular-nums; min-width: 86px; text-align: right; }
+  #viewerBar select { max-width: 220px; }
+  #viewerBar input[type=number] { width: 70px; }
+  #viewerBar .vnote { font-size: 11px; color: #666; }
+  body.viewing #controls { display: none; }
   button, select, textarea, input, input[type=file]::file-selector-button { font: inherit; }
   button, .btn, .seg button, label.file { touch-action: manipulation; }   /* スマホ：続けて押しても拡大しない */
   .btn { border: 0; border-radius: 999px; padding: 12px 22px; font-size: 18px; font-weight: 800; background: var(--panel); color: var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,.12); cursor: pointer; }
@@ -93,7 +104,8 @@
   #drawer textarea { width: 100%; padding: 6px; font-size: 13px; }
   #drawer .small, .small { font-size: 13px; color: var(--sub); }
   #drawer label.file { display: inline-block; padding: 7px 12px; border-radius: 8px; background: #eef3f8; cursor: pointer; font-size: 14px; font-weight: 700; }
-  #drawer label.file input { display: none; }
+  #drawer label.file input, #viewerBar label.file input { display: none; }
+  #viewerBar label.file { display: inline-block; padding: 6px 11px; border-radius: 8px; background: #eef3f8; cursor: pointer; font-weight: 700; }
   #drawer .note { font-size: 12.5px; color: var(--sub); background: #f6f8fa; border-radius: 8px; padding: 8px 10px; margin: 6px 0; line-height: 1.55; }
   #drawer .note.warn { background: #fff7ed; color: #9a3412; }
   #log { font-family: Consolas, monospace; font-size: 12px; background: #f6f8fa; border-radius: 8px; padding: 8px; max-height: 280px; overflow-y: auto; white-space: pre-wrap; }
@@ -272,43 +284,44 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212f"></script>
-<script src="core/timeline.js?v=20261212f"></script>
-<script src="core/face.js?v=20261212f"></script>
-<script src="core/sensor.js?v=20261212f"></script>
-<script src="core/look.js?v=20261212f"></script>
-<script src="core/calorie.js?v=20261212f"></script>
-<script src="core/record.js?v=20261212f"></script>
-<script src="core/lines.js?v=20261212f"></script>
-<script src="core/ai.js?v=20261212f"></script>
-<script src="core/stage.js?v=20261212f"></script>
-<script src="core/vrma.js?v=20261212f"></script>
-<script src="core/retarget.js?v=20261212f"></script>
-<script src="core/pose.js?v=20261212f"></script>
-<script src="core/speech.js?v=20261212f"></script>
-<script src="core/skirt.js?v=20261212f"></script>
-<script src="core/motion.js?v=20261212f"></script>
-<script src="core/camera.js?v=20261212f"></script>
-<script src="core/hud.js?v=20261212f"></script>
-<script src="core/datafolder.js?v=20261212f"></script>
-<script src="core/gdrive.js?v=20261212f"></script>
-<script src="core/zip.js?v=20261212f"></script>
+<script src="core/menu.js?v=20261212g"></script>
+<script src="core/timeline.js?v=20261212g"></script>
+<script src="core/face.js?v=20261212g"></script>
+<script src="core/sensor.js?v=20261212g"></script>
+<script src="core/look.js?v=20261212g"></script>
+<script src="core/calorie.js?v=20261212g"></script>
+<script src="core/record.js?v=20261212g"></script>
+<script src="core/lines.js?v=20261212g"></script>
+<script src="core/ai.js?v=20261212g"></script>
+<script src="core/stage.js?v=20261212g"></script>
+<script src="core/vrma.js?v=20261212g"></script>
+<script src="core/retarget.js?v=20261212g"></script>
+<script src="core/pose.js?v=20261212g"></script>
+<script src="core/speech.js?v=20261212g"></script>
+<script src="core/skirt.js?v=20261212g"></script>
+<script src="core/motion.js?v=20261212g"></script>
+<script src="core/camera.js?v=20261212g"></script>
+<script src="core/hud.js?v=20261212g"></script>
+<script src="core/datafolder.js?v=20261212g"></script>
+<script src="core/gdrive.js?v=20261212g"></script>
+<script src="core/zip.js?v=20261212g"></script>
+<script src="core/viewer.js?v=20261212g"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212f"></script>
-<script src="ui/records.js?v=20261212f"></script>
-<script src="ui/share.js?v=20261212f"></script>
-<script src="ui/voice.js?v=20261212f"></script>
-<script src="ui/ai.js?v=20261212f"></script>
-<script src="ui/stage.js?v=20261212f"></script>
-<script src="ui/editor.js?v=20261212f"></script>
-<script src="ui/importer.js?v=20261212f"></script>
-<script src="ui/pose.js?v=20261212f"></script>
-<script src="ui/skirt.js?v=20261212f"></script>
-<script src="ui/motion.js?v=20261212f"></script>
-<script src="ui/hud.js?v=20261212f"></script>
-<script src="ui/datafolder.js?v=20261212f"></script>
-<script src="ui/gdrive.js?v=20261212f"></script>
-<script src="ui/zipimport.js?v=20261212f"></script>
+<script src="ui/fx.js?v=20261212g"></script>
+<script src="ui/records.js?v=20261212g"></script>
+<script src="ui/share.js?v=20261212g"></script>
+<script src="ui/voice.js?v=20261212g"></script>
+<script src="ui/ai.js?v=20261212g"></script>
+<script src="ui/stage.js?v=20261212g"></script>
+<script src="ui/editor.js?v=20261212g"></script>
+<script src="ui/importer.js?v=20261212g"></script>
+<script src="ui/pose.js?v=20261212g"></script>
+<script src="ui/skirt.js?v=20261212g"></script>
+<script src="ui/motion.js?v=20261212g"></script>
+<script src="ui/hud.js?v=20261212g"></script>
+<script src="ui/datafolder.js?v=20261212g"></script>
+<script src="ui/gdrive.js?v=20261212g"></script>
+<script src="ui/zipimport.js?v=20261212g"></script>
 <script type="importmap">
 {
   "imports": {
@@ -440,7 +453,8 @@
     <button id="editMenuBtn" class="btn s">✏ 編集する</button>
     <button id="aiMenuBtn" class="btn s">🤖 AIに作ってもらう</button>
   </div>
-  <div class="row"><button id="importBtn" class="btn s" title="Mixamo などの FBX・BVH・VRMA の動きを取り込みます">🏃 モーションを取り込む</button></div>
+  <div class="row"><button id="importBtn" class="btn s" title="Mixamo などの FBX・BVH・VRMA の動きを取り込みます">🏃 モーションを取り込む</button>
+    <button id="viewerOpen" class="btn s" title="ダンスなどの長いモーションを、曲といっしょに再生して見ます">🎬 鑑賞モード</button></div>
   <div class="small" id="menuInfo"></div>
 
   <h3>3. モデル（VRM）</h3>
@@ -636,6 +650,30 @@
     <button data-cam="side">横</button>
     <button data-cam="bust">バストアップ</button>
   </div>
+</div>
+
+<div id="viewerBar" class="hidden" role="region" aria-label="鑑賞モード">
+  <div class="vrow">
+    <b>🎬 鑑賞モード</b>
+    <select id="viewerMotion" title="モーション（VRMA）"><option value="">モーションを選ぶ…</option></select>
+    <label class="file">📂 モーション<input id="viewerMotionFile" type="file" accept=".vrma,.fbx,.bvh,.vmd"></label>
+    <label class="file">🎵 曲<input id="viewerAudioFile" type="file" accept="audio/*,.ogg,.mp3,.m4a,.wav,.flac"></label>
+    <span id="viewerAudioName" class="vnote"></span>
+    <button id="viewerClose" class="btn s" style="margin-left:auto">✕ 閉じる</button>
+  </div>
+  <div class="vrow">
+    <button id="viewerPlay" class="btn s" disabled>▶ 再生</button>
+    <input id="viewerSeek" class="vseek" type="range" min="0" max="1" step="0.01" value="0" disabled aria-label="再生位置">
+    <span id="viewerTime" class="vtime">0:00 / 0:00</span>
+  </div>
+  <div class="vrow">
+    <label>ずれ <input id="viewerOffset" type="number" min="-10000" max="10000" step="10" value="0"> ミリ秒</label>
+    <button id="viewerNudgeM" class="btn s" title="モーションを 50 ミリ秒遅らせる">−50</button>
+    <button id="viewerNudgeP" class="btn s" title="モーションを 50 ミリ秒早める">＋50</button>
+    <label><input id="viewerLoop" type="checkbox" checked> くり返す</label>
+    <span class="vnote">＋にするとモーションが先に進みます。左右反転は「⚙ 準備」の「ミラー表示」</span>
+  </div>
+  <div class="vnote" id="viewerMsg">モーション・曲の利用条件を確かめてから使ってください（配信や動画にするときは、とくに）。読みこんだものは、この端末の中だけで使います。</div>
 </div>
 
 <div id="editor" class="hidden"></div>
@@ -2544,6 +2582,7 @@ function cancelGestureWait() {
 const isBusy = () => S.running || !!runMenu.busy;
 async function runMenu() {
   if (isBusy()) return;
+  closeViewer();
   if (!vrm) { showError('モデルがありません', '<p>VRMモデルを読み込んでから開始してください。</p>'); return; }
   if (!menu) return;
   if (UI.editor.isOpen() && !UI.editor.close()) return;        // 編集画面は閉じてから始める（書きかけがあれば確認する）
@@ -2825,6 +2864,131 @@ const isTyping = (e) => /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
 const openModal = () => [...document.querySelectorAll('.modal')].find((m) => !m.classList.contains('hidden'));
 
 $('startBtn').onclick = runMenu;
+
+/* ---------- 鑑賞モード：長いモーションと曲をいっしょに再生する（core/viewer.js） ----------
+ * 基準は曲の再生位置（AudioContext の時計）。モーションの位置 = 曲の位置 + ずれ。曲が無ければモーションだけを流す。
+ * 読みこんだモーション・曲は、この端末のメモリーの中だけで使う（どこにも送らない・保存しない） */
+const viewer = { active: false, path: '', motionDur: 0, buf: null, audioName: '', src: null, gain: null, playing: false, origin: 0, pos: 0 };
+const VIEW_DIR = 'viewer/';            // 個別に開いたモーションを置く、メモリー上の場所
+function viewerOffset() { return TC.viewer.clampOffsetMs($('viewerOffset').value) / 1000; }
+function viewerTotal() { return TC.viewer.totalDuration(viewer.buf ? viewer.buf.duration : 0, viewer.motionDur, viewerOffset()); }
+function viewerTime() { return viewer.playing ? audio.now - viewer.origin : viewer.pos; }
+function viewerStopSource() { if (viewer.src) { try { viewer.src.onended = null; viewer.src.stop(); } catch {} viewer.src = null; } }
+async function viewerPlay() {
+  if (!viewer.path) return;
+  if (audio.ctx.state !== 'running') await audio.ctx.resume().catch(() => {});
+  const total = viewerTotal();
+  if (viewer.pos >= total - 0.01) viewer.pos = 0;
+  viewerStopSource();
+  const when = audio.now + 0.05;
+  if (viewer.buf) {
+    const src = audio.ctx.createBufferSource(), g = audio.ctx.createGain();
+    src.buffer = viewer.buf; src.connect(g); g.connect(audio.bgmBus);
+    src.start(when, Math.min(viewer.pos, Math.max(0, viewer.buf.duration - 0.01)));
+    viewer.src = src; viewer.gain = g;
+  }
+  viewer.origin = when - viewer.pos; viewer.playing = true;
+  $('viewerPlay').textContent = '⏸ 一時停止';
+}
+function viewerPause() {
+  if (viewer.playing) viewer.pos = Math.min(viewerTotal(), Math.max(0, viewerTime()));
+  viewer.playing = false; viewerStopSource();
+  $('viewerPlay').textContent = '▶ 再生';
+}
+function viewerSeek(t) {
+  const was = viewer.playing;
+  viewerPause(); viewer.pos = Math.max(0, Math.min(viewerTotal(), t));
+  if (was) viewerPlay();
+}
+function viewerRefresh() {
+  const total = viewerTotal(), t = Math.min(total, viewerTime());
+  $('viewerTime').textContent = `${TC.viewer.fmt(t)} / ${TC.viewer.fmt(total)}`;
+  const sk = $('viewerSeek');
+  sk.max = String(Math.max(0.01, total)); if (!viewerSeekDrag) sk.value = String(t);
+  sk.disabled = $('viewerPlay').disabled = !viewer.path;
+}
+let viewerSeekDrag = false;
+/** 毎フレーム：終わりの処理（くり返す・止める） */
+function viewerTick() {
+  if (!viewer.active) return;
+  if (viewer.playing) {
+    const e = TC.viewer.atEnd(viewerTime(), viewerTotal(), $('viewerLoop').checked);
+    if (e) { viewerPause(); viewer.pos = e.pos; if (e.play) viewerPlay(); }
+  }
+  viewerRefresh();
+}
+/** 選んだモーション（ファイル置き場のパス）を読む */
+async function viewerUseMotion(path) {
+  viewerPause(); viewer.pos = 0;
+  viewer.path = ''; viewer.motionDur = 0; viewerRefresh();
+  if (!path) return;
+  try {
+    const clip = await getClip(path);
+    if (!clip) throw new Error('モデルがありません');
+    viewer.path = path; viewer.motionDur = clip.duration;
+    $('viewerMsg').textContent = `モーション：${path.split('/').pop()}（${TC.viewer.fmt(clip.duration)}）`;
+  } catch (e) { $('viewerMsg').textContent = `⚠ モーションを読めませんでした：${e.message || e}`; }
+  viewerRefresh();
+}
+/** 選べるモーションの一覧（ファイル置き場と、取り込んだもの・個別に開いたもの） */
+function viewerFillMotions() {
+  const sel = $('viewerMotion'), cur = sel.value;
+  const paths = [...new Set([...store.files.keys(), ...store.mem.keys()])].filter((p) => /\.vrma$/i.test(p)).sort();
+  sel.length = 1;
+  for (const p of paths) { const o = document.createElement('option'); o.value = p; o.textContent = p.replace(/^.*?motions\//, '').replace(/^viewer\//, '📂 '); sel.appendChild(o); }
+  if (paths.includes(cur)) sel.value = cur;
+}
+function openViewer() {
+  if (isBusy()) { showError('再生中です', '<p>鑑賞モードは、トレーニングを終了してから使ってください。</p>'); return; }
+  if (!vrm) { showError('モデルがありません', '<p>VRMモデルを読み込んでから使ってください。</p>'); return; }
+  if (UI.editor.isOpen() && !UI.editor.close()) return;
+  if (UI.importer.isOpen()) UI.importer.close();
+  $('drawer').classList.remove('open'); closeResult();
+  audio.stopBgm(0.3);
+  viewer.active = true; document.body.classList.add('viewing'); $('viewerBar').classList.remove('hidden');
+  viewerFillMotions(); viewerRefresh();
+  log('🎬 鑑賞モード：モーション（VRMA）と曲を選んで ▶ 再生。モーション・曲の利用条件を確かめてから使ってください', 'o');
+  emit('viewer', { open: true });
+}
+function closeViewer() {
+  if (!viewer.active) return;
+  viewerPause();
+  viewer.active = false; document.body.classList.remove('viewing'); $('viewerBar').classList.add('hidden');
+  emit('viewer', { open: false });
+}
+$('viewerOpen').onclick = openViewer;
+$('viewerClose').onclick = closeViewer;
+$('viewerPlay').onclick = () => (viewer.playing ? viewerPause() : viewerPlay());
+$('viewerSeek').addEventListener('input', () => { viewerSeekDrag = true; viewer.playing ? viewerSeek(+$('viewerSeek').value) : (viewer.pos = +$('viewerSeek').value); });
+$('viewerSeek').addEventListener('change', () => { viewerSeekDrag = false; viewerSeek(+$('viewerSeek').value); });
+$('viewerMotion').addEventListener('change', () => viewerUseMotion($('viewerMotion').value));
+$('viewerOffset').addEventListener('change', () => { $('viewerOffset').value = String(TC.viewer.clampOffsetMs($('viewerOffset').value)); viewerRefresh(); });
+const nudge = (d) => { $('viewerOffset').value = String(TC.viewer.clampOffsetMs(+$('viewerOffset').value + d)); viewerRefresh(); };
+$('viewerNudgeM').onclick = () => nudge(-50);
+$('viewerNudgeP').onclick = () => nudge(50);
+$('viewerMotionFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const kind = TC.viewer.motionKind(f.name);
+  if (kind === 'convert') { $('viewerMsg').textContent = `「${f.name}」は FBX・BVH です。先に「⚙ 準備」→「🏃 モーションを取り込む」で VRMA にしてから、ここで選んでください（取り込みは 180 秒まで）。`; return; }
+  if (kind === 'vmd') { $('viewerMsg').textContent = 'MMD のモーション（VMD）には、まだ対応していません。VRMA にしたものを使ってください。'; return; }
+  if (kind !== 'vrma') { $('viewerMsg').textContent = 'モーションは .vrma を選んでください。'; return; }
+  const path = VIEW_DIR + f.name.toLowerCase();
+  store.addMemory(path, f); forgetClip(path);
+  viewerFillMotions(); $('viewerMotion').value = path;
+  await viewerUseMotion(path);
+});
+$('viewerAudioFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  viewerPause();
+  try {
+    const buf = await audio.ctx.decodeAudioData(await f.arrayBuffer());
+    viewer.buf = buf; viewer.audioName = f.name; viewer.pos = 0;
+    $('viewerAudioName').textContent = `🎵 ${f.name}（${TC.viewer.fmt(buf.duration)}）`;
+  } catch (err) { $('viewerMsg').textContent = `⚠ 曲を読めませんでした（このブラウザが対応していない形式かもしれません）：${err.message || err}`; }
+  viewerRefresh();
+});
 $('pauseBtn').onclick = togglePause;
 $('skipBtn').onclick = skipItem;
 $('stopBtn').onclick = stopMenu;
@@ -4446,6 +4610,7 @@ function frame() {
   const rawDt = clock.getDelta(), dt = Math.min(rawDt, 0.1);
   const wall = clock.elapsedTime;
   const now = tick();
+  viewerTick();
 
   // --- カメラの補間 ---
   directCamera();
@@ -4469,7 +4634,11 @@ function frame() {
     UI.motion.begin(vrm);
     const gs = S.gesture, ex = S.ex || S.demo;
     let motionKind = 'idle', active = false;
-    if (gs && readyClip(gs.motion)) {
+    if (viewer.active && viewer.path && readyClip(viewer.path)) {
+      setMotion(viewer.path);
+      poseMotion(TC.viewer.motionTimeAt(viewerTime(), viewerOffset(), viewer.motionDur), dt);
+      motionKind = 'viewer'; active = viewer.playing;
+    } else if (gs && readyClip(gs.motion)) {
       setMotion(gs.motion);
       const d = currentAction.getClip().duration, k = Math.max(0, (now - gs.t0) / gs.dur);
       poseMotion((gs.loop ? k % 1 : gs.u0 + (gs.u1 - gs.u0) * smooth01(Math.min(1, k))) * d, dt);
@@ -4502,7 +4671,7 @@ function frame() {
     UI.motion.track(vrm, `${motionKind}|${currentMotion || 'procedural'}`, motionKind);
     UI.motion.applyBlend(vrm, dt);
     // お手本を見せている間（休憩中も）は、お手本の形を崩さないよう「運動中」と同じ扱い
-    const lifeMode = S.demo ? 'exercise' : S.running || S.mode === 'done' ? (active ? 'exercise' : S.mode === 'exercise' ? 'leadin' : S.mode) : 'idle';
+    const lifeMode = viewer.active && viewer.path ? 'exercise' : S.demo ? 'exercise' : S.running || S.mode === 'done' ? (active ? 'exercise' : S.mode === 'exercise' ? 'leadin' : S.mode) : 'idle';
     if (pendingGesture && (!S.running || S.itemIdx !== pendingGesture.item || S.set !== pendingGesture.set || now > pendingGesture.until)) pendingGesture = null;   // 中止・スキップ・次のセット・時間切れなら出さない
     if (pendingGesture && lifeMode !== 'exercise' && lifeMode !== 'fistbump') {
       // 腕の身ぶりを出してよい強さ（0.3 秒で上がる）が上がりきってから振り上げるよう、少しだけ遅らせて始める
@@ -4621,7 +4790,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12f';
+const BUILD = '2026-12-12g';
 loadSettings();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();

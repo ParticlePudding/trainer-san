@@ -692,3 +692,14 @@ Google ドライブのパソコン版（ほかに OneDrive・Dropbox など、�
 - 置き場を替えたとき、表示中のモデル（`vrmFrom`）が新しい置き場の VRM に無ければ（`modelStale`）、メニューの `model`（無ければ見本、無ければ最初の VRM）を読む。
 - **控え**：`{ kind: 'trainer-san-backup', version: 1, saved_at, records, cleared_before?, settings }`。設定は `stripSecrets` したもの。書き出しは `navigator.canShare({files})` なら共有、だめならダウンロード。取りこみは記録を `mergeRecordDocs`、設定は `savedAt` が手元より新しければ `keepSecrets(控え, 手元)` を `applySettingsObj`。
 
+## 23. 鑑賞モード（`core/viewer.js`）
+
+- 長いモーション（VRMA）と曲を同時に再生する。採点・判定はしない。トレーニング中は開けず、開始するときは閉じる
+- 時間の基準は曲（AudioContext の時計）：`曲の位置 = audio.now − origin`（一時停止中は `pos`）。`モーションの位置 = motionTimeAt(曲の位置, ずれ, モーションの長さ)` で 0〜長さに丸める（範囲外は最初・最後の姿勢）
+- 全体の長さ `totalDuration`：曲があれば曲の長さ、無ければ `モーションの長さ − ずれ`。終わりに着いたら `atEnd`：くり返すなら 0 から再生、くり返さないなら最後で止める
+- ずれ：`clampOffsetMs`（±10000 ミリ秒、整数）。＋でモーションが先に進む
+- 曲は `bgmBus` に直接つなぐ（ダッキングしない）。開くときは BGM を止める
+- モーションは、ファイル置き場とメモリー（取り込んだもの・`viewer/` に開いたもの）の .vrma。`motionKind`：vrma／convert（FBX・BVH は取り込みへ案内）／vmd（未対応と案内）
+- フレームの優先順位：鑑賞モード → 身ぶり → 種目・お手本 → 待機。上乗せの揺れ（呼吸・リズム）は「運動中」と同じ扱いにして、形を崩さない
+- 読みこんだモーション・曲は保存も送信もしない。画面に「利用条件を確かめてから」と出す
+

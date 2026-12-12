@@ -284,45 +284,45 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212h"></script>
-<script src="core/timeline.js?v=20261212h"></script>
-<script src="core/face.js?v=20261212h"></script>
-<script src="core/sensor.js?v=20261212h"></script>
-<script src="core/look.js?v=20261212h"></script>
-<script src="core/calorie.js?v=20261212h"></script>
-<script src="core/record.js?v=20261212h"></script>
-<script src="core/lines.js?v=20261212h"></script>
-<script src="core/ai.js?v=20261212h"></script>
-<script src="core/stage.js?v=20261212h"></script>
-<script src="core/vrma.js?v=20261212h"></script>
-<script src="core/retarget.js?v=20261212h"></script>
-<script src="core/pose.js?v=20261212h"></script>
-<script src="core/speech.js?v=20261212h"></script>
-<script src="core/skirt.js?v=20261212h"></script>
-<script src="core/motion.js?v=20261212h"></script>
-<script src="core/camera.js?v=20261212h"></script>
-<script src="core/hud.js?v=20261212h"></script>
-<script src="core/datafolder.js?v=20261212h"></script>
-<script src="core/gdrive.js?v=20261212h"></script>
-<script src="core/zip.js?v=20261212h"></script>
-<script src="core/viewer.js?v=20261212h"></script>
+<script src="core/menu.js?v=20261212i"></script>
+<script src="core/timeline.js?v=20261212i"></script>
+<script src="core/face.js?v=20261212i"></script>
+<script src="core/sensor.js?v=20261212i"></script>
+<script src="core/look.js?v=20261212i"></script>
+<script src="core/calorie.js?v=20261212i"></script>
+<script src="core/record.js?v=20261212i"></script>
+<script src="core/lines.js?v=20261212i"></script>
+<script src="core/ai.js?v=20261212i"></script>
+<script src="core/stage.js?v=20261212i"></script>
+<script src="core/vrma.js?v=20261212i"></script>
+<script src="core/retarget.js?v=20261212i"></script>
+<script src="core/pose.js?v=20261212i"></script>
+<script src="core/speech.js?v=20261212i"></script>
+<script src="core/skirt.js?v=20261212i"></script>
+<script src="core/motion.js?v=20261212i"></script>
+<script src="core/camera.js?v=20261212i"></script>
+<script src="core/hud.js?v=20261212i"></script>
+<script src="core/datafolder.js?v=20261212i"></script>
+<script src="core/gdrive.js?v=20261212i"></script>
+<script src="core/zip.js?v=20261212i"></script>
+<script src="core/viewer.js?v=20261212i"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212h"></script>
-<script src="ui/records.js?v=20261212h"></script>
-<script src="ui/share.js?v=20261212h"></script>
-<script src="ui/voice.js?v=20261212h"></script>
-<script src="ui/ai.js?v=20261212h"></script>
-<script src="ui/stage.js?v=20261212h"></script>
-<script src="ui/editor.js?v=20261212h"></script>
-<script src="ui/importer.js?v=20261212h"></script>
-<script src="ui/pose.js?v=20261212h"></script>
-<script src="ui/skirt.js?v=20261212h"></script>
-<script src="ui/motion.js?v=20261212h"></script>
-<script src="ui/ground.js?v=20261212h"></script>
-<script src="ui/hud.js?v=20261212h"></script>
-<script src="ui/datafolder.js?v=20261212h"></script>
-<script src="ui/gdrive.js?v=20261212h"></script>
-<script src="ui/zipimport.js?v=20261212h"></script>
+<script src="ui/fx.js?v=20261212i"></script>
+<script src="ui/records.js?v=20261212i"></script>
+<script src="ui/share.js?v=20261212i"></script>
+<script src="ui/voice.js?v=20261212i"></script>
+<script src="ui/ai.js?v=20261212i"></script>
+<script src="ui/stage.js?v=20261212i"></script>
+<script src="ui/editor.js?v=20261212i"></script>
+<script src="ui/importer.js?v=20261212i"></script>
+<script src="ui/pose.js?v=20261212i"></script>
+<script src="ui/skirt.js?v=20261212i"></script>
+<script src="ui/motion.js?v=20261212i"></script>
+<script src="ui/ground.js?v=20261212i"></script>
+<script src="ui/hud.js?v=20261212i"></script>
+<script src="ui/datafolder.js?v=20261212i"></script>
+<script src="ui/gdrive.js?v=20261212i"></script>
+<script src="ui/zipimport.js?v=20261212i"></script>
 <script type="importmap">
 {
   "imports": {
@@ -580,6 +580,7 @@
   <div class="row"><label><input id="lightFollow" type="checkbox" checked> 光源をカメラに追従（後ろから見ても明るく）</label></div>
   <div class="row"><label><input id="lightRig" type="checkbox" checked> やわらかい 3 点照明（顔の影を小さく・髪の輪郭を光らせる）</label></div>
   <div class="row">影の濃さ <input id="shadowDepth" type="range" min="0" max="0.6" step="0.05" value="0.3"> <span id="shadowDepthVal" class="small"></span></div>
+  <div class="row">顔の影 <input id="faceShadow" type="range" min="0" max="1" step="0.05" value="0"> <span id="faceShadowVal" class="small"></span></div>
   <div class="row">床の影 <select id="floorShadowMode">
     <option value="real">体の形の影</option>
     <option value="blob">丸い影（軽い）</option>
@@ -1632,6 +1633,15 @@ function srcProps(m) {
   return {
     map: m.map ?? u.map?.value ?? null,
     color: (m.color ?? u.litFactor?.value ?? new THREE.Color(1, 1, 1)).clone(),
+    normalMap: m.normalMap ?? u.normalMap?.value ?? null,
+    normalScale: m.normalScale ? m.normalScale.clone() : new THREE.Vector2(1, 1),
+    shadeMap: m.shadeMultiplyTexture ?? u.shadeMultiplyTexture?.value ?? null,
+    rimMask: m.rimMultiplyTexture ?? u.rimMultiplyTexture?.value ?? null,
+    matcap: m.matcapTexture ?? u.matcapTexture?.value ?? null,
+    matcapFactor: (m.matcapFactor ?? u.matcapFactor?.value ?? new THREE.Color(1, 1, 1)).clone(),
+    emissive: (m.emissive ?? u.emissive?.value ?? new THREE.Color(0, 0, 0)).clone(),
+    emissiveMap: m.emissiveMap ?? u.emissiveMap?.value ?? null,
+    emissiveIntensity: m.emissiveIntensity ?? 1,
     alphaTest: m.alphaTest || 0, transparent: m.transparent, depthWrite: m.depthWrite, side: m.side,
     outlineWidth: m.outlineWidthFactor ?? u.outlineWidthFactor?.value ?? 0,
   };
@@ -1699,23 +1709,24 @@ function makeMmdMaterial(m, backlit = false) {
   const p = srcProps(m);
   const nm = (m.name || '').toLowerCase();
   const isEye = /eye|iris|lash|brow|mouth|tooth|highlight/.test(nm);
-  const isFace = !isEye && !/hair/.test(nm) && /face|head/.test(nm);
+  const isFace = !isEye && !/hair/.test(nm) && /face|head|kao/.test(nm);
   const isSkin = !isEye && !/hair/.test(nm) && (isFace || /skin|body/.test(nm));
   const isHair = !isEye && !isSkin && /hair/.test(nm);
   const isGloss = !isEye && !isSkin && !isHair && /shoe|boot|leather|metal|ribbon|tie|acc|button|buckle/.test(nm);
+  const isCloth = !isEye && !isSkin && !isHair && !isGloss;
 
-  // 彩度の高い澄んだ影色（肌は桃色、髪・服は透明感のあるラベンダー／ネイビー系）
-  const s1 = isEye ? [0.97, 0.97, 1.0]
+  // 彩度の高い澄んだ影色（肌は桃色、髪・服は透明感のあるラベンダー／ネイビー系。顔の影強度は #faceShadow で動的調整）
+  const s1 = isEye ? [0.98, 0.98, 1.0]
     : isSkin ? (backlit ? [0.90, 0.75, 0.74] : [0.94, 0.81, 0.83])
     : isHair ? (backlit ? [0.71, 0.69, 0.78] : [0.79, 0.80, 0.89])
     : (backlit ? [0.68, 0.70, 0.80] : [0.76, 0.78, 0.88]);
-  const s2 = isEye ? [0.92, 0.92, 0.97]
+  const s2 = isEye ? [0.95, 0.95, 0.99]
     : isSkin ? (backlit ? [0.80, 0.62, 0.64] : [0.85, 0.69, 0.74])
     : isHair ? (backlit ? [0.54, 0.52, 0.63] : [0.64, 0.66, 0.79])
     : (backlit ? [0.50, 0.52, 0.64] : [0.58, 0.61, 0.75]);
-  // トゥーンらしいパキッとした影境界（目だけ柔らかく）
-  const blur1 = isEye ? 0.35 : isSkin ? 0.055 : 0.065;
-  // 影境界に沿う暖色 SSS（サブサーフェス散乱風の細い透け帯）
+  // トゥーンらしいパキッとした影境界（目・顔だけ柔らかく）
+  const blur1 = (isEye || isFace) ? 0.24 : isSkin ? 0.055 : 0.065;
+  // 影境界に沿う暖色 SSS
   const sssCol = isEye ? [0, 0, 0, 0] : isSkin ? [1.0, 0.52, 0.44, backlit ? 0.28 : 0.22] : isHair ? [1.0, 0.66, 0.46, backlit ? 0.24 : 0.14] : [0.85, 0.65, 0.72, 0.04];
   // パキッと抜けるトゥーンリムライト（逆光時は斜め後ろ右から暖色縁＋高輝度ホワイト芯）
   const rimCore = isEye ? [0, 0, 0, 0]
@@ -1726,12 +1737,20 @@ function makeMmdMaterial(m, backlit = false) {
     : backlit
       ? [1.0, 0.64, 0.36, isHair ? 0.90 : isSkin ? 0.70 : 0.50]
       : [1.0, 0.84, 0.78, 0.12];
-  // GGX 光沢：髪はトゥーン天使の輪＋微光沢、靴・リボン等の光沢素材は GGX 艶、布服は完全マット
-  const specStr = isHair ? (backlit ? 0.34 : 0.26) : isGloss ? 0.32 : 0.0;
-  const rough = isHair ? 0.28 : isGloss ? 0.24 : 0.85;
+  // GGX 光沢：髪は毛束ハイライト、靴・リボンは艶光沢、スカートは極細かいサージ織りのマット微光沢＋Sheen
+  const isSkirt = isCloth && /bottoms|skirt/.test(nm);
+  const specStr = isHair ? (backlit ? 0.34 : 0.26) : isGloss ? 0.32 : isSkirt ? 0.09 : 0.0;
+  const rough = isHair ? 0.28 : isGloss ? 0.24 : isSkirt ? 0.62 : 0.85;
+  const sheenStr = isSkirt ? 0.18 : 0.0;
   const faceRound = isFace ? 0.58 : 0.0;
 
-  const mat = new THREE.MeshToonMaterial({ map: p.map, color: p.color, alphaTest: p.alphaTest, transparent: p.transparent, depthWrite: p.depthWrite, side: p.side });
+  const mat = new THREE.MeshToonMaterial({
+    map: p.map, color: p.color,
+    normalMap: p.normalMap, normalScale: p.normalScale,
+    alphaTest: p.alphaTest, transparent: p.transparent, depthWrite: p.depthWrite, side: p.side,
+  });
+  const rimMaskTex = p.rimMask || (lilDefs[baseName(m)] && lilDefs[baseName(m)].rimMaskTexture) || null;
+  const hasShade = !!p.shadeMap, hasRimMask = !!rimMaskTex, hasMatcap = !!p.matcap, hasEmMap = !!p.emissiveMap;
   const U = {
     uShadow1: { value: new THREE.Vector3(...s1) }, uShadow2: { value: new THREE.Vector3(...s2) },
     uB1: { value: backlit ? 0.55 : 0.45 }, uBl1: { value: blur1 },
@@ -1740,17 +1759,42 @@ function makeMmdMaterial(m, backlit = false) {
     uRimCore: { value: new THREE.Vector4(...rimCore) },
     uRimGlow: { value: new THREE.Vector4(...rimGlow) },
     uBacklit: { value: backlit ? 1.0 : 0.0 },
-    uSpec: { value: specStr }, uRough: { value: rough }, uIsHair: { value: isHair ? 1.0 : 0.0 },
+    uSpec: { value: specStr }, uRough: { value: rough }, uSheen: { value: sheenStr }, uIsHair: { value: isHair ? 1.0 : 0.0 },
     uFaceRound: { value: faceRound },
+    uShadeMap: { value: p.shadeMap },
+    uRimMask: { value: rimMaskTex },
+    uMatcap: { value: p.matcap },
+    uMatcapFactor: { value: p.matcapFactor },
+    uEmissive: { value: p.emissive.clone().multiplyScalar(p.emissiveIntensity) },
+    uEmissiveMap: { value: p.emissiveMap },
     uBackShade: lilShared.uBackShade,
   };
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U, lilShared);
+    sh.defines = {
+      ...(sh.defines || {}),
+      ...(hasShade ? { USE_MMD_SHADE_MAP: '' } : {}),
+      ...(hasRimMask ? { USE_MMD_RIM_MASK: '' } : {}),
+      ...(hasMatcap ? { USE_MMD_MATCAP: '' } : {}),
+      ...(hasEmMap ? { USE_MMD_EMISSIVE_MAP: '' } : {}),
+    };
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-uniform vec3 uLightDir, uHeadPos, uEnvSky, uEnvGround; uniform float uLightScale;
+uniform vec3 uLightDir, uHeadPos, uEnvSky, uEnvGround, uMatcapFactor, uEmissive; uniform float uLightScale;
 uniform vec3 uShadow1, uShadow2; uniform float uB1, uBl1, uB2, uBl2;
-uniform vec4 uSss, uRimCore, uRimGlow; uniform float uBacklit, uSpec, uRough, uIsHair, uFaceRound; uniform float uBackShade;
+uniform vec4 uSss, uRimCore, uRimGlow; uniform float uBacklit, uSpec, uRough, uSheen, uIsHair, uFaceRound; uniform float uBackShade;
+#ifdef USE_MMD_SHADE_MAP
+uniform sampler2D uShadeMap;
+#endif
+#ifdef USE_MMD_RIM_MASK
+uniform sampler2D uRimMask;
+#endif
+#ifdef USE_MMD_MATCAP
+uniform sampler2D uMatcap;
+#endif
+#ifdef USE_MMD_EMISSIVE_MAP
+uniform sampler2D uEmissiveMap;
+#endif
 float mmdStep(float v, float border, float blur) { return smoothstep(border - blur * 0.5, border + blur * 0.5, v); }
 float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = ndh * ndh * (a2 - 1.0) + 1.0; return a2 / max(3.14159 * d * d, 1e-4); }`)
       .replace('#include <opaque_fragment>', `
@@ -1769,11 +1813,16 @@ float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = 
   bool mBack = uBackShade > 0.5 && !gl_FrontFacing;
   if (mBack) { ms1 = 0.0; ms2 = min(ms2, 0.45); }
   vec3 alb = diffuseColor.rgb;
-  // 3. ステージ連動の簡易 IBL 環境光（空と床の照り返しを影側へほんのり乗せる）
+  // 3. ステージ連動の簡易 IBL 環境光＋VRM 標準の影色マップ（shadeMultiplyTexture）
   vec3 envTint = mix(uEnvGround, uEnvSky, mN.y * 0.5 + 0.5);
   vec3 sh1 = uShadow1 * mix(vec3(1.0), envTint, 0.16);
   vec3 sh2 = uShadow2 * mix(vec3(1.0), envTint, 0.24);
-  vec3 mCol = mix(alb * sh2, alb * sh1, ms2);
+  vec3 shBase = alb;
+#if defined( USE_MMD_SHADE_MAP ) && defined( USE_MAP )
+  // VRM の shadeMultiplyTexture は影側テクスチャそのもの（ベーステクスチャと二重掛けしない）
+  shBase = texture2D(uShadeMap, vMapUv).rgb * diffuse;
+#endif
+  vec3 mCol = mix(shBase * sh2, shBase * sh1, ms2);
   mCol = mix(mCol, alb, ms1);
   // 4. 影境界の Pre-Integrated Skin SSS 近似（細い暖色透け帯）
   float sssBand = exp(-pow((lns - uB1) / 0.055, 2.0)) * uSss.a;
@@ -1793,14 +1842,29 @@ float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = 
     float fres = 0.04 + 0.96 * pow(1.0 - vdh, 5.0);
     float ggx = mmdGGX(ndh, uRough);
     if (uIsHair > 0.5) {
-      float band = smoothstep(0.46, 0.84, ggx * 0.50) * uSpec * 0.9;
-      float glint = smoothstep(0.76, 0.96, ggx * 0.45) * 0.95; // 髪頂部のキラキラ芯（ブルームしきい値 1.06 を超えて上品に光る）
-      spec = (band + glint + min(ggx * 0.08, 0.30) * uSpec) * (uBacklit > 0.5 ? 0.95 : ms1);
+      // 髪の束感（縦の筋）でハイライトを分割し、一枚板の金属的な均一テカリを防ぐ
+      float strand = 1.0;
+#ifdef USE_MAP
+      float sA = 0.5 + 0.5 * sin(vMapUv.x * 150.0 + sin(vMapUv.y * 12.0) * 0.6);
+      float sB = 0.5 + 0.5 * sin(vMapUv.x * 63.0 + 1.7);
+      strand = 0.35 + 0.65 * smoothstep(0.25, 0.85, sA * 0.65 + sB * 0.35);
+#endif
+      float band = smoothstep(0.55, 0.90, ggx * 0.44) * uSpec * 0.55;
+      float glint = smoothstep(0.82, 0.98, ggx * 0.38) * 0.32;
+      spec = (band + glint) * strand * (uBacklit > 0.5 ? 0.85 : ms1);
     } else {
       spec = min(ggx * fres * 1.8, 0.85) * uSpec * (0.35 + 0.65 * ms1);
     }
   }
-  // 6. トゥーン調にパキッと入る方向性リムライト（逆光時は暖色縁＋高輝度ホワイト芯でブルーム発光）
+  // 5.5. VRM 標準マットキャップ（matcapTexture：スフィアマップ相当の質感反射）
+  vec3 mcAdd = vec3(0.0);
+#ifdef USE_MMD_MATCAP
+  if (!mBack) {
+    vec2 mcUv = mN.xy * 0.49 + 0.5;
+    mcAdd = texture2D(uMatcap, mcUv).rgb * uMatcapFactor * (0.45 + 0.55 * ms1);
+  }
+#endif
+  // 6. トゥーン調にパキッと入る方向性リムライト＋VRM リムマスク（rimMultiplyTexture）
   float ndv = clamp(dot(mN, mV), 0.0, 1.0);
   float frWide = pow(1.0 - ndv, uBacklit > 0.5 ? 2.2 : 3.0);
   float frSharp = pow(1.0 - ndv, uBacklit > 0.5 ? 3.2 : 4.0);
@@ -1810,10 +1874,29 @@ float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = 
     : (0.25 + 0.75 * ms1);
   float rimOuter = smoothstep(0.24, 0.36, frWide) * dirMask;
   float rimInner = smoothstep(0.38, 0.47, frSharp) * dirMask;
+#if defined( USE_MMD_RIM_MASK ) && defined( USE_MAP )
+  float rMask = texture2D(uRimMask, vMapUv).r;
+  rimOuter *= rMask; rimInner *= rMask;
+#endif
   if (mBack) { rimOuter = 0.0; rimInner = 0.0; }
   vec3 rimAdd = uRimGlow.rgb * (rimOuter * uRimGlow.a) + uRimCore.rgb * (rimInner * uRimCore.a);
-  mCol = (mCol + vec3(spec) * mix(vec3(1.0), envTint, 0.25) + rimAdd) * uLightScale;
-  // 7. ikClut 風の色調補正（彩度 +14% ＋ 暗部の引き締め。高輝度リム・髪キラキラはそのままブルームへ）
+  // 6.5. 制服スカート用 Sheen（細かいサージ織り目を感じる控えめな縁の微光沢）＋VRM 標準発光マップ
+  vec3 sheenAdd = vec3(0.0);
+  if (uSheen > 0.001 && !mBack) {
+    float shF = pow(1.0 - ndv, 3.0);
+    float microWeave = 1.0;
+#ifdef USE_MAP
+    microWeave = 0.88 + 0.12 * sin((vMapUv.x + vMapUv.y) * 950.0);
+#endif
+    sheenAdd = mix(alb, vec3(0.64, 0.72, 0.88), 0.65) * shF * uSheen * microWeave * (0.45 + 0.55 * ms1);
+  }
+  vec3 emAdd = uEmissive;
+#if defined( USE_MMD_EMISSIVE_MAP ) && defined( USE_MAP )
+  emAdd *= texture2D(uEmissiveMap, vMapUv).rgb;
+#endif
+  vec3 specCol = uIsHair > 0.5 ? mix(alb, vec3(1.0), 0.55) : mix(vec3(1.0), envTint, 0.25);
+  mCol = (mCol + vec3(spec) * specCol + sheenAdd + mcAdd + rimAdd) * uLightScale + emAdd;
+  // 7. ikClut 風の色調補正（彩度 +14% ＋ 暗部の引き締め。高輝度リム・髪キラキラ・発光はそのままブルームへ）
   float luma = dot(mCol, vec3(0.2126, 0.7152, 0.0722));
   mCol = max(vec3(0.0), mix(vec3(luma), mCol, 1.14));
   vec3 baseClamped = min(mCol, vec3(1.0));
@@ -1822,9 +1905,11 @@ float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = 
   gl_FragColor = vec4(mCol, diffuseColor.a);`);
   };
   mat.userData.lilU = U;
+  mat.userData.isFace = isFace;
   mat.userData.shadowOrig = [s1.slice(), s2.slice()];
+  mat.userData.sssOrigA = sssCol[3];
   mat.userData.borderOrig = [U.uB1.value, U.uB2.value];
-  mat.customProgramCacheKey = () => (backlit ? 'mmd_b2' : 'mmd_f2');
+  mat.customProgramCacheKey = () => 'mmd_' + (backlit ? 'b' : 'f') + (hasShade ? 's' : '') + (hasRimMask ? 'r' : '') + (hasMatcap ? 'm' : '') + (hasEmMap ? 'e' : '');
   mat.name = m.name;
   return mat;
 }
@@ -1867,29 +1952,46 @@ uniform sampler2D uOMask;
  *  ・影の範囲：境界を光の側へ寄せて、影になる面を増やす（1灯だと元の設定では影がほぼ見えないため）
  *  depth=0 ならモデルの設定どおり。 */
 const deepenShadow = TC.look.deepenShadow;
+const isFaceMatName = (n) => {
+  const s = (n || '').toLowerCase();
+  return !/eye|iris|lash|brow|mouth|tooth|highlight|hair/.test(s) && /face|head|kao/.test(s);
+};
 function applyShadowDepth() {
   const depth = +$('shadowDepth').value;
+  const fSh = $('faceShadow') ? +$('faceShadow').value : 1;
   $('shadowDepthVal').textContent = depth === 0 ? 'モデルの設定どおり' : `${Math.round(depth * 100)}%`;
+  if ($('faceShadowVal')) $('faceShadowVal').textContent = fSh === 0 ? 'なし' : `${Math.round(fSh * 100)}%`;
+  const mixWhite = (rgb, t) => rgb.map((v) => 1 + (v - 1) * t);
   for (const orig of matOrig.values()) for (const m of (Array.isArray(orig) ? orig : [orig])) {
     if (m.isOutline) continue;
+    const isF = isFaceMatName(m.name);
     // MToon（元の値を覚えておいて毎回そこから計算）
     if (m.uniforms && m.uniforms.shadeColorFactor) {
       m.userData.shadeOrig ??= m.uniforms.shadeColorFactor.value.toArray();
-      m.uniforms.shadeColorFactor.value.fromArray(deepenShadow(m.userData.shadeOrig, depth));
+      const baseSh = deepenShadow(m.userData.shadeOrig, isF ? depth * fSh : depth);
+      m.uniforms.shadeColorFactor.value.fromArray(isF ? mixWhite(baseSh, fSh) : baseSh);
       if (m.uniforms.shadingShiftFactor) {
         m.userData.shiftOrig ??= m.uniforms.shadingShiftFactor.value;
-        m.uniforms.shadingShiftFactor.value = TC.look.widenShift(m.userData.shiftOrig, depth);
+        const shv = TC.look.widenShift(m.userData.shiftOrig, isF ? depth * fSh : depth);
+        m.uniforms.shadingShiftFactor.value = isF ? (shv * fSh + 0.85 * (1 - fSh)) : shv;
       }
     }
     for (const k of ['liltoon', 'mmd', 'mmd_back']) {
       const c = m.userData.conv && m.userData.conv[k];
       if (c && c.userData.lilU) {
         const U = c.userData.lilU, o = c.userData.shadowOrig;
-        U.uShadow1.value.fromArray(deepenShadow(o[0], depth));
-        U.uShadow2.value.fromArray(deepenShadow(o[1], Math.min(0.85, depth * 1.6)));
+        const faceM = isF || !!c.userData.isFace;
+        const dEff = faceM ? depth * fSh : depth;
+        const c1 = deepenShadow(o[0], dEff);
+        const c2 = deepenShadow(o[1], Math.min(0.85, dEff * 1.6));
+        U.uShadow1.value.fromArray(faceM ? mixWhite(c1, fSh) : c1);
+        U.uShadow2.value.fromArray(faceM ? mixWhite(c2, fSh) : c2);
         const b = c.userData.borderOrig;
-        U.uB1.value = TC.look.widenBorder(b[0], depth);
-        U.uB2.value = Math.min(U.uB1.value - 0.1, b[1] + depth * 0.5);
+        const b1 = TC.look.widenBorder(b[0], dEff);
+        const b2 = Math.min(b1 - 0.1, b[1] + dEff * 0.5);
+        U.uB1.value = faceM ? (0.06 + (b1 - 0.06) * fSh) : b1;
+        U.uB2.value = faceM ? (0.02 + (b2 - 0.02) * fSh) : b2;
+        if (U.uSss && c.userData.sssOrigA != null) U.uSss.value.w = faceM ? c.userData.sssOrigA * fSh : c.userData.sssOrigA;
       }
     }
   }
@@ -1929,6 +2031,7 @@ function applyShading() {
   applyBackShade();
 }
 $('shadowDepth').addEventListener('input', () => { applyShadowDepth(); saveSettings(); });
+$('faceShadow').addEventListener('input', () => { applyShadowDepth(); saveSettings(); });
 
 /** 光の強さ：明るさスライダー × ステージの演出（拍でわずかに明るくなる） */
 function applyLightLevel() {
@@ -3264,7 +3367,7 @@ addEventListener('keydown', (e) => {
 
 /* ---------- 設定の保存（このPCのブラウザの中だけ） ---------- */
 const SETTING_IDS = {   // 要素の id → 種類
-  volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num',
+  volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num', faceShadow: 'num',
   lightFollow: 'chk', lightRig: 'chk', bloomOn: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', smileEyes: 'str', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
   weight: 'num', finaleOn: 'chk', judgeOn: 'chk', floorCol: 'chk', lifeAmp: 'num', skirtGuard: 'str', skirtRadius: 'num', skirtFront: 'num', skirtStiff: 'num', stageFx: 'num', floorShadowMode: 'str', camShow: 'chk', camHigh: 'num', camLow: 'num', autoPause: 'chk', keepAwake: 'chk', aiOn: 'chk', aiEndpoint: 'str', aiModel: 'str', aiChar: 'str', aiKeySave: 'chk',
 };
@@ -5016,7 +5119,7 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12h';
+const BUILD = '2026-12-12i';
 loadSettings();
 applyToneMapping();
 log(`トレーナーさん ${BUILD} 版`);

@@ -459,6 +459,7 @@ FBX・BVH などの骨組みの動きを、VRM の人型の骨に合わせ直し
 ### 書き出し（`core/vrma.js: build`）
 
 - glTF 2.0 バイナリ＋ `VRMC_vrm_animation`（specVersion 1.0）。人型の 51 骨を、**レストが単位回転・T ポーズ・腰の高さ 0.95m** の決まった骨組み（`SKELETON`）として書く。回転は各骨のローカル回転、位置は腰だけ。補間は LINEAR
+- 任意の表情トラック（`data.expr`）：VRM 1.0 プリセット表情（`happy` `relaxed` `angry` `sad` `surprised` 等）の重み（0〜1）を、`VRMC_vrm_animation.expressions.preset` のダミーノードの `translation.x` に書き出せる。再生時は `updateExpressions` でアプリ側の表情・まばたき・口パクと `Math.max` で合成する
 - 読む側（three-vrm-animation・UniVRM）は、腰の高さの比で位置をモデルに合わせる
 - 一覧への登録（`catalogEntry` / `addToCatalog`）：ファイル名は半角英数字と `_` だけにする。同じファイル名の項目があれば、その項目に新しい内容を重ねる（取り込み画面に無い項目＝`intro` `sensor_signal` などは、前のものが残る）
 - フォルダへの保存（Web 版）：一覧（`catalog.json`）が無いときは確認のうえ新しく作る。あるのに読めない・形が違うときは、保存をやめて知らせる（読めない一覧を、新しい 1 件だけの内容で上書きしない）。同じ名前の .vrma があれば、上書きの前に確かめる

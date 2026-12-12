@@ -1,0 +1,47 @@
+{
+  "name": "crunch",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": ["hips", "leftToes", "rightToes", "leftFoot", "rightFoot"],
+  "finger_grip": 0.25,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.12, 0],
+      "sym": {
+        "Shoulder": [0, 0, 6],
+        "UpperArm": [-58, -14, -48],
+        "LowerArm": [0, -112, 0],
+        "UpperLeg": [-58, 6, 8],
+        "LowerLeg": [116, 0, 0],
+        "Foot": [14, 0, -8]
+      },
+      "rot": {
+        "hips": [-90, 0, 0],
+        "spine": [4, 0, 0],
+        "chest": [6, 0, 0],
+        "neck": [8, 0, 0],
+        "head": [8, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.12, 0],
+      "sym": {
+        "Shoulder": [0, -8, 6],
+        "UpperArm": [-72, -16, -46],
+        "LowerArm": [0, -108, 0],
+        "UpperLeg": [-58, 6, 8],
+        "LowerLeg": [116, 0, 0],
+        "Foot": [14, 0, -8]
+      },
+      "rot": {
+        "hips": [-90, 0, 0],
+        "spine": [30, 0, 0],
+        "chest": [32, 0, 0],
+        "neck": [18, 0, 0],
+        "head": [16, 0, 0]
+      }
+    }
+  ]
+}

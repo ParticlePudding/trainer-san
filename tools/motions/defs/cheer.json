@@ -1,0 +1,128 @@
+{
+  "name": "cheer",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.98,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "expr": { "relaxed": 0.35, "happy": 0.0 },
+      "grip": 0.28,
+      "sym": {
+        "Shoulder": [0, 0, -3],
+        "UpperArm": [-2, 0, -76],
+        "LowerArm": [0, -14, 0],
+        "Hand": [0, 0, 0],
+        "UpperLeg": [-3, 5, 6],
+        "LowerLeg": [6, 0, 0],
+        "Foot": [-3, 0, -6]
+      },
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [1, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [-1, 0, 0]
+      }
+    },
+    {
+      "t": 0.16,
+      "hips": [-0.015, 0.95, 0],
+      "expr": { "relaxed": 0.65, "happy": 0.0 },
+      "grip": 0.95,
+      "sym": {
+        "Shoulder": [0, 4, 0],
+        "UpperArm": [-14, -12, -58],
+        "LowerArm": [0, -86, 0],
+        "Hand": [-115, 0, 0]
+      },
+      "rot": {
+        "hips": [2, 2, 2],
+        "spine": [2, -1, -1],
+        "chest": [1, -1, -1],
+        "neck": [-1, 0, -2],
+        "head": [1, 0, -3],
+        "leftUpperLeg": [-14, -4, 2],
+        "leftLowerLeg": [22, 0, 0],
+        "leftFoot": [8, 0, -2],
+        "rightUpperLeg": [-8, -5, -4],
+        "rightLowerLeg": [14, 0, 0],
+        "rightFoot": [-6, 0, 4]
+      }
+    },
+    {
+      "t": 0.34,
+      "hips": [-0.042, 0.95, 0.01],
+      "expr": { "relaxed": 0.0, "happy": 1.0 },
+      "grip": 1.0,
+      "sym": {
+        "Shoulder": [0, 6, 0],
+        "UpperArm": [-24, -21, -57],
+        "LowerArm": [0, -125, 0],
+        "Hand": [-145, 0, 0]
+      },
+      "rot": {
+        "hips": [0, 6, 5],
+        "spine": [-1, -3, -3.5],
+        "chest": [-3, -3, -4],
+        "neck": [1, 0, -3],
+        "head": [-3, 0, -9],
+        "leftUpperLeg": [-20, -10, -2],
+        "leftLowerLeg": [32, 0, 0],
+        "leftFoot": [20, 0, 2],
+        "rightUpperLeg": [-2, -4, -3],
+        "rightLowerLeg": [4, 0, 0],
+        "rightFoot": [-2, 0, -2]
+      }
+    },
+    {
+      "t": 0.64,
+      "hips": [-0.038, 0.95, 0.01],
+      "expr": { "relaxed": 0.0, "happy": 1.0 },
+      "grip": 1.0,
+      "sym": {
+        "Shoulder": [0, 5, 0],
+        "UpperArm": [-22, -20, -58],
+        "LowerArm": [0, -126, 0],
+        "Hand": [-145, 0, 0]
+      },
+      "rot": {
+        "hips": [0, 5.5, 4.5],
+        "spine": [-0.5, -2.5, -3],
+        "chest": [-2.5, -2.5, -3.5],
+        "neck": [1, 0, -2.5],
+        "head": [-2.5, 0, -8.5],
+        "leftUpperLeg": [-18, -9, -2],
+        "leftLowerLeg": [30, 0, 0],
+        "leftFoot": [18, 0, 2],
+        "rightUpperLeg": [-3, -4, -3],
+        "rightLowerLeg": [5, 0, 0],
+        "rightFoot": [-2, 0, -2]
+      }
+    },
+    {
+      "t": 0.85,
+      "hips": [-0.01, 0.95, 0],
+      "expr": { "relaxed": 0.45, "happy": 0.15 },
+      "grip": 0.50,
+      "sym": {
+        "Shoulder": [0, 1, -2],
+        "UpperArm": [-8, -6, -70],
+        "LowerArm": [0, -40, 0],
+        "Hand": [-45, 0, 0],
+        "UpperLeg": [-4, 5, 6],
+        "LowerLeg": [8, 0, 0],
+        "Foot": [-4, 0, -6]
+      },
+      "rot": {
+        "hips": [0, 1, 1],
+        "spine": [1, 0, -1],
+        "chest": [0, 0, -1],
+        "neck": [0, 0, -1],
+        "head": [0, 0, -2]
+      }
+    }
+  ]
+}

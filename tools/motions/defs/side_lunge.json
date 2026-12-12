@@ -1,0 +1,47 @@
+{
+  "name": "side_lunge",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.25,
+  "foot_ik": {
+    "left": [0.42, 0.10, 0.0],
+    "right": [-0.42, 0.10, 0.0],
+    "toe_out": 12,
+    "knee_out": 14
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.88, 0.01],
+      "sym": {
+        "Shoulder": [0, -8, 0],
+        "UpperArm": [-4, -80, -18],
+        "LowerArm": [0, -20, 0]
+      },
+      "rot": {
+        "hips": [2, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-2, 0, 0],
+        "head": [-2, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0.30, 0.60, -0.14],
+      "sym": {
+        "Shoulder": [0, -10, 0],
+        "UpperArm": [-30, -82, 0],
+        "LowerArm": [0, -12, 0]
+      },
+      "rot": {
+        "hips": [10, 5, -3],
+        "spine": [14, -3, 3],
+        "chest": [8, -2, 2],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0]
+      }
+    }
+  ]
+}

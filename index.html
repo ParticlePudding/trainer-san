@@ -284,44 +284,45 @@
 
 <!-- エンジン非依存の中核処理（Unity へ移すときはここを書き直す） -->
 <!-- ?v= は版の印。ファイルを更新したら数字を変える（ブラウザが古いファイルを使い続けるのを防ぐ。BUILD と同じ値にする） -->
-<script src="core/menu.js?v=20261212g"></script>
-<script src="core/timeline.js?v=20261212g"></script>
-<script src="core/face.js?v=20261212g"></script>
-<script src="core/sensor.js?v=20261212g"></script>
-<script src="core/look.js?v=20261212g"></script>
-<script src="core/calorie.js?v=20261212g"></script>
-<script src="core/record.js?v=20261212g"></script>
-<script src="core/lines.js?v=20261212g"></script>
-<script src="core/ai.js?v=20261212g"></script>
-<script src="core/stage.js?v=20261212g"></script>
-<script src="core/vrma.js?v=20261212g"></script>
-<script src="core/retarget.js?v=20261212g"></script>
-<script src="core/pose.js?v=20261212g"></script>
-<script src="core/speech.js?v=20261212g"></script>
-<script src="core/skirt.js?v=20261212g"></script>
-<script src="core/motion.js?v=20261212g"></script>
-<script src="core/camera.js?v=20261212g"></script>
-<script src="core/hud.js?v=20261212g"></script>
-<script src="core/datafolder.js?v=20261212g"></script>
-<script src="core/gdrive.js?v=20261212g"></script>
-<script src="core/zip.js?v=20261212g"></script>
-<script src="core/viewer.js?v=20261212g"></script>
+<script src="core/menu.js?v=20261212h"></script>
+<script src="core/timeline.js?v=20261212h"></script>
+<script src="core/face.js?v=20261212h"></script>
+<script src="core/sensor.js?v=20261212h"></script>
+<script src="core/look.js?v=20261212h"></script>
+<script src="core/calorie.js?v=20261212h"></script>
+<script src="core/record.js?v=20261212h"></script>
+<script src="core/lines.js?v=20261212h"></script>
+<script src="core/ai.js?v=20261212h"></script>
+<script src="core/stage.js?v=20261212h"></script>
+<script src="core/vrma.js?v=20261212h"></script>
+<script src="core/retarget.js?v=20261212h"></script>
+<script src="core/pose.js?v=20261212h"></script>
+<script src="core/speech.js?v=20261212h"></script>
+<script src="core/skirt.js?v=20261212h"></script>
+<script src="core/motion.js?v=20261212h"></script>
+<script src="core/camera.js?v=20261212h"></script>
+<script src="core/hud.js?v=20261212h"></script>
+<script src="core/datafolder.js?v=20261212h"></script>
+<script src="core/gdrive.js?v=20261212h"></script>
+<script src="core/zip.js?v=20261212h"></script>
+<script src="core/viewer.js?v=20261212h"></script>
 <!-- 画面まわりの部品（ブラウザ専用） -->
-<script src="ui/fx.js?v=20261212g"></script>
-<script src="ui/records.js?v=20261212g"></script>
-<script src="ui/share.js?v=20261212g"></script>
-<script src="ui/voice.js?v=20261212g"></script>
-<script src="ui/ai.js?v=20261212g"></script>
-<script src="ui/stage.js?v=20261212g"></script>
-<script src="ui/editor.js?v=20261212g"></script>
-<script src="ui/importer.js?v=20261212g"></script>
-<script src="ui/pose.js?v=20261212g"></script>
-<script src="ui/skirt.js?v=20261212g"></script>
-<script src="ui/motion.js?v=20261212g"></script>
-<script src="ui/hud.js?v=20261212g"></script>
-<script src="ui/datafolder.js?v=20261212g"></script>
-<script src="ui/gdrive.js?v=20261212g"></script>
-<script src="ui/zipimport.js?v=20261212g"></script>
+<script src="ui/fx.js?v=20261212h"></script>
+<script src="ui/records.js?v=20261212h"></script>
+<script src="ui/share.js?v=20261212h"></script>
+<script src="ui/voice.js?v=20261212h"></script>
+<script src="ui/ai.js?v=20261212h"></script>
+<script src="ui/stage.js?v=20261212h"></script>
+<script src="ui/editor.js?v=20261212h"></script>
+<script src="ui/importer.js?v=20261212h"></script>
+<script src="ui/pose.js?v=20261212h"></script>
+<script src="ui/skirt.js?v=20261212h"></script>
+<script src="ui/motion.js?v=20261212h"></script>
+<script src="ui/ground.js?v=20261212h"></script>
+<script src="ui/hud.js?v=20261212h"></script>
+<script src="ui/datafolder.js?v=20261212h"></script>
+<script src="ui/gdrive.js?v=20261212h"></script>
+<script src="ui/zipimport.js?v=20261212h"></script>
 <script type="importmap">
 {
   "imports": {
@@ -568,9 +569,12 @@
   <div class="row">シェーダー <select id="shading">
     <option value="mtoon">MToon（VRM標準）</option>
     <option value="liltoon">lilToon風（3段影・リムライト）</option>
+    <option value="mmd">MMD風（順光・クリア）</option>
+    <option value="mmd_back">MMD風（逆光・光輪）</option>
     <option value="flat">フラット（影なし）</option>
     <option value="pbr">リアル（PBR）</option>
   </select></div>
+  <div class="row"><label><input id="bloomOn" type="checkbox"> ✨ ブルーム（光のにじみ・軽量）</label></div>
   <div class="row"><label><input id="outline" type="checkbox" checked> 輪郭線</label></div>
   <div class="row"><label><input id="backShade" type="checkbox" checked> 裏地のテカリを抑える（影側・布の裏側にリムライトを出さない）</label></div>
   <div class="row"><label><input id="lightFollow" type="checkbox" checked> 光源をカメラに追従（後ろから見ても明るく）</label></div>
@@ -729,6 +733,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as VRMLib from '@pixiv/three-vrm';
 import { VRMAnimationLoaderPlugin, VRMLookAtQuaternionProxy, createVRMAnimationClip } from '@pixiv/three-vrm-animation';
 const { VRMLoaderPlugin, VRMUtils, VRMHumanBoneName } = VRMLib;
@@ -1050,14 +1058,48 @@ localOnly.setURLModifier((u) => (sameOrigin(u) ? u : 'data:,'));
 // ステージ（背景の立体物）と、体の形の影。中身は ui/stage.js
 UI.stage.init({ THREE, GLTFLoader, manager: localOnly, scene, renderer, log: (m, c) => log(m, c) });
 UI.skirt.init({ THREE, VRMLib });
-UI.motion.init({ THREE });             // 呼吸・拍のリズム・切り替えのなめらかさ（ui/motion.js・core/motion.js）      // スカートが脚を突き抜けないようにする（ui/skirt.js・core/skirt.js）
+UI.motion.init({ THREE });             // 呼吸・拍のリズム・切り替えのなめらかさ（ui/motion.js・core/motion.js）      // スカートが脚
+UI.ground.init({ THREE });             // モデル体型差による手足の浮き・めり込み補正（ui/ground.js）を突き抜けないようにする（ui/skirt.js・core/skirt.js）
 let lightGain = 1;            // ステージの演出による光の倍率（拍でわずかに明るくなる）
+
+let bloomComposer = null, bloomPass = null;
+function ensureBloomComposer() {
+  if (bloomComposer) return bloomComposer;
+  const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType });
+  bloomComposer = new EffectComposer(renderer, rt);
+  bloomComposer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  bloomComposer.setSize(innerWidth, innerHeight);
+  bloomComposer.addPass(new RenderPass(scene, camera));
+  // threshold > 1.0 にすることで通常の白い窓・床・背景は光らせず、HDR 値（>1.0）のリム芯・ネオンだけを発光させる
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.max(1, innerWidth >> 1), Math.max(1, innerHeight >> 1)), 0.34, 0.55, 1.06);
+  bloomComposer.addPass(bloomPass);
+  bloomComposer.addPass(new OutputPass());
+  return bloomComposer;
+}
+function applyToneMapping() {
+  const filmic = shading.mode === 'mmd' || shading.mode === 'mmd_back' || ($('bloomOn') && $('bloomOn').checked);
+  renderer.toneMapping = filmic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  renderer.toneMappingExposure = filmic ? 0.96 : 1.0;
+}
+function renderScene() {
+  if ($('bloomOn') && $('bloomOn').checked) {
+    ensureBloomComposer().render();
+  } else {
+    renderer.render(scene, camera);
+  }
+}
 
 function fitRenderer() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));   // ブラウザのズームや、拡大率の違うモニターへの移動に追従（そのままだとぼやける）
+  const pr = Math.min(window.devicePixelRatio, 2);
+  renderer.setPixelRatio(pr);   // ブラウザのズームや、拡大率の違うモニターへの移動に追従（そのままだとぼやける）
   renderer.setSize(innerWidth, innerHeight);
+  if (bloomComposer) {
+    bloomComposer.setPixelRatio(pr);
+    bloomComposer.setSize(innerWidth, innerHeight);
+    if (bloomPass) bloomPass.resolution.set(Math.max(1, innerWidth >> 1), Math.max(1, innerHeight >> 1));
+  }
   updateViewShift();
 }
 addEventListener('resize', fitRenderer);
@@ -1135,6 +1177,7 @@ async function loadVRMNow(url, label) {
   for (const k in face) face[k] = 0;
   setupFloorCollider();
   const sk = UI.skirt.attach(vrm);
+  UI.ground.calibrate(vrm);
   applySkirtGuard();
   if (sk && sk.chains) log(`👗 スカートの揺れもの ${sk.chains} 本を見つけ、太もも（太さ 約${Math.round(sk.thigh[0].rMax * 100)}cm${sk.thigh[0].guessed ? '・推定' : ''}）を突き抜けないようにしました`, 'o');
   await collectMaterials(gltf);
@@ -1242,8 +1285,20 @@ async function getClip(path) {
   if (!vrm || !path) return null;
   if (clipCache.has(path)) return clipCache.get(path);
   let clip;
-  if (path.endsWith(MIRROR)) clip = mirrorClip(await getClip(path.slice(0, -MIRROR.length)));
-  else clip = createVRMAnimationClip(await loadVRMA(path), vrm);
+  if (path.endsWith(MIRROR)) {
+    const src = await getClip(path.slice(0, -MIRROR.length));
+    clip = mirrorClip(src);
+    if (src && src.userData) clip.userData = src.userData;
+  } else {
+    const va = await loadVRMA(path);
+    clip = createVRMAnimationClip(va, vrm);
+    const exprNames = [];
+    if (va && va.expressionTracks) {
+      if (va.expressionTracks.preset) exprNames.push(...va.expressionTracks.preset.keys());
+      if (va.expressionTracks.custom) exprNames.push(...va.expressionTracks.custom.keys());
+    }
+    clip.userData = { exprNames };
+  }
   clipCache.set(path, clip);
   return clip;
 }
@@ -1399,18 +1454,25 @@ function updateExpressions(dt, wall) {
   const speaking = lv > 0.04 || tts ? 1 : 0;
   const ctx = { mode: S.mode, now: audio.now, wall, happyUntil, paused: S.paused, speaking, emotes, ex: S.ex };
   if (em) {
+    // .vrma に含まれる表情トラック（mixer.update 反映済み）を拾い、アプリ側の表情・口パク・まばたきと合成する
+    const clipExprNames = (currentAction && currentAction.getClip()?.userData?.exprNames) || [];
+    const clipExpr = {};
+    for (const n of clipExprNames) {
+      const v = em.getValue(n);
+      if (v > 0.001) { clipExpr[n] = v; exprUsed.add(n); }
+    }
     TC.face.smooth(face, TC.face.targets(ctx), dt);
     const out = TC.face.resolve(face, (n) => exprHas.has(n));
     for (const n in out) exprUsed.add(n);
-    for (const n of exprUsed) em.setValue(n, out[n] || 0);
+    for (const n of exprUsed) em.setValue(n, Math.min(1, Math.max(out[n] || 0, clipExpr[n] || 0)));
     // まばたき（目を閉じる表情の間は弱める）
-    const closing = (face.happy || 0) + (face.wink || 0) + (exprHas.has('sparkle') ? 0 : (face.sparkle || 0));
+    const closing = Math.max(face.happy || 0, clipExpr.happy || 0) + (face.wink || 0) + (exprHas.has('sparkle') ? 0 : (face.sparkle || 0));
     // 視線：大きく目が跳んだときは、まばたきを合わせる（人は視線を大きく動かすときに、まばたきしやすい）
     if (gazeState.blink) { gazeState.blink = false; if (blinkState.t < 0) blinkState.next = wall; }
     const blink = TC.face.blinkWithHappy(TC.face.stepBlink(blinkState, dt, wall), closing);
-    em.setValue('blink', Math.max(out.blink || 0, blink));
+    em.setValue('blink', Math.max(out.blink || 0, clipExpr.blink || 0, blink));
     // 笑顔の目：弱い笑顔でも目はしっかり閉じる（設定「目を閉じて笑う」）
-    if (smileEyesExpr) em.setValue('smileEyes', $('smileEyes').value === 'closed' ? TC.face.smileEyesWeight(out.happy || 0) : 0);
+    if (smileEyesExpr) em.setValue('smileEyes', $('smileEyes').value === 'closed' ? TC.face.smileEyesWeight(Math.max(out.happy || 0, clipExpr.happy || 0)) : 0);
     // 口パク：ボイスは音量で、ブラウザの読み上げは擬似的に
     let aa = lv * 0.9, oh = 0;
     if (tts && lv < 0.04) {
@@ -1418,8 +1480,8 @@ function updateExpressions(dt, wall) {
       const v = 0.5 + 0.5 * Math.sin(wall * 5.3);
       aa = f * v; oh = f * (1 - v) * 0.7;
     }
-    em.setValue('aa', Math.min(1, Math.max(out.aa || 0, aa)));
-    if (exprHas.has('oh')) em.setValue('oh', Math.min(1, Math.max(out.oh || 0, oh)));
+    em.setValue('aa', Math.min(1, Math.max(out.aa || 0, clipExpr.aa || 0, aa)));
+    if (exprHas.has('oh')) em.setValue('oh', Math.min(1, Math.max(out.oh || 0, clipExpr.oh || 0, oh)));
   }
   // 視線の的：カメラの位置から、stepGaze の角度だけずらす（カメラの右・上の向きで）
   {
@@ -1458,6 +1520,7 @@ function updateVRM(dt, gap = false) {
   if (!sbm) { vrm.update(dt); return; }
   vrm.springBoneManager = null;
   vrm.update(dt);
+  UI.ground.apply(vrm, dt);
   vrm.springBoneManager = sbm;
   // 画面の更新が長く止まっていた（タブが裏にあった・処理が詰まった）直後は、揺れものを今の姿勢で置き直す
   // （止まっている間に姿勢が大きく変わっていると、布や髪が一気に振り回されて暴れるため）
@@ -1477,7 +1540,12 @@ function updateVRM(dt, gap = false) {
  * pbr    : 一般的な物理ベースの材質
  * 元のマテリアルは保持し、いつでも戻せる。 */
 const shading = { mode: 'mtoon', outline: true, backShade: true };
-const lilShared = { uLightDir: { value: new THREE.Vector3(0, 0, 1) }, uLightScale: { value: 1 }, uBackShade: { value: 1 } };
+const lilShared = {
+  uLightDir: { value: new THREE.Vector3(0, 0, 1) }, uLightScale: { value: 1 }, uBackShade: { value: 1 },
+  uHeadPos: { value: new THREE.Vector3(0, 1.45, 0) },
+  uEnvSky: { value: new THREE.Color(0xffffff) }, uEnvGround: { value: new THREE.Color(0xb8c4d0) },
+};
+const _headV = new THREE.Vector3();
 let matOrig = new Map();        // mesh → 元の material（配列のことがある）
 let lilDefs = {};               // マテリアル名 → lilToon設定（テクスチャは読み込み済み）
 const LIL_DEFAULT = TC.look.LIL_DEFAULT;
@@ -1622,6 +1690,145 @@ float lilTooning(float v, float border, float blur) { return clamp((v - border) 
   return mat;
 }
 
+/** MMD 風シェーダー（Ray-MMD 等の原理を参考にした軽量オリジナル GLSL）：
+ *  - 顔の球面法線ブレンド（頭中心からの丸い法線を混ぜて鼻・頬の濁った影を軽減）
+ *  - 影境界の Pre-Integrated Skin SSS 近似（暖色透け帯）＋パキッとしたトゥーン 2 段影
+ *  - 髪・靴／小物の GGX マイクロファセット光沢（服はマットなアニメ塗り）
+ *  - ステージ背景・半球ライト連動の簡易 IBL 環境反射＋方向性トゥーンリム（順光／逆光） */
+function makeMmdMaterial(m, backlit = false) {
+  const p = srcProps(m);
+  const nm = (m.name || '').toLowerCase();
+  const isEye = /eye|iris|lash|brow|mouth|tooth|highlight/.test(nm);
+  const isFace = !isEye && !/hair/.test(nm) && /face|head/.test(nm);
+  const isSkin = !isEye && !/hair/.test(nm) && (isFace || /skin|body/.test(nm));
+  const isHair = !isEye && !isSkin && /hair/.test(nm);
+  const isGloss = !isEye && !isSkin && !isHair && /shoe|boot|leather|metal|ribbon|tie|acc|button|buckle/.test(nm);
+
+  // 彩度の高い澄んだ影色（肌は桃色、髪・服は透明感のあるラベンダー／ネイビー系）
+  const s1 = isEye ? [0.97, 0.97, 1.0]
+    : isSkin ? (backlit ? [0.90, 0.75, 0.74] : [0.94, 0.81, 0.83])
+    : isHair ? (backlit ? [0.71, 0.69, 0.78] : [0.79, 0.80, 0.89])
+    : (backlit ? [0.68, 0.70, 0.80] : [0.76, 0.78, 0.88]);
+  const s2 = isEye ? [0.92, 0.92, 0.97]
+    : isSkin ? (backlit ? [0.80, 0.62, 0.64] : [0.85, 0.69, 0.74])
+    : isHair ? (backlit ? [0.54, 0.52, 0.63] : [0.64, 0.66, 0.79])
+    : (backlit ? [0.50, 0.52, 0.64] : [0.58, 0.61, 0.75]);
+  // トゥーンらしいパキッとした影境界（目だけ柔らかく）
+  const blur1 = isEye ? 0.35 : isSkin ? 0.055 : 0.065;
+  // 影境界に沿う暖色 SSS（サブサーフェス散乱風の細い透け帯）
+  const sssCol = isEye ? [0, 0, 0, 0] : isSkin ? [1.0, 0.52, 0.44, backlit ? 0.28 : 0.22] : isHair ? [1.0, 0.66, 0.46, backlit ? 0.24 : 0.14] : [0.85, 0.65, 0.72, 0.04];
+  // パキッと抜けるトゥーンリムライト（逆光時は斜め後ろ右から暖色縁＋高輝度ホワイト芯）
+  const rimCore = isEye ? [0, 0, 0, 0]
+    : backlit
+      ? (isHair ? [1.0, 0.97, 0.90, 2.05] : isSkin ? [1.0, 0.95, 0.88, 1.45] : [1.0, 0.96, 0.90, 1.28])
+      : (isHair ? [0.94, 0.98, 1.0, 0.58] : isSkin ? [1.0, 0.95, 0.94, 0.22] : [0.92, 0.97, 1.0, 0.42]);
+  const rimGlow = isEye ? [0, 0, 0, 0]
+    : backlit
+      ? [1.0, 0.64, 0.36, isHair ? 0.90 : isSkin ? 0.70 : 0.50]
+      : [1.0, 0.84, 0.78, 0.12];
+  // GGX 光沢：髪はトゥーン天使の輪＋微光沢、靴・リボン等の光沢素材は GGX 艶、布服は完全マット
+  const specStr = isHair ? (backlit ? 0.34 : 0.26) : isGloss ? 0.32 : 0.0;
+  const rough = isHair ? 0.28 : isGloss ? 0.24 : 0.85;
+  const faceRound = isFace ? 0.58 : 0.0;
+
+  const mat = new THREE.MeshToonMaterial({ map: p.map, color: p.color, alphaTest: p.alphaTest, transparent: p.transparent, depthWrite: p.depthWrite, side: p.side });
+  const U = {
+    uShadow1: { value: new THREE.Vector3(...s1) }, uShadow2: { value: new THREE.Vector3(...s2) },
+    uB1: { value: backlit ? 0.55 : 0.45 }, uBl1: { value: blur1 },
+    uB2: { value: 0.20 }, uBl2: { value: 0.08 },
+    uSss: { value: new THREE.Vector4(...sssCol) },
+    uRimCore: { value: new THREE.Vector4(...rimCore) },
+    uRimGlow: { value: new THREE.Vector4(...rimGlow) },
+    uBacklit: { value: backlit ? 1.0 : 0.0 },
+    uSpec: { value: specStr }, uRough: { value: rough }, uIsHair: { value: isHair ? 1.0 : 0.0 },
+    uFaceRound: { value: faceRound },
+    uBackShade: lilShared.uBackShade,
+  };
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U, lilShared);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+uniform vec3 uLightDir, uHeadPos, uEnvSky, uEnvGround; uniform float uLightScale;
+uniform vec3 uShadow1, uShadow2; uniform float uB1, uBl1, uB2, uBl2;
+uniform vec4 uSss, uRimCore, uRimGlow; uniform float uBacklit, uSpec, uRough, uIsHair, uFaceRound; uniform float uBackShade;
+float mmdStep(float v, float border, float blur) { return smoothstep(border - blur * 0.5, border + blur * 0.5, v); }
+float mmdGGX(float ndh, float r) { float a = r * r; float a2 = a * a; float d = ndh * ndh * (a2 - 1.0) + 1.0; return a2 / max(3.14159 * d * d, 1e-4); }`)
+      .replace('#include <opaque_fragment>', `
+  vec3 mN = normalize(normal);
+  vec3 mV = normalize(vViewPosition);
+  // 1. 顔の球面法線ブレンド（VRoid / VRM 特有の鼻・頬の影濁りを防ぐ）
+  if (uFaceRound > 0.01 && gl_FrontFacing) {
+    vec3 sphN = normalize((-vViewPosition) - uHeadPos);
+    mN = normalize(mix(mN, sphN, uFaceRound));
+  }
+  // 2. 逆光モード時は斜め後ろ上を主光にし、顔が暗くならないよう正面補助光を残す
+  vec3 keyDir = uBacklit > 0.5 ? normalize(vec3(0.62, 0.42, -0.66)) : uLightDir;
+  float lns = dot(mN, keyDir) * 0.5 + 0.5;
+  float ms1 = mmdStep(lns, uB1, uBl1);
+  float ms2 = mmdStep(lns, uB2, uBl2);
+  bool mBack = uBackShade > 0.5 && !gl_FrontFacing;
+  if (mBack) { ms1 = 0.0; ms2 = min(ms2, 0.45); }
+  vec3 alb = diffuseColor.rgb;
+  // 3. ステージ連動の簡易 IBL 環境光（空と床の照り返しを影側へほんのり乗せる）
+  vec3 envTint = mix(uEnvGround, uEnvSky, mN.y * 0.5 + 0.5);
+  vec3 sh1 = uShadow1 * mix(vec3(1.0), envTint, 0.16);
+  vec3 sh2 = uShadow2 * mix(vec3(1.0), envTint, 0.24);
+  vec3 mCol = mix(alb * sh2, alb * sh1, ms2);
+  mCol = mix(mCol, alb, ms1);
+  // 4. 影境界の Pre-Integrated Skin SSS 近似（細い暖色透け帯）
+  float sssBand = exp(-pow((lns - uB1) / 0.055, 2.0)) * uSss.a;
+  if (mBack) sssBand = 0.0;
+  mCol += alb * uSss.rgb * sssBand;
+  // 逆光時のやわらかい正面フィル（顔を可愛く明るく保つ）
+  if (uBacklit > 0.5 && !mBack) {
+    float faceFill = smoothstep(0.15, 0.85, clamp(dot(mN, mV), 0.0, 1.0)) * 0.14;
+    mCol += alb * faceFill;
+  }
+  // 5. GGX マイクロファセット光沢＋Schlick Fresnel（髪はトゥーン帯＋艶、靴・小物はリアル光沢、布服はマット）
+  float spec = 0.0;
+  if (uSpec > 0.001 && !mBack) {
+    vec3 mH = normalize(uLightDir + mV);
+    float ndh = max(dot(mN, mH), 0.0);
+    float vdh = max(dot(mV, mH), 0.0);
+    float fres = 0.04 + 0.96 * pow(1.0 - vdh, 5.0);
+    float ggx = mmdGGX(ndh, uRough);
+    if (uIsHair > 0.5) {
+      float band = smoothstep(0.46, 0.84, ggx * 0.50) * uSpec * 0.9;
+      float glint = smoothstep(0.76, 0.96, ggx * 0.45) * 0.95; // 髪頂部のキラキラ芯（ブルームしきい値 1.06 を超えて上品に光る）
+      spec = (band + glint + min(ggx * 0.08, 0.30) * uSpec) * (uBacklit > 0.5 ? 0.95 : ms1);
+    } else {
+      spec = min(ggx * fres * 1.8, 0.85) * uSpec * (0.35 + 0.65 * ms1);
+    }
+  }
+  // 6. トゥーン調にパキッと入る方向性リムライト（逆光時は暖色縁＋高輝度ホワイト芯でブルーム発光）
+  float ndv = clamp(dot(mN, mV), 0.0, 1.0);
+  float frWide = pow(1.0 - ndv, uBacklit > 0.5 ? 2.2 : 3.0);
+  float frSharp = pow(1.0 - ndv, uBacklit > 0.5 ? 3.2 : 4.0);
+  vec3 rimDir = uBacklit > 0.5 ? normalize(vec3(0.75, 0.48, -0.45)) : uLightDir;
+  float dirMask = uBacklit > 0.5
+    ? smoothstep(-0.05, 0.42, dot(mN, rimDir))
+    : (0.25 + 0.75 * ms1);
+  float rimOuter = smoothstep(0.24, 0.36, frWide) * dirMask;
+  float rimInner = smoothstep(0.38, 0.47, frSharp) * dirMask;
+  if (mBack) { rimOuter = 0.0; rimInner = 0.0; }
+  vec3 rimAdd = uRimGlow.rgb * (rimOuter * uRimGlow.a) + uRimCore.rgb * (rimInner * uRimCore.a);
+  mCol = (mCol + vec3(spec) * mix(vec3(1.0), envTint, 0.25) + rimAdd) * uLightScale;
+  // 7. ikClut 風の色調補正（彩度 +14% ＋ 暗部の引き締め。高輝度リム・髪キラキラはそのままブルームへ）
+  float luma = dot(mCol, vec3(0.2126, 0.7152, 0.0722));
+  mCol = max(vec3(0.0), mix(vec3(luma), mCol, 1.14));
+  vec3 baseClamped = min(mCol, vec3(1.0));
+  vec3 hdrExtra = max(mCol - vec3(1.0), vec3(0.0));
+  mCol = pow(baseClamped, vec3(1.10)) * 1.03 + hdrExtra;
+  gl_FragColor = vec4(mCol, diffuseColor.a);`);
+  };
+  mat.userData.lilU = U;
+  mat.userData.shadowOrig = [s1.slice(), s2.slice()];
+  mat.userData.borderOrig = [U.uB1.value, U.uB2.value];
+  mat.customProgramCacheKey = () => (backlit ? 'mmd_b2' : 'mmd_f2');
+  mat.name = m.name;
+  return mat;
+}
+
 /** テクスチャの色を暗くした輪郭線（法線方向に膨らませた裏面） */
 function makeOutlineMaterial(m, lilStyle) {
   const p = srcProps(m), L = { ...LIL_DEFAULT, ...(lilDefs[baseName(m)] || {}) };
@@ -1674,14 +1881,16 @@ function applyShadowDepth() {
         m.uniforms.shadingShiftFactor.value = TC.look.widenShift(m.userData.shiftOrig, depth);
       }
     }
-    const c = m.userData.conv && m.userData.conv.liltoon;
-    if (c && c.userData.lilU) {
-      const U = c.userData.lilU, o = c.userData.shadowOrig;
-      U.uShadow1.value.fromArray(deepenShadow(o[0], depth));
-      U.uShadow2.value.fromArray(deepenShadow(o[1], Math.min(0.85, depth * 1.6)));
-      const b = c.userData.borderOrig;
-      U.uB1.value = TC.look.widenBorder(b[0], depth);
-      U.uB2.value = Math.min(U.uB1.value - 0.1, b[1] + depth * 0.5);
+    for (const k of ['liltoon', 'mmd', 'mmd_back']) {
+      const c = m.userData.conv && m.userData.conv[k];
+      if (c && c.userData.lilU) {
+        const U = c.userData.lilU, o = c.userData.shadowOrig;
+        U.uShadow1.value.fromArray(deepenShadow(o[0], depth));
+        U.uShadow2.value.fromArray(deepenShadow(o[1], Math.min(0.85, depth * 1.6)));
+        const b = c.userData.borderOrig;
+        U.uB1.value = TC.look.widenBorder(b[0], depth);
+        U.uB2.value = Math.min(U.uB1.value - 0.1, b[1] + depth * 0.5);
+      }
     }
   }
 }
@@ -1693,8 +1902,10 @@ function convertMaterial(m) {
   const key = mode + (m.isOutline ? ':o' : '');
   let c = m.userData.conv[key];
   if (!c) {
-    if (m.isOutline) c = makeOutlineMaterial(m, mode === 'liltoon');
+    if (m.isOutline) c = makeOutlineMaterial(m, mode === 'liltoon' || mode === 'mmd' || mode === 'mmd_back');
     else if (mode === 'liltoon') c = makeLilMaterial(m);
+    else if (mode === 'mmd') c = makeMmdMaterial(m, false);
+    else if (mode === 'mmd_back') c = makeMmdMaterial(m, true);
     else {
       const p = srcProps(m);
       const opt = { map: p.map, color: p.color, alphaTest: p.alphaTest, transparent: p.transparent, depthWrite: p.depthWrite, side: p.side };
@@ -1709,6 +1920,7 @@ function convertMaterial(m) {
 }
 
 function applyShading() {
+  applyToneMapping();
   if (!vrm) return;
   for (const [mesh, orig] of matOrig) {
     mesh.material = Array.isArray(orig) ? orig.map(convertMaterial) : convertMaterial(orig);
@@ -1723,6 +1935,7 @@ function applyLightLevel() {
   const k = +$('brightness').value * lightGain;
   // MToonは環境光（半球ライト）に影色が効かないため、MToonのときは平行光を主にして影を見えやすくする
   if (shading.mode === 'mtoon') { hemi.intensity = 0.8 * k; dir.intensity = 2.2 * k; }
+  else if (shading.mode === 'mmd' || shading.mode === 'mmd_back') { hemi.intensity = 0.95 * k; dir.intensity = 1.35 * k; }
   else { hemi.intensity = 1.4 * k; dir.intensity = 1.6 * k; }
   // 3 点照明のときは、補助光・輪郭の光のぶん、主光と環境光を少し下げて、全体の明るさを保つ
   if ($('lightRig').checked && $('lightFollow').checked) {
@@ -1737,6 +1950,18 @@ function updateShadingUniforms() {
   lilShared.uLightScale.value = k;
   applyLightLevel();
   lilShared.uLightDir.value.copy(dir.position).sub(dir.target.position).normalize().transformDirection(camera.matrixWorldInverse);
+  if (shading.mode === 'mmd' || shading.mode === 'mmd_back') {
+    const hb = vrm && vrm.humanoid && vrm.humanoid.getNormalizedBoneNode('head');
+    if (hb) {
+      hb.getWorldPosition(_headV);
+      _headV.y += 0.06;
+      _headV.applyMatrix4(camera.matrixWorldInverse);
+      lilShared.uHeadPos.value.copy(_headV);
+    }
+    lilShared.uEnvSky.value.copy(hemi.color);
+    if (scene.background && scene.background.isColor) lilShared.uEnvSky.value.lerp(scene.background, 0.35);
+    lilShared.uEnvGround.value.copy(hemi.groundColor);
+  }
   if (shading.mode === 'flat') {
     for (const orig of matOrig.values()) for (const m of (Array.isArray(orig) ? orig : [orig])) {
       const c = m.userData.conv?.flat;
@@ -1745,6 +1970,7 @@ function updateShadingUniforms() {
   }
 }
 $('shading').addEventListener('change', () => { shading.mode = $('shading').value; applyShading(); applySettings(); saveSettings(); });
+$('bloomOn').addEventListener('change', () => { applyToneMapping(); saveSettings(); });
 $('backShade').addEventListener('change', () => { shading.backShade = $('backShade').checked; applyBackShade(); saveSettings(); });
 $('outline').addEventListener('change', () => { shading.outline = $('outline').checked; applyShading(); saveSettings(); });
 
@@ -3029,7 +3255,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === '4') setCamera('bust');
   else if (e.key === '?' || e.key === 'h' || e.key === 'H') openKeys();
   else if (e.key === 's' || e.key === 'S') {
-    const modes = ['mtoon', 'liltoon', 'flat', 'pbr'];
+    const modes = ['mtoon', 'liltoon', 'mmd', 'mmd_back', 'flat', 'pbr'];
     shading.mode = modes[(modes.indexOf(shading.mode) + 1) % modes.length];
     $('shading').value = shading.mode; applyShading(); applySettings(); saveSettings();
     log(`🎨 シェーダー: ${$('shading').selectedOptions[0].textContent}`);
@@ -3039,7 +3265,7 @@ addEventListener('keydown', (e) => {
 /* ---------- 設定の保存（このPCのブラウザの中だけ） ---------- */
 const SETTING_IDS = {   // 要素の id → 種類
   volume: 'num', volVoice: 'num', volBgm: 'num', volSe: 'num', beepFill: 'chk', mirror: 'chk', bgColor: 'str', brightness: 'num', shadowDepth: 'num',
-  lightFollow: 'chk', lightRig: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', smileEyes: 'str', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
+  lightFollow: 'chk', lightRig: 'chk', bloomOn: 'chk', showFps: 'chk', showGraph: 'chk', thHigh: 'num', thLow: 'num', captionOn: 'chk', ttsMode: 'str', ttsOnline: 'chk', smileEyes: 'str', piperRate: 'num', countPref: 'str', ttsRate: 'num', vvUrl: 'str', irUrl: 'str', irVoiceCap: 'str', irStyle: 'str', irTag: 'str', irSeed: 'num', irKeySave: 'chk',
   weight: 'num', finaleOn: 'chk', judgeOn: 'chk', floorCol: 'chk', lifeAmp: 'num', skirtGuard: 'str', skirtRadius: 'num', skirtFront: 'num', skirtStiff: 'num', stageFx: 'num', floorShadowMode: 'str', camShow: 'chk', camHigh: 'num', camLow: 'num', autoPause: 'chk', keepAwake: 'chk', aiOn: 'chk', aiEndpoint: 'str', aiModel: 'str', aiChar: 'str', aiKeySave: 'chk',
 };
 const OLD_KEYS = { volume: 'volume', beep: 'beepFill', mirror: 'mirror', bg: 'bgColor', light: 'brightness', shadowDepth: 'shadowDepth', lightFollow: 'lightFollow', fps: 'showFps', graph: 'showGraph', thHigh: 'thHigh', thLow: 'thLow' };
@@ -4778,7 +5004,7 @@ function frame() {
   lightGain = UI.stage.update(dt, { now, grid: stageGrid(), mode: S.running || S.mode === 'done' ? S.mode : 'idle', level: +$('stageFx').value, paused: S.paused });
   updateLight();
   updateShadingUniforms();
-  renderer.render(scene, camera);
+  renderScene();
   UI.fx.update(dt);
 
   if ($('showFps').checked) {
@@ -4790,8 +5016,9 @@ function frame() {
 /* =====================================================================
  * 起動
  * ===================================================================== */
-const BUILD = '2026-12-12g';
+const BUILD = '2026-12-12h';
 loadSettings();
+applyToneMapping();
 log(`トレーナーさん ${BUILD} 版`);
 applySettings();
 setCamera(currentCam, true);

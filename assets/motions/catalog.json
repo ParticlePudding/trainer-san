@@ -219,36 +219,6 @@
    "intro": "仰向けで脚をそろえ、床と垂直になるまで上げて、床すれすれまでゆっくり下ろします。腰が浮かないように。"
   },
   {
-   "file": "ring_push.vrma",
-   "name": "リングプッシュ",
-   "kind": "strength",
-   "tempo_down": 2,
-   "tempo_up": 2,
-   "met": 3.8,
-   "phase_labels": [
-    "押しこむ",
-    "ゆるめる"
-   ],
-   "ring": "push",
-   "sensor_signal": "accel",
-   "intro": "リングコンを胸の前で持ち、両手で内側へ押しこみます。"
-  },
-  {
-   "file": "ring_pull.vrma",
-   "name": "リングプル",
-   "kind": "strength",
-   "tempo_down": 2,
-   "tempo_up": 2,
-   "met": 3.8,
-   "phase_labels": [
-    "引っぱる",
-    "ゆるめる"
-   ],
-   "ring": "pull",
-   "sensor_signal": "accel",
-   "intro": "リングコンを胸の前で持ち、両手で外側へ引っぱります。"
-  },
-  {
    "file": "march.vrma",
    "name": "その場足踏み",
    "kind": "cardio",

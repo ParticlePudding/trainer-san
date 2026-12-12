@@ -31,8 +31,16 @@
   function depth(n) { let d = 0; while (SKELETON[n][0]) { n = SKELETON[n][0]; d++; } return d; }
   const HIPS_HEIGHT = SKELETON.hips[2];
 
+  const EXPR_PRESETS = new Set([
+    'happy', 'angry', 'sad', 'relaxed', 'surprised',
+    'aa', 'ih', 'ou', 'ee', 'oh',
+    'blink', 'blinkLeft', 'blinkRight',
+    'lookUp', 'lookDown', 'lookLeft', 'lookRight', 'neutral',
+  ]);
+
   /** 動きのデータから .vrma（ArrayBuffer）を作る。
-   *  data: { fps, frames, rot: { 骨の名前: Float32Array(frames*4) }, hips: Float32Array(frames*3) }（rot は正規化された人型のローカル回転、hips は SKELETON の大きさでの腰の位置）
+   *  data: { fps, frames, rot: { 骨の名前: Float32Array(frames*4) }, hips: Float32Array(frames*3), expr?: { 表情名: Float32Array(frames) } }
+   *  （rot は正規化された人型のローカル回転、hips は SKELETON の大きさでの腰の位置、expr は VRMA 1.0 preset 表情の重み 0〜1）
    *  opts: { name: アニメーションの名前, generator } */
   function build(data, opts) {
     opts = opts || {};
@@ -51,6 +59,23 @@
       return nd;
     });
     const humanBones = {}; for (const b of BONES) humanBones[b] = { node: index[b] };
+    const sceneNodes = [index.hips];
+
+    // 表情トラック（VRMA 1.0 expressions.preset）：各表情にダミーノードを割り当て、translation.x に重み（0〜1）を格納する
+    const exprPreset = {};
+    const exprList = [];
+    if (data.expr && typeof data.expr === 'object') {
+      for (const name of Object.keys(data.expr)) {
+        if (!EXPR_PRESETS.has(name)) continue;
+        const arr = data.expr[name];
+        if (!arr || arr.length !== n) continue;
+        const nodeIdx = nodes.length;
+        nodes.push({ name: 'expr_' + name, translation: [0, 0, 0] });
+        sceneNodes.push(nodeIdx);
+        exprPreset[name] = { node: nodeIdx };
+        exprList.push({ name, nodeIdx, arr });
+      }
+    }
 
     const parts = [], views = [], accessors = [];
     let offset = 0;
@@ -70,12 +95,19 @@
     const add = (node, path, f32, type) => { samplers.push({ input: tAcc, output: push(new Float32Array(f32), type), interpolation: 'LINEAR' }); channels.push({ sampler: samplers.length - 1, target: { node, path } }); };
     add(index.hips, 'translation', data.hips, 'VEC3');
     for (const b of used) add(index[b], 'rotation', data.rot[b], 'VEC4');
+    for (const ex of exprList) {
+      const vec = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) vec[i * 3] = Math.max(0, Math.min(1, ex.arr[i]));
+      add(ex.nodeIdx, 'translation', vec, 'VEC3');
+    }
 
+    const vrmaExt = { specVersion: '1.0', humanoid: { humanBones } };
+    if (exprList.length) vrmaExt.expressions = { preset: exprPreset };
     const json = {
       asset: { version: '2.0', generator: opts.generator || 'trainer-san motion import' },
       extensionsUsed: ['VRMC_vrm_animation'],
-      extensions: { VRMC_vrm_animation: { specVersion: '1.0', humanoid: { humanBones } } },
-      scene: 0, scenes: [{ nodes: [index.hips] }], nodes,
+      extensions: { VRMC_vrm_animation: vrmaExt },
+      scene: 0, scenes: [{ nodes: sceneNodes }], nodes,
       animations: [{ name: opts.name || 'motion', channels, samplers }],
       accessors, bufferViews: views, buffers: [{ byteLength: offset }],
     };
@@ -110,21 +142,34 @@
   /** .vrma から動きのデータを読み戻す（build の逆。確認用。骨組みの向きがワールド軸にそろったファイルだけ） */
   function parse(buf) {
     const { json, bin } = readGlb(buf);
-    const hb = json.extensions.VRMC_vrm_animation.humanoid.humanBones, byNode = {};
+    const ext = json.extensions.VRMC_vrm_animation;
+    const hb = ext.humanoid.humanBones, byNode = {};
     for (const k in hb) byNode[hb[k].node] = k;
+    const exprByNode = {};
+    const preset = ext.expressions && ext.expressions.preset;
+    if (preset) for (const k in preset) if (preset[k] && preset[k].node != null) exprByNode[preset[k].node] = k;
     const anim = json.animations[0], acc = (i) => {
       const a = json.accessors[i], v = json.bufferViews[a.bufferView], w = a.type === 'SCALAR' ? 1 : a.type === 'VEC3' ? 3 : 4;
       return new Float32Array(bin.buffer.slice(bin.byteOffset + (v.byteOffset || 0), bin.byteOffset + (v.byteOffset || 0) + a.count * w * 4));
     };
-    const out = { rot: {}, hips: null, times: null };
+    const out = { rot: {}, hips: null, expr: {}, times: null };
     for (const c of anim.channels) {
-      const s = anim.samplers[c.sampler], b = byNode[c.target.node];
+      const s = anim.samplers[c.sampler], b = byNode[c.target.node], ex = exprByNode[c.target.node];
       out.times = out.times || acc(s.input);
-      if (c.target.path === 'translation') out.hips = acc(s.output); else if (c.target.path === 'rotation') out.rot[b] = acc(s.output);
+      if (c.target.path === 'translation') {
+        if (b === 'hips') out.hips = acc(s.output);
+        else if (ex) {
+          const v = acc(s.output), n = v.length / 3, w = new Float32Array(n);
+          for (let i = 0; i < n; i++) w[i] = v[i * 3];
+          out.expr[ex] = w;
+        }
+      } else if (c.target.path === 'rotation' && b) {
+        out.rot[b] = acc(s.output);
+      }
     }
     out.frames = out.times.length; out.fps = out.frames > 1 ? (out.frames - 1) / out.times[out.frames - 1] : 30;
     return out;
   }
 
-  TC.vrma = { SKELETON, BONES, HIPS_HEIGHT, build, parse, readGlb, packGlb };
+  TC.vrma = { SKELETON, BONES, HIPS_HEIGHT, EXPR_PRESETS, build, parse, readGlb, packGlb };
 })(typeof window !== 'undefined' ? window : globalThis);

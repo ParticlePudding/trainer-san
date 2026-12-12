@@ -1,0 +1,50 @@
+{
+  "name": "toe_squat",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.25,
+  "foot_ik": {
+    "left": [0.13, 0.16, -0.03],
+    "right": [-0.13, 0.16, -0.03],
+    "toe_out": 10,
+    "knee_out": 12,
+    "foot_pitch": 34
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.99, 0.02],
+      "sym": {
+        "Shoulder": [0, -8, 0],
+        "UpperArm": [-4, -82, -14],
+        "LowerArm": [0, -16, 0],
+        "Toes": [-34, 0, 0]
+      },
+      "rot": {
+        "hips": [1, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-1, 0, 0],
+        "head": [-2, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.62, -0.08],
+      "sym": {
+        "Shoulder": [0, -10, 0],
+        "UpperArm": [-22, -84, 0],
+        "LowerArm": [0, -10, 0],
+        "Toes": [-34, 0, 0]
+      },
+      "rot": {
+        "hips": [5, 0, 0],
+        "spine": [10, 0, 0],
+        "chest": [5, 0, 0],
+        "neck": [-10, 0, 0],
+        "head": [-10, 0, 0]
+      }
+    }
+  ]
+}

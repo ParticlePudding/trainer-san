@@ -25,40 +25,6 @@
       "camera": "diag",
       "ring": "push",
       "voice_dir": "voice/squat/"
-    },
-    {
-      "exercise": "リングプッシュ（胸の前）",
-      "animation": "motions/ring_push.vrma",
-      "sets": 2,
-      "reps": 10,
-      "tempo_down": 2,
-      "tempo_up": 2,
-      "rest_seconds": 30,
-      "met": 3.8,
-      "phase_labels": [
-        "押しこむ",
-        "ゆるめる"
-      ],
-      "sensor_signal": "accel",
-      "ring": "push",
-      "voice_dir": "voice/ring_push/"
-    },
-    {
-      "exercise": "リングプル（胸の前）",
-      "animation": "motions/ring_pull.vrma",
-      "sets": 2,
-      "reps": 10,
-      "tempo_down": 2,
-      "tempo_up": 2,
-      "rest_seconds": 30,
-      "met": 3.8,
-      "phase_labels": [
-        "引っぱる",
-        "ゆるめる"
-      ],
-      "sensor_signal": "accel",
-      "ring": "pull",
-      "voice_dir": "voice/ring_pull/"
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "name": "calf_raise",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.35,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "sym": {
+        "Shoulder": [0, 0, -4],
+        "UpperArm": [-2, 0, -76],
+        "LowerArm": [0, -14, 0],
+        "UpperLeg": [-2, 3, 3],
+        "LowerLeg": [4, 0, 0],
+        "Foot": [-2, 0, -3],
+        "Toes": [0, 0, 0]
+      },
+      "rot": {
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-1, 0, 0],
+        "head": [-1, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.95, 0.02],
+      "sym": {
+        "Shoulder": [0, 0, -1],
+        "UpperArm": [-10, 0, -68],
+        "LowerArm": [0, -22, 0],
+        "UpperLeg": [-1, 3, 3],
+        "LowerLeg": [2, 0, 0],
+        "Foot": [44, 0, -3],
+        "Toes": [-45, 0, 0]
+      },
+      "rot": {
+        "spine": [-2, 0, 0],
+        "chest": [-3, 0, 0],
+        "neck": [2, 0, 0],
+        "head": [2, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "mountain_climber",
+  "duration": 1.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.05,
+  "arm_ik": {
+    "left": [0.18, 0.025, 0.39],
+    "left_pole": [0.22, 0.25, -0.94],
+    "hand_floor": true,
+    "hand_out": 4
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.595, 0.0],
+      "rot": {
+        "hips": [82, 0, 0],
+        "spine": [12, 0, 0],
+        "chest": [8, 0, 0],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0],
+        "leftShoulder": [0, -6, -4],
+        "rightShoulder": [0, 6, 4],
+        "leftUpperLeg": [-56, 0, 4],
+        "leftLowerLeg": [76, 0, 0],
+        "leftFoot": [8, 0, -4],
+        "rightUpperLeg": [-46, 0, -4],
+        "rightLowerLeg": [58, 0, 0],
+        "rightFoot": [12, 0, 4]
+      }
+    },
+    {
+      "t": 0.25,
+      "hips": [0, 0.58, 0.0],
+      "rot": {
+        "hips": [83, -4, 2],
+        "spine": [12, 2, -1],
+        "chest": [8, 2, -1],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0],
+        "leftShoulder": [0, -6, -4],
+        "rightShoulder": [0, 6, 4],
+        "leftUpperLeg": [-98, 0, 4],
+        "leftLowerLeg": [116, 0, 0],
+        "leftFoot": [10, 0, -4],
+        "rightUpperLeg": [-24, 0, -4],
+        "rightLowerLeg": [4, 0, 0],
+        "rightFoot": [14, 0, 4],
+        "rightToes": [-56, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.595, 0.0],
+      "rot": {
+        "hips": [82, 0, 0],
+        "spine": [12, 0, 0],
+        "chest": [8, 0, 0],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0],
+        "leftShoulder": [0, -6, -4],
+        "rightShoulder": [0, 6, 4],
+        "leftUpperLeg": [-46, 0, 4],
+        "leftLowerLeg": [58, 0, 0],
+        "leftFoot": [12, 0, -4],
+        "rightUpperLeg": [-56, 0, -4],
+        "rightLowerLeg": [76, 0, 0],
+        "rightFoot": [8, 0, 4]
+      }
+    },
+    {
+      "t": 0.75,
+      "hips": [0, 0.58, 0.0],
+      "rot": {
+        "hips": [83, 4, -2],
+        "spine": [12, -2, 1],
+        "chest": [8, -2, 1],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0],
+        "leftShoulder": [0, -6, -4],
+        "rightShoulder": [0, 6, 4],
+        "leftUpperLeg": [-24, 0, 4],
+        "leftLowerLeg": [4, 0, 0],
+        "leftFoot": [14, 0, -4],
+        "leftToes": [-56, 0, 0],
+        "rightUpperLeg": [-98, 0, -4],
+        "rightLowerLeg": [116, 0, 0],
+        "rightFoot": [10, 0, 4]
+      }
+    }
+  ]
+}

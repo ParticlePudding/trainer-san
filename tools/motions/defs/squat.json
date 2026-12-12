@@ -1,0 +1,47 @@
+{
+  "name": "squat",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.25,
+  "foot_ik": {
+    "left": [0.16, 0.10, 0.0],
+    "right": [-0.16, 0.10, 0.0],
+    "toe_out": 14,
+    "knee_out": 16
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.942, 0.01],
+      "sym": {
+        "Shoulder": [0, -8, 0],
+        "UpperArm": [-4, -82, -16],
+        "LowerArm": [0, -18, 0]
+      },
+      "rot": {
+        "hips": [2, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-2, 0, 0],
+        "head": [-2, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.56, -0.13],
+      "sym": {
+        "Shoulder": [0, -10, 0],
+        "UpperArm": [-34, -84, 0],
+        "LowerArm": [0, -8, 0]
+      },
+      "rot": {
+        "hips": [10, 0, 0],
+        "spine": [15, 0, 0],
+        "chest": [8, 0, 0],
+        "neck": [-16, 0, 0],
+        "head": [-15, 0, 0]
+      }
+    }
+  ]
+}

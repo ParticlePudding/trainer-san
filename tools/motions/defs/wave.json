@@ -1,0 +1,176 @@
+{
+  "name": "wave",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.08,
+  "expr": { "happy": 0.82 },
+  "foot_ik": {
+    "left": [0.12, 0.10, 0.0],
+    "right": [-0.12, 0.10, 0.0],
+    "toe_out": 8,
+    "knee_out": 6
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [-0.006, 0.945, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0.5],
+        "spine": [0, 0, -1],
+        "chest": [-0.5, 0, -1.5],
+        "neck": [0, 0, 1],
+        "head": [0, 0, 1],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -10],
+        "rightUpperArm": [-78, 34, 12],
+        "rightLowerArm": [0, 10, 0],
+        "rightHand": [0, -8, 0]
+      }
+    },
+    {
+      "t": 0.125,
+      "hips": [0.0, 0.946, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [0, 0, 0],
+        "chest": [-0.5, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [0, 0, 0],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -14],
+        "rightUpperArm": [-78, 62, 16],
+        "rightLowerArm": [0, 16, 0],
+        "rightHand": [0, -12, 0]
+      }
+    },
+    {
+      "t": 0.25,
+      "hips": [0.006, 0.945, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, -0.5],
+        "spine": [0, 0, 1],
+        "chest": [-0.5, 0, 1],
+        "neck": [0, 0, -1],
+        "head": [0, 0, -1],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -16],
+        "rightUpperArm": [-78, 86, 22],
+        "rightLowerArm": [0, 32, 0],
+        "rightHand": [0, 8, 0]
+      }
+    },
+    {
+      "t": 0.375,
+      "hips": [0.0, 0.946, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [0, 0, 0],
+        "chest": [-0.5, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [0, 0, 0],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -14],
+        "rightUpperArm": [-78, 62, 16],
+        "rightLowerArm": [0, 16, 0],
+        "rightHand": [0, 14, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [-0.006, 0.945, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0.5],
+        "spine": [0, 0, -1],
+        "chest": [-0.5, 0, -1.5],
+        "neck": [0, 0, 1],
+        "head": [0, 0, 1],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -10],
+        "rightUpperArm": [-78, 34, 12],
+        "rightLowerArm": [0, 10, 0],
+        "rightHand": [0, -8, 0]
+      }
+    },
+    {
+      "t": 0.625,
+      "hips": [0.0, 0.946, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [0, 0, 0],
+        "chest": [-0.5, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [0, 0, 0],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -14],
+        "rightUpperArm": [-78, 62, 16],
+        "rightLowerArm": [0, 16, 0],
+        "rightHand": [0, -12, 0]
+      }
+    },
+    {
+      "t": 0.75,
+      "hips": [0.006, 0.945, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, -0.5],
+        "spine": [0, 0, 1],
+        "chest": [-0.5, 0, 1],
+        "neck": [0, 0, -1],
+        "head": [0, 0, -1],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -16],
+        "rightUpperArm": [-78, 86, 22],
+        "rightLowerArm": [0, 32, 0],
+        "rightHand": [0, 8, 0]
+      }
+    },
+    {
+      "t": 0.875,
+      "hips": [0.0, 0.946, 0],
+      "gripL": 0.25,
+      "gripR": 0.05,
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [0, 0, 0],
+        "chest": [-0.5, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [0, 0, 0],
+        "leftShoulder": [0, 0, -3],
+        "leftUpperArm": [-2, 0, -78],
+        "leftLowerArm": [0, -14, 0],
+        "rightShoulder": [0, 4, -14],
+        "rightUpperArm": [-78, 62, 16],
+        "rightLowerArm": [0, 16, 0],
+        "rightHand": [0, 14, 0]
+      }
+    }
+  ]
+}

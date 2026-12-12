@@ -1,0 +1,54 @@
+{
+  "name": "knee_push_up",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.05,
+  "plank_pivot": {
+    "bone": "leftLowerLeg",
+    "y": 0.05,
+    "z": -0.42
+  },
+  "arm_ik": {
+    "left": [0.26, 0.025, 0.30],
+    "left_pole": [0.65, 0.25, -0.72],
+    "hand_floor": true,
+    "hand_out": 8
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.34, 0],
+      "sym": {
+        "Shoulder": [0, -6, -4],
+        "UpperLeg": [-2, 0, 5],
+        "LowerLeg": [72, 0, 0],
+        "Foot": [24, 0, 0]
+      },
+      "rot": {
+        "hips": [58, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-16, 0, 0],
+        "head": [-16, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.18, 0],
+      "sym": {
+        "Shoulder": [0, 8, -6],
+        "UpperLeg": [-2, 0, 5],
+        "LowerLeg": [80, 0, 0],
+        "Foot": [24, 0, 0]
+      },
+      "rot": {
+        "hips": [78, 0, 0],
+        "spine": [1, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-22, 0, 0],
+        "head": [-20, 0, 0]
+      }
+    }
+  ]
+}

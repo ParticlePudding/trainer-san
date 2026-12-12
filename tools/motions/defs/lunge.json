@@ -1,0 +1,57 @@
+{
+  "name": "lunge",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.45,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "rot": {
+        "hips": [2, -4, 0],
+        "spine": [2, 2, 0],
+        "chest": [1, 2, 0],
+        "neck": [-2, 0, 0],
+        "head": [-1, 0, 0],
+        "leftShoulder": [0, 0, -4],
+        "rightShoulder": [0, 0, 4],
+        "leftUpperArm": [6, 0, -72],
+        "leftLowerArm": [0, -38, 0],
+        "rightUpperArm": [-12, 0, 72],
+        "rightLowerArm": [0, 46, 0],
+        "leftUpperLeg": [-28, 3, 3],
+        "leftLowerLeg": [14, 0, 0],
+        "leftFoot": [12, 0, -3],
+        "rightUpperLeg": [22, -3, -3],
+        "rightLowerLeg": [12, 0, 0],
+        "rightFoot": [16, 0, 3],
+        "rightToes": [-45, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.95, 0.04],
+      "rot": {
+        "hips": [5, -6, 0],
+        "spine": [6, 3, 0],
+        "chest": [3, 3, 0],
+        "neck": [-6, 0, 0],
+        "head": [-6, 0, 0],
+        "leftShoulder": [0, 0, -2],
+        "rightShoulder": [0, 0, 2],
+        "leftUpperArm": [16, 0, -68],
+        "leftLowerArm": [0, -65, 0],
+        "rightUpperArm": [-34, 0, 68],
+        "rightLowerArm": [0, 78, 0],
+        "leftUpperLeg": [-80, 4, 4],
+        "leftLowerLeg": [82, 0, 0],
+        "leftFoot": [-4, 0, -4],
+        "rightUpperLeg": [38, -4, -4],
+        "rightLowerLeg": [22, 0, 0],
+        "rightFoot": [16, 0, 4],
+        "rightToes": [-68, 0, 0]
+      }
+    }
+  ]
+}

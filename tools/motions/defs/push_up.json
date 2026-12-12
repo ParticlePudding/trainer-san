@@ -1,0 +1,56 @@
+{
+  "name": "push_up",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "none",
+  "finger_grip": 0.05,
+  "plank_pivot": {
+    "bone": "leftToes",
+    "y": 0.02,
+    "z": -0.78
+  },
+  "arm_ik": {
+    "left": [0.27, 0.025, 0.42],
+    "left_pole": [0.65, 0.25, -0.72],
+    "hand_floor": true,
+    "hand_out": 8
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.40, 0],
+      "sym": {
+        "Shoulder": [0, -6, -4],
+        "UpperLeg": [2, 0, 4],
+        "LowerLeg": [4, 0, 0],
+        "Foot": [20, 0, -4],
+        "Toes": [-26, 0, 0]
+      },
+      "rot": {
+        "hips": [69, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-16, 0, 0],
+        "head": [-16, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.20, 0],
+      "sym": {
+        "Shoulder": [0, 8, -6],
+        "UpperLeg": [2, 0, 4],
+        "LowerLeg": [4, 0, 0],
+        "Foot": [14, 0, -4],
+        "Toes": [-20, 0, 0]
+      },
+      "rot": {
+        "hips": [81, 0, 0],
+        "spine": [1, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-22, 0, 0],
+        "head": [-20, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "idle",
+  "duration": 3.2,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.35,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "sym": {
+        "Shoulder": [0, 0, -4],
+        "UpperArm": [-2, 0, -76],
+        "LowerArm": [0, -14, 0],
+        "UpperLeg": [-3, 5, 5],
+        "LowerLeg": [6, 0, 0],
+        "Foot": [-3, 0, -5]
+      },
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [0, 0, 0],
+        "neck": [-1, 0, 0],
+        "head": [-1, 0, 0]
+      }
+    },
+    {
+      "t": 0.25,
+      "hips": [0.015, 0.95, 0.005],
+      "rot": {
+        "hips": [0, 1.5, -1.5],
+        "spine": [1, -1, 1],
+        "chest": [-1.5, -1, 0.5],
+        "neck": [0, 0.5, 0.5],
+        "head": [0, 0.5, 1],
+        "leftShoulder": [0, 0, -3],
+        "rightShoulder": [0, 0, 3],
+        "leftUpperArm": [-3, 0, -74],
+        "leftLowerArm": [0, -16, 0],
+        "rightUpperArm": [-1, 0, 77],
+        "rightLowerArm": [0, 14, 0],
+        "leftUpperLeg": [-3, 5, 6],
+        "leftLowerLeg": [6, 0, 0],
+        "leftFoot": [-3, 0, -6],
+        "rightUpperLeg": [-2, -5, -4],
+        "rightLowerLeg": [5, 0, 0],
+        "rightFoot": [-3, 0, 4]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.95, 0],
+      "sym": {
+        "Shoulder": [0, 0, -4],
+        "UpperArm": [-2, 0, -76],
+        "LowerArm": [0, -14, 0],
+        "UpperLeg": [-3, 5, 5],
+        "LowerLeg": [6, 0, 0],
+        "Foot": [-3, 0, -5]
+      },
+      "rot": {
+        "hips": [0, 0, 0],
+        "spine": [2.5, 0, 0],
+        "chest": [0.5, 0, 0],
+        "neck": [-1.5, 0, 0],
+        "head": [-1.5, 0, 0]
+      }
+    },
+    {
+      "t": 0.75,
+      "hips": [-0.015, 0.95, 0.005],
+      "rot": {
+        "hips": [0, -1.5, 1.5],
+        "spine": [1, 1, -1],
+        "chest": [-1.5, 1, -0.5],
+        "neck": [0, -0.5, -0.5],
+        "head": [0, -0.5, -1],
+        "leftShoulder": [0, 0, -3],
+        "rightShoulder": [0, 0, 3],
+        "leftUpperArm": [-1, 0, -77],
+        "leftLowerArm": [0, -14, 0],
+        "rightUpperArm": [-3, 0, 74],
+        "rightLowerArm": [0, 16, 0],
+        "leftUpperLeg": [-2, 5, 4],
+        "leftLowerLeg": [5, 0, 0],
+        "leftFoot": [-3, 0, -4],
+        "rightUpperLeg": [-3, -5, -6],
+        "rightLowerLeg": [6, 0, 0],
+        "rightFoot": [-3, 0, 6]
+      }
+    }
+  ]
+}

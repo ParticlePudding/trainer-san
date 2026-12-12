@@ -1,0 +1,47 @@
+{
+  "name": "leg_raise",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "floor",
+  "finger_grip": 0.15,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.10, 0],
+      "sym": {
+        "Shoulder": [0, 0, -2],
+        "UpperArm": [2, 0, -68],
+        "LowerArm": [0, -8, 0],
+        "UpperLeg": [-10, 0, 2],
+        "LowerLeg": [6, 0, 0],
+        "Foot": [26, 0, -2]
+      },
+      "rot": {
+        "hips": [-90, 0, 0],
+        "spine": [2, 0, 0],
+        "chest": [2, 0, 0],
+        "neck": [6, 0, 0],
+        "head": [6, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.10, 0],
+      "sym": {
+        "Shoulder": [0, 0, -2],
+        "UpperArm": [2, 0, -68],
+        "LowerArm": [0, -8, 0],
+        "UpperLeg": [-90, 0, 2],
+        "LowerLeg": [6, 0, 0],
+        "Foot": [22, 0, -2]
+      },
+      "rot": {
+        "hips": [-90, 0, 0],
+        "spine": [4, 0, 0],
+        "chest": [4, 0, 0],
+        "neck": [8, 0, 0],
+        "head": [8, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "jumping_jack",
+  "duration": 1.0,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.15,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "lift": 0.0,
+      "sym": {
+        "Shoulder": [0, 0, -4],
+        "UpperArm": [0, 0, -76],
+        "LowerArm": [0, -16, 0],
+        "UpperLeg": [-10, 2, 2],
+        "LowerLeg": [20, 0, 0],
+        "Foot": [-10, 0, -2]
+      },
+      "rot": {
+        "spine": [3, 0, 0],
+        "chest": [1, 0, 0],
+        "neck": [-2, 0, 0],
+        "head": [-2, 0, 0]
+      }
+    },
+    {
+      "t": 0.22,
+      "hips": [0, 0.95, 0],
+      "lift": 0.11,
+      "sym": {
+        "Shoulder": [0, 0, 6],
+        "UpperArm": [-4, -4, 14],
+        "LowerArm": [0, -22, 0],
+        "UpperLeg": [-6, 6, 12],
+        "LowerLeg": [10, 0, 0],
+        "Foot": [22, 0, -10]
+      },
+      "rot": {
+        "spine": [0, 0, 0],
+        "chest": [-2, 0, 0],
+        "neck": [1, 0, 0],
+        "head": [1, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.95, 0],
+      "lift": 0.0,
+      "sym": {
+        "Shoulder": [0, 0, 14],
+        "UpperArm": [-8, -10, 72],
+        "LowerArm": [0, -28, 0],
+        "UpperLeg": [-14, 10, 18],
+        "LowerLeg": [26, 0, 0],
+        "Foot": [-10, 0, -18]
+      },
+      "rot": {
+        "spine": [2, 0, 0],
+        "chest": [-2, 0, 0],
+        "neck": [0, 0, 0],
+        "head": [0, 0, 0]
+      }
+    },
+    {
+      "t": 0.72,
+      "hips": [0, 0.95, 0],
+      "lift": 0.11,
+      "sym": {
+        "Shoulder": [0, 0, 6],
+        "UpperArm": [-4, -4, 10],
+        "LowerArm": [0, -22, 0],
+        "UpperLeg": [-6, 6, 10],
+        "LowerLeg": [10, 0, 0],
+        "Foot": [22, 0, -8]
+      },
+      "rot": {
+        "spine": [0, 0, 0],
+        "chest": [-2, 0, 0],
+        "neck": [1, 0, 0],
+        "head": [1, 0, 0]
+      }
+    }
+  ]
+}

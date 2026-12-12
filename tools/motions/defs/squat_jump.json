@@ -1,0 +1,85 @@
+{
+  "name": "squat_jump",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "feet",
+  "finger_grip": 0.4,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.95, 0],
+      "lift": 0.0,
+      "sym": {
+        "Shoulder": [0, 0, -4],
+        "UpperArm": [-6, 0, -74],
+        "LowerArm": [0, -18, 0],
+        "UpperLeg": [-6, 8, 8],
+        "LowerLeg": [12, 0, 0],
+        "Foot": [-6, 0, -8]
+      },
+      "rot": {
+        "spine": [4, 0, 0],
+        "chest": [2, 0, 0],
+        "neck": [-3, 0, 0],
+        "head": [-3, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.95, -0.14],
+      "lift": 0.0,
+      "sym": {
+        "Shoulder": [0, 8, -4],
+        "UpperArm": [40, 0, -68],
+        "LowerArm": [0, -28, 0],
+        "UpperLeg": [-92, 12, 12],
+        "LowerLeg": [102, 0, 0],
+        "Foot": [-18, 0, -12]
+      },
+      "rot": {
+        "spine": [22, 0, 0],
+        "chest": [12, 0, 0],
+        "neck": [-16, 0, 0],
+        "head": [-16, 0, 0]
+      }
+    },
+    {
+      "t": 0.74,
+      "hips": [0, 0.95, 0.02],
+      "lift": 0.24,
+      "sym": {
+        "Shoulder": [0, -6, 12],
+        "UpperArm": [-136, 0, -66],
+        "LowerArm": [0, -14, 0],
+        "UpperLeg": [4, 4, 5],
+        "LowerLeg": [8, 0, 0],
+        "Foot": [32, 0, -5]
+      },
+      "rot": {
+        "spine": [-4, 0, 0],
+        "chest": [-4, 0, 0],
+        "neck": [4, 0, 0],
+        "head": [4, 0, 0]
+      }
+    },
+    {
+      "t": 0.9,
+      "hips": [0, 0.95, -0.04],
+      "lift": 0.0,
+      "sym": {
+        "Shoulder": [0, 0, -2],
+        "UpperArm": [-34, 0, -72],
+        "LowerArm": [0, -24, 0],
+        "UpperLeg": [-32, 8, 9],
+        "LowerLeg": [38, 0, 0],
+        "Foot": [-10, 0, -9]
+      },
+      "rot": {
+        "spine": [10, 0, 0],
+        "chest": [5, 0, 0],
+        "neck": [-7, 0, 0],
+        "head": [-7, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "superman",
+  "duration": 2.0,
+  "fps": 30,
+  "ground": "floor",
+  "finger_grip": 0.15,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hips": [0, 0.085, 0],
+      "sym": {
+        "Shoulder": [0, 4, 10],
+        "UpperArm": [0, 5, 66],
+        "LowerArm": [0, -6, 0],
+        "UpperLeg": [4, 0, 5],
+        "LowerLeg": [4, 0, 0],
+        "Foot": [38, 0, 0]
+      },
+      "rot": {
+        "hips": [90, 0, 0],
+        "spine": [-2, 0, 0],
+        "chest": [-3, 0, 0],
+        "neck": [-10, 0, 0],
+        "head": [-10, 0, 0]
+      }
+    },
+    {
+      "t": 0.5,
+      "hips": [0, 0.085, 0],
+      "sym": {
+        "Shoulder": [0, 10, 14],
+        "UpperArm": [0, 18, 62],
+        "LowerArm": [0, -10, 0],
+        "UpperLeg": [26, 0, 7],
+        "LowerLeg": [10, 0, 0],
+        "Foot": [42, 0, 0]
+      },
+      "rot": {
+        "hips": [90, 0, 0],
+        "spine": [-18, 0, 0],
+        "chest": [-20, 0, 0],
+        "neck": [-14, 0, 0],
+        "head": [-14, 0, 0]
+      }
+    }
+  ]
+}
